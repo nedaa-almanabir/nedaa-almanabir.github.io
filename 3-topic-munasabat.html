@@ -1,0 +1,12 @@
+---
+layout: default
+title: "خطب جمعة عن المناسبات"
+description: "خطب جمعة مكتوبة للمناسبات: عيد الفطر والأضحى، وعشر ذي الحجة، والحج، والمطر والاستسقاء، تُقرأ كاملة على الموقع."
+---
+<h2>خطب جمعة عن المناسبات</h2>
+<p>خطب جمعة مكتوبة لمواسم السنة ومناسباتها: العيدان، وعشر ذي الحجة، والحج، والمطر والاستسقاء. تُقرأ كل خطبة كاملة في صفحة مستقلة، ومعها المدة التقريبية لقراءتها.</p>
+{% assign rel = site.sermons | where: "topic", "المناسبات" %}
+<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endfor %}</div>
+<h2>مواضيع أخرى</h2>
+<p><a href="topic-iman.html">خطب عن الإيمان</a> · <a href="topic-usra.html">خطب عن الأسرة</a> · <a href="topic-akhlaq.html">خطب عن الأخلاق</a></p>
+<p><a class="btn" href="index.html">كل الخطب</a></p>
