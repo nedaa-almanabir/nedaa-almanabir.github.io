@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.layout == "sermon" %}{% assign t = "خطبة جمعة عن " | append: page.title | remove_first: "خطبة جمعة عن خطبة " %}{% else %}{% assign t = page.title | default: site.title %}{% endif %}
+{% if page.layout == "sermon" %}{% assign st = page.title | remove_first: "خطبة " %}{% assign t = "خطبة جمعة عن " | append: st %}{% else %}{% assign t = page.title | default: site.title %}{% endif %}
 {% assign d = page.summary | default: site.description %}
 <title>{% if page.layout == "sermon" %}{{ t }}: نص مكتوب | {{ site.title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}نداء المنابر: مكتبة خطب الجمعة وكتب الخطب{% endif %}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
