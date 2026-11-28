@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% assign t = page.title | default: site.title %}
 {% assign d = page.summary | default: site.description %}
-<title>{% if page.title and page.layout == "sermon" %}{{ page.title }} | {{ site.title }}{% else %}نداء المنابر: مكتبة خطب الجمعة مكتوبة حسب الموضوع{% endif %}</title>
+<title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}نداء المنابر: مكتبة خطب الجمعة وكتب الخطب{% endif %}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html', '' }}">
@@ -19,6 +19,30 @@
 <meta name="theme-color" content="#0f4d3a">
 <link rel="preload" href="amiri-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
+      "url": "{{ '/' | absolute_url }}",
+      "name": "نداء المنابر",
+      "alternateName": ["نداء المنابر", "نداء المنابر مكتبة خطب الجمعة", "Nidaa al-Manabir", "Nidaa Al Manabir"],
+      "description": "مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.",
+      "inLanguage": "ar",
+      "publisher": { "@id": "{{ '/' | absolute_url }}#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": "نداء المنابر",
+      "alternateName": "Nidaa al-Manabir",
+      "url": "{{ '/' | absolute_url }}"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="card">
@@ -29,6 +53,7 @@
 </main>
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
 <p class="note">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء.</p>
+<p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.</p>
 </div>
 {% if page.url == "/" %}<script src="search.js"></script>{% endif %}
 </body>
