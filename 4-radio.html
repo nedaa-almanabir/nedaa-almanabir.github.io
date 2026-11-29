@@ -1,0 +1,110 @@
+---
+layout: default
+title: "الراديو"
+description: "استمع إلى إذاعات القرآن الكريم بث مباشر بأصوات أشهر القراء، ومنها إذاعة القرآن الكريم من القاهرة، دون تحميل ودون تسجيل."
+---
+<h2>راديو القرآن الكريم</h2>
+<p>بث مباشر لإذاعات التلاوة بأصوات أشهر القراء، ومنها إذاعة القرآن الكريم من القاهرة. اختر الإذاعة واضغط تشغيل؛ لا يبدأ الصوت إلا بطلب منك.</p>
+<div class="rcard">
+<p class="rlive" id="rlive" style="display:none"><span class="rdot"></span> بث مباشر</p>
+<p class="rnow" id="now">لم يبدأ التشغيل بعد.</p>
+<div class="rctl">
+<button type="button" class="rnav" id="rprev" aria-label="السابق" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5l8.5 7-8.5 7z"/><path d="M16.5 5H19v14h-2.5z"/></svg></button>
+<button type="button" class="rplay" id="rplay" aria-label="تشغيل" disabled>
+<svg id="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+<svg id="ic-stop" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 6h12v12H6z"/></svg>
+</button>
+<button type="button" class="rnav" id="rnext" aria-label="التالي" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2.5v14H5z"/><path d="M17.5 5L9 12l8.5 7z"/></svg></button>
+</div>
+<p class="rhint" id="rhint">اختر إذاعة للبدء</p>
+<button type="button" class="rchoose" id="ropen" aria-haspopup="dialog">اختر إذاعة</button>
+<audio id="radio" preload="none"></audio>
+<video id="rhls" playsinline style="display:none"></video>
+</div>
+<div class="rsheet" id="rsheet" hidden>
+<div class="rback" id="rback"></div>
+<div class="rpanel" role="dialog" aria-label="قائمة الإذاعات">
+<div class="rgrip"></div>
+<div class="rhead"><b>الإذاعات</b><button type="button" class="btn" id="rclose">إغلاق</button></div>
+<label class="lbl" for="rq">ابحث في الإذاعات</label><input id="rq" type="search" autocomplete="off">
+<div id="stations" class="rlist"><p class="count">جار تحميل قائمة الإذاعات...</p></div>
+<p id="rfail" hidden>تعذر تحميل قائمة الإذاعات الآن. أغلق القائمة وحاول مرة أخرى.</p>
+</div>
+</div>
+<p class="callout">المصدر: <a href="https://mp3quran.net" rel="noopener" target="_blank">موقع mp3quran.net</a>. التلاوات لأصحابها من القراء، والبث مقدم من خدمة mp3quran.net التي تصرح بإتاحة موادها للجميع. وبث إذاعة القرآن الكريم من القاهرة من موقعها الرسمي <a href="https://misrquran.gov.eg" rel="noopener" target="_blank">misrquran.gov.eg</a>. الاستماع يتم عبر اتصال مباشر من متصفحك بخوادمهم، ولا نستضيف أي ملف صوتي على موقعنا.</p>
+<script>
+(function(){
+var audio=document.getElementById('radio'),hlsV=document.getElementById('rhls'),now=document.getElementById('now'),box=document.getElementById('stations'),q=document.getElementById('rq');
+var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),rprev=document.getElementById('rprev'),rnext=document.getElementById('rnext'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
+var CAIRO={id:'eg-cairo',hls:true,name:'إذاعة القرآن الكريم من القاهرة',note:'البث الرسمي من القاهرة',url:'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'};
+var DEAD={1:1,6:1,9:1,15:1,16:1,23:1,25:1,37:1,40:1,43:1,44:1,47:1,50:1,55:1,57:1,67:1,68:1,77:1,93:1,94:1,97:1,98:1,139:1,274:1,307:1,21114:1,109039:1,109043:1,109051:1,109057:1,109084:1};
+var rows=[],playList=[],cur=null,playing=false,failN=0,tok=0,hlsLib=null,lastRetried=null;
+function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
+function ui(){rplay.disabled=!playList.length;rprev.disabled=!playList.length;rnext.disabled=!playList.length;
+icp.style.display=playing?'none':'';ics.style.display=playing?'':'none';rlive.style.display=playing?'inline-flex':'none';
+rhint.textContent=playing?'':(cur?'اضغط تشغيل للاستماع':'اختر إذاعة للبدء');}
+function stopAll(){tok++;audio.pause();audio.removeAttribute('src');audio.load();hlsV.pause();hlsV.removeAttribute('src');hlsV.load();
+if(hlsLib){try{hlsLib.destroy();}catch(e){}hlsLib=null;}
+playing=false;rows.forEach(function(r){r.classList.remove('on');});ui();}
+function onPlay(){playing=true;failN=0;lastRetried=null;ui();}
+function onErr(){if(!cur)return;
+if(lastRetried!==cur.id){lastRetried=cur.id;setTimeout(function(){if(cur&&lastRetried===cur.id)start(cur);},900);return;}
+failN++;
+if(failN<3&&playList.length>1){var i=playList.indexOf(cur);var nx=playList[(i+1)%playList.length];if(nx&&nx!==cur){start(nx);return;}}
+now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';playing=false;ui();}
+function start(x){var t=++tok;cur=x;
+rows.forEach(function(r){r.classList.toggle('on',r._s===x);});
+now.textContent='يعمل الآن: '+x.name;
+audio.pause();audio.removeAttribute('src');hlsV.pause();hlsV.removeAttribute('src');
+if(hlsLib){try{hlsLib.destroy();}catch(e){}hlsLib=null;}
+if(x.hls){playHls(x.url,t);}else{audio.src=x.url;audio.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});}}
+function playHls(url,t){
+if(hlsV.canPlayType('application/vnd.apple.mpegurl')){hlsV.src=url;hlsV.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});return;}
+var go=function(){if(t!==tok)return;
+if(!window.Hls||!Hls.isSupported()){onErr();return;}
+hlsLib=new Hls();hlsLib.loadSource(url);hlsLib.attachMedia(hlsV);
+hlsLib.on(Hls.Events.MANIFEST_PARSED,function(){hlsV.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});});
+hlsLib.on(Hls.Events.ERROR,function(e,dd){if(dd&&dd.fatal&&t===tok)onErr();});};
+if(window.Hls){go();}else{var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';s.onload=go;s.onerror=function(){if(t===tok)onErr();};document.head.appendChild(s);}}
+function step(d){if(!playList.length)return;
+if(!cur||playList.indexOf(cur)<0){start(d>0?playList[0]:playList[playList.length-1]);return;}
+var i=playList.indexOf(cur);start(playList[(i+d+playList.length)%playList.length]);}
+rplay.addEventListener('click',function(){
+if(!playList.length)return;
+if(playing){stopAll();now.textContent='متوقف: '+cur.name;return;}
+if(!cur){start(playList[0]);return;}
+start(cur);});
+rprev.addEventListener('click',function(){step(-1);});
+rnext.addEventListener('click',function(){step(1);});
+audio.addEventListener('error',function(){if(audio.getAttribute('src')&&cur&&!cur.hls)onErr();});
+hlsV.addEventListener('error',function(){if(cur&&cur.hls&&hlsV.getAttribute('src')&&!hlsLib)onErr();});
+function openSheet(){sheet.hidden=false;document.body.style.overflow='hidden';q.focus();}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow='';}
+document.getElementById('ropen').addEventListener('click',openSheet);
+document.getElementById('rclose').addEventListener('click',closeSheet);
+document.getElementById('rback').addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
+function makeRow(x,dead){
+var a=document.createElement('div');a.className='row st'+(dead?' dim':'');a.setAttribute('role','button');a.setAttribute('tabindex','0');a._s=x;
+var s=document.createElement('span');s.className='rt';var b=document.createElement('b');b.textContent=x.name;s.appendChild(b);
+if(x.note){var sm=document.createElement('small');sm.textContent=x.note;s.appendChild(sm);}
+a.appendChild(s);
+if(dead){var g=document.createElement('span');g.className='rtag dead';g.textContent='قد لا تعمل الآن';a.appendChild(g);}
+function pick(){closeSheet();start(x);}
+a.addEventListener('click',pick);
+a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+box.appendChild(a);rows.push(a);}
+fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+box.innerHTML='';
+var live=(d.radios||[]).filter(function(x){return !DEAD[x.id];});
+var dead=(d.radios||[]).filter(function(x){return DEAD[x.id];});
+playList=[CAIRO].concat(live);
+makeRow(CAIRO,false);
+live.forEach(function(x){makeRow(x,false);});
+dead.forEach(function(x){makeRow(x,true);});
+q.addEventListener('input',function(){var v=n(q.value.trim());rows.forEach(function(r){r.hidden=!!v&&n(r.textContent).indexOf(v)<0;});});
+ui();
+}).catch(function(){box.innerHTML='';document.getElementById('rfail').hidden=false;});
+ui();
+})();
+</script>
