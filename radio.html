@@ -38,7 +38,7 @@ var audio=document.getElementById('radio'),hlsV=document.getElementById('rhls'),
 var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),rprev=document.getElementById('rprev'),rnext=document.getElementById('rnext'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
 var CAIRO={id:'eg-cairo',hls:true,name:'إذاعة القرآن الكريم من القاهرة',note:'البث الرسمي من القاهرة',url:'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'};
 var DEAD={1:1,6:1,9:1,15:1,16:1,23:1,25:1,37:1,40:1,43:1,44:1,47:1,50:1,55:1,57:1,67:1,68:1,77:1,93:1,94:1,97:1,98:1,139:1,274:1,307:1,21114:1,109039:1,109043:1,109051:1,109057:1,109084:1};
-var rows=[],playList=[],cur=null,playing=false,failN=0,tok=0,hlsLib=null;
+var rows=[],playList=[],cur=null,playing=false,failN=0,tok=0,hlsLib=null,lastRetried=null;
 function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
 function ui(){rplay.disabled=!playList.length;rprev.disabled=!playList.length;rnext.disabled=!playList.length;
 icp.style.display=playing?'none':'';ics.style.display=playing?'':'none';rlive.style.display=playing?'inline-flex':'none';
@@ -46,8 +46,10 @@ rhint.textContent=playing?'':(cur?'اضغط تشغيل للاستماع':'اخت
 function stopAll(){tok++;audio.pause();audio.removeAttribute('src');audio.load();hlsV.pause();hlsV.removeAttribute('src');hlsV.load();
 if(hlsLib){try{hlsLib.destroy();}catch(e){}hlsLib=null;}
 playing=false;rows.forEach(function(r){r.classList.remove('on');});ui();}
-function onPlay(){playing=true;failN=0;ui();}
-function onErr(){if(!cur)return;failN++;
+function onPlay(){playing=true;failN=0;lastRetried=null;ui();}
+function onErr(){if(!cur)return;
+if(lastRetried!==cur.id){lastRetried=cur.id;setTimeout(function(){if(cur&&lastRetried===cur.id)start(cur);},900);return;}
+failN++;
 if(failN<3&&playList.length>1){var i=playList.indexOf(cur);var nx=playList[(i+1)%playList.length];if(nx&&nx!==cur){start(nx);return;}}
 now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';playing=false;ui();}
 function start(x){var t=++tok;cur=x;
