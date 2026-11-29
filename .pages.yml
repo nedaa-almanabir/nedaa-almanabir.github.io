@@ -19,7 +19,7 @@ content:
         type: select
         required: true
         options:
-          values: [الأخلاق, الأسرة, الإيمان, العبادات, السيرة, المعاملات, مناسبات, أخرى]
+          values: [الإيمان, الأسرة, الأخلاق, المناسبات]
       - name: summary
         label: ملخص قصير (سطر واحد)
         type: text

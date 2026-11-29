@@ -32,7 +32,7 @@ input[type=search]{width:100%;padding:12px;font:inherit;border:1px solid var(--g
 .rt{display:flex;flex-direction:column}.rt b{font-size:1.15rem}.rt span{color:rgba(32,48,42,.72);font-size:1rem}
 .rtag{color:var(--g2);white-space:nowrap}
 .topic{color:var(--gold);margin:20px 0 0}.meta{color:rgba(32,48,42,.7);margin:0}
-.p{font-size:var(--psz,1.3rem);line-height:2.1;margin:0 0 16px;text-align:justify}
+#sermon-body p,.p{font-size:var(--psz,1.3rem);line-height:2.1;margin:0 0 16px;text-align:justify}
 .ayah{color:var(--g2);font-weight:700}
 .callout{border-inline-start:3px solid var(--gold);background:rgba(255,255,255,.6);padding:10px 14px;border-radius:6px;font-size:1rem}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0}
@@ -73,7 +73,7 @@ body{background:#fff}
 .hero .title{font-size:1.5rem}
 .orn{display:none}
 h2{font-size:1.35rem}
-.p{--psz:1.15rem;line-height:2}
+#sermon-body p,.p{--psz:1.15rem;line-height:2}
 }
 @media print{.hero::after{display:none!important}}
 
@@ -109,3 +109,6 @@ h2{font-size:1.35rem}
 .rt small{color:rgba(32,48,42,.62);font-size:.9rem}
 .rtag.dead{color:#9c5a2f;font-size:.85rem;white-space:nowrap}
 @media print{.rcard,.rsheet{display:none!important}}
+
+.stitle{font-family:"NM Amiri",serif;font-weight:700;color:var(--g);font-size:1.75rem;line-height:1.5;margin:4px 0 6px}
+@media print{.stitle{font-size:1.35rem}}
