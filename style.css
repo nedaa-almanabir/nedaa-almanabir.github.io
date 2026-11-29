@@ -130,3 +130,8 @@ body{font-size:12pt;line-height:1.9}
 a{color:#000!important;text-decoration:none!important}
 .note{font-size:9pt;color:#444}
 }
+
+
+/* share links: comfortable tap targets */
+.share a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700}
+@media(max-width:600px){.share{font-size:1.05rem}.nav a{padding:8px 12px;font-size:1.05rem}}
