@@ -190,7 +190,7 @@ function render(){
   mn.innerHTML=`<div class="card"><h3>فرقي المفضلة</h3>${favs.map(id=>`<div class="tm"><img src="${(teams[id]||{}).logo||""}"><span>${(teams[id]||{}).n||id}</span><button class="star on" data-t="${id}">✕</button></div>`).join("")||'<div class="note">لسه مفيش.</div>'}
   <input class="s" id="q" placeholder="دوّر على فريق (بالعربي)، مثلا الأهلي..."><div id="res"></div></div>
   <div class="card"><h3>الإشعارات</h3><div class="note">لما فريقك يسجّل أو يستقبل هدف هييجيلك إشعار. التعليق الصوتي: صوت التليفون بينطق الجول للفرق المفضلة بس، بتأخير 30-60 ثانية عن التلفزيون. محتاج صوت عربي متحمّل على التليفون.</div>
-  <button class="btn" id="spk">${ld("speak",false)?"🔊 التعليق الصوتي شغال (دوس لإيقافه)":"🔈 شغّل التعليق الصوتي"}</button> <button class="btn" id="perm">فعّل الإشعارات</button> <button class="btn" id="test">جرّب إشعار</button><div class="note" id="pn">${N?"التطبيق بيتابع الماتشات حتى وهو مقفول.":(perm==="granted"?"الإشعارات متفعلة. لازم التطبيق يكون مفتوح (ولو في الخلفية).":"")}</div></div>
+  <button class="btn" id="spk">${ld("speak",false)?"🔊 التعليق الصوتي شغال (دوس لإيقافه)":"🔈 شغّل التعليق الصوتي"}</button> <button class="btn" id="vt">🎙️ جرّب الصوت</button> <button class="btn" id="perm">فعّل الإشعارات</button> <button class="btn" id="test">جرّب إشعار</button><div class="note" id="pn">${N?"التطبيق بيتابع الماتشات حتى وهو مقفول.":(perm==="granted"?"الإشعارات متفعلة. لازم التطبيق يكون مفتوح (ولو في الخلفية).":"")}</div></div>
   <div class="card"><h3>معلومات مهمة</h3><div class="note">• النتايج والترتيب من 365Scores (مصدر مجاني غير رسمي)، وبتتحدّث كل 30 ثانية لما يكون في ماتش شغال. ممكن تتأخر شوية عن التلفزيون أو تقف.<br>• لو اخترت فريق كنت مختاره في النسخة القديمة، اختاره تاني.<br>• القنوات الناقلة متوقعة حسب حقوق البث للبطولة في مصر (مش بتتأكد لكل ماتش)، راجع جدول القناة.<br>• الإشعارات وهو مقفول شغالة في نسخة الأندرويد (APK) بس.</div></div>`;
  }
 }
@@ -204,6 +204,8 @@ document.addEventListener("click",e=>{
  const n=e.target.closest("nav button");if(n){view=n.dataset.v;render();scrollTo(0,0);return}
  if(e.target.id==="perm"){if(N)N.askPermission();else if("Notification"in window)Notification.requestPermission().then(render);else toast("المتصفح ده مش بيدعم الإشعارات")}
  if(e.target.id==="spk"){const v=!ld("speak",false);sv("speak",v);if(N){try{N.setSpeak(v)}catch(x){}}render();if(v)notify("التعليق الصوتي شغال","تجربة")}
+ if(e.target.id==="vt"){if(N){try{N.testVoice()}catch(x){toast("الميزة دي محتاجة النسخة الأخيرة من التطبيق")}}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance("جووول! الأهلي سجّل. ده اختبار الصوت");u.lang="ar";speechSynthesis.speak(u);toast("لو مسمعتش صوت، المتصفح ما عندوش صوت عربي")}else toast("المتصفح ده مش بيدعم الصوت")}
+ if(e.target.id==="otts"&&N){try{N.openTts()}catch(x){}}
  if(e.target.id==="test")notify("جووول! ⚽ تجربة","فريقك سجّل هدف (ده إشعار تجريبي)");
 });
 function resSearch(){
@@ -256,6 +258,7 @@ async function fillDet(gid){
   $("#dt").innerHTML=h;
  }catch(e){$("#dt").innerHTML='<div class="top"><span>تفاصيل المباراة</span><button onclick="closeDet()">✕</button></div><div class="err">مقدرتش أجيب التفاصيل دلوقتي.</div>'}
 }
+window.ttsResult=c=>{const m={ok:"الصوت العربي شغال. لو مسمعتش حاجة، ارفع صوت الميديا في التليفون.",nolang:"التليفون مفيهوش صوت عربي متحمّل. افتح إعدادات تحويل النص لكلام ونزّل بيانات الصوت العربي (مثلا Google Speech Services) وجرّب تاني.",noengine:"مفيش محرك نطق على التليفون أو مش شغال. ثبّت Speech Services by Google من المتجر وجرّب تاني."}[c]||c;toast(m);if(c!=="ok"){$("#pn")&&($("#pn").innerHTML=m+' <button class="btn" id="otts">افتح إعدادات الصوت</button>')}};
 function sync(){if(N){try{N.setFavs(JSON.stringify(favs))}catch(e){}}}
 if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
