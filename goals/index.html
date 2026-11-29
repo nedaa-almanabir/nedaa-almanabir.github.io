@@ -126,6 +126,7 @@ async function load(){
 function schedule(){clearTimeout(timer);const live=events.some(m=>m.state==="in");timer=setTimeout(load,live?30000:120000)}
 function notify(title,body){
  toast(title+"\n"+body);
+ if(ld("speak",false)&&!N&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(title.replace(/[^\p{L}\p{N} ]/gu," ")+". النتيجة "+body.replace(/-/g,"،"));u.lang="ar";speechSynthesis.speak(u)}catch(e){}}
  if(navigator.vibrate)navigator.vibrate([200,100,200]);
  try{if(Notification.permission==="granted"&&!N){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:"icon-192.png",tag:"g"+Date.now()}))}}catch(e){}
 }
@@ -188,8 +189,8 @@ function render(){
   const perm=("Notification"in window)?Notification.permission:"na";
   mn.innerHTML=`<div class="card"><h3>فرقي المفضلة</h3>${favs.map(id=>`<div class="tm"><img src="${(teams[id]||{}).logo||""}"><span>${(teams[id]||{}).n||id}</span><button class="star on" data-t="${id}">✕</button></div>`).join("")||'<div class="note">لسه مفيش.</div>'}
   <input class="s" id="q" placeholder="دوّر على فريق (بالعربي)، مثلا الأهلي..."><div id="res"></div></div>
-  <div class="card"><h3>الإشعارات</h3><div class="note">لما فريقك يسجّل أو يستقبل هدف هييجيلك إشعار.</div>
-  <button class="btn" id="perm">فعّل الإشعارات</button> <button class="btn" id="test">جرّب إشعار</button><div class="note" id="pn">${N?"التطبيق بيتابع الماتشات حتى وهو مقفول.":(perm==="granted"?"الإشعارات متفعلة. لازم التطبيق يكون مفتوح (ولو في الخلفية).":"")}</div></div>
+  <div class="card"><h3>الإشعارات</h3><div class="note">لما فريقك يسجّل أو يستقبل هدف هييجيلك إشعار. التعليق الصوتي: صوت التليفون بينطق الجول للفرق المفضلة بس، بتأخير 30-60 ثانية عن التلفزيون. محتاج صوت عربي متحمّل على التليفون.</div>
+  <button class="btn" id="spk">${ld("speak",false)?"🔊 التعليق الصوتي شغال (دوس لإيقافه)":"🔈 شغّل التعليق الصوتي"}</button> <button class="btn" id="perm">فعّل الإشعارات</button> <button class="btn" id="test">جرّب إشعار</button><div class="note" id="pn">${N?"التطبيق بيتابع الماتشات حتى وهو مقفول.":(perm==="granted"?"الإشعارات متفعلة. لازم التطبيق يكون مفتوح (ولو في الخلفية).":"")}</div></div>
   <div class="card"><h3>معلومات مهمة</h3><div class="note">• النتايج والترتيب من 365Scores (مصدر مجاني غير رسمي)، وبتتحدّث كل 30 ثانية لما يكون في ماتش شغال. ممكن تتأخر شوية عن التلفزيون أو تقف.<br>• لو اخترت فريق كنت مختاره في النسخة القديمة، اختاره تاني.<br>• القنوات الناقلة متوقعة حسب حقوق البث للبطولة في مصر (مش بتتأكد لكل ماتش)، راجع جدول القناة.<br>• الإشعارات وهو مقفول شغالة في نسخة الأندرويد (APK) بس.</div></div>`;
  }
 }
@@ -202,6 +203,7 @@ document.addEventListener("click",e=>{
  const f=e.target.closest("[data-fl]");if(f){onlyLive=f.dataset.fl==="1";render();return}
  const n=e.target.closest("nav button");if(n){view=n.dataset.v;render();scrollTo(0,0);return}
  if(e.target.id==="perm"){if(N)N.askPermission();else if("Notification"in window)Notification.requestPermission().then(render);else toast("المتصفح ده مش بيدعم الإشعارات")}
+ if(e.target.id==="spk"){const v=!ld("speak",false);sv("speak",v);if(N){try{N.setSpeak(v)}catch(x){}}render();if(v)notify("التعليق الصوتي شغال","تجربة")}
  if(e.target.id==="test")notify("جووول! ⚽ تجربة","فريقك سجّل هدف (ده إشعار تجريبي)");
 });
 function resSearch(){
@@ -257,5 +259,5 @@ async function fillDet(gid){
 function sync(){if(N){try{N.setFavs(JSON.stringify(favs))}catch(e){}}}
 if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
-sync();render();load();
+sync();if(N){try{N.setSpeak(ld("speak",false))}catch(e){}}render();load();
 </script></body></html>
