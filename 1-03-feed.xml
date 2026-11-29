@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>نداء المنابر — خطب الجمعة المكتوبة</title>
+<link>{{ '/' | absolute_url }}</link>
+<description>مكتبة خطب الجمعة المكتوبة، مرتبة حسب الموضوع، تُقرأ وتُحمَّل مجانًا.</description>
+<language>ar</language>
+<atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+{% for s in site.sermons %}<item>
+<title>{{ s.title | xml_escape }}</title>
+<link>{{ s.url | absolute_url }}</link>
+<guid isPermaLink="true">{{ s.url | absolute_url }}</guid>
+<description>{{ s.summary | xml_escape }}</description>
+{% if s.topic %}<category>{{ s.topic | xml_escape }}</category>{% endif %}
+</item>
+{% endfor %}</channel>
+</rss>
