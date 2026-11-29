@@ -9,6 +9,8 @@
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html', '' }}">
+<link rel="alternate" type="application/rss+xml" title="نداء المنابر — RSS" href="{{ '/feed.xml' | absolute_url }}">
+{% if page.url == "/" %}<link rel="alternate" hreflang="ar" href="{{ '/' | absolute_url }}"><link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}"><link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">{% endif %}
 <meta property="og:type" content="{% if page.layout == 'sermon' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="نداء المنابر">
@@ -60,9 +62,10 @@
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
 <p class="note">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء.</p>
 <p class="note"><a href="index.html">الخطب</a> · <a href="books.html">الكتب</a> · <a href="adab-al-jumaa.html">آداب الجمعة</a> · <a href="awqaf.html">الأوقاف</a> · <a href="radio.html">الراديو</a> · <a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
-<p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.</p>
+<p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع. · <a href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">English</a></p>
 </div>
 {% if page.url == "/" %}<script src="search.js"></script>{% endif %}
 </body>
 </html>
+
 
