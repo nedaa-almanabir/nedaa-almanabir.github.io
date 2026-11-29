@@ -65,7 +65,9 @@
 <p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع. · <a href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">English</a></p>
 </div>
 {% if page.url == "/" %}<script src="search.js"></script>{% endif %}
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 </body>
 </html>
+
 
 
