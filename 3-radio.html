@@ -1,0 +1,69 @@
+---
+layout: default
+title: "الراديو"
+description: "استمع إلى إذاعات القرآن الكريم بث مباشر بأصوات أشهر القراء، من خدمة mp3quran.net، دون تحميل ودون تسجيل."
+---
+<h2>راديو القرآن الكريم</h2>
+<p>بث مباشر لإذاعات التلاوة بأصوات أشهر القراء. اختر الإذاعة واضغط تشغيل؛ لا يبدأ الصوت إلا بطلب منك.</p>
+<div class="rcard">
+<p class="rlive" id="rlive" style="display:none"><span class="rdot"></span> بث مباشر</p>
+<p class="rnow" id="now">لم يبدأ التشغيل بعد.</p>
+<button type="button" class="rplay" id="rplay" aria-label="تشغيل" disabled>
+<svg id="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+<svg id="ic-stop" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 6h12v12H6z"/></svg>
+</button>
+<p class="rhint" id="rhint">اختر إذاعة للبدء</p>
+<button type="button" class="rchoose" id="ropen" aria-haspopup="dialog">اختر إذاعة</button>
+<audio id="radio" preload="none"></audio>
+</div>
+<div class="rsheet" id="rsheet" hidden>
+<div class="rback" id="rback"></div>
+<div class="rpanel" role="dialog" aria-label="قائمة الإذاعات">
+<div class="rgrip"></div>
+<div class="rhead"><b>الإذاعات</b><button type="button" class="btn" id="rclose">إغلاق</button></div>
+<label class="lbl" for="rq">ابحث في الإذاعات</label><input id="rq" type="search" autocomplete="off">
+<div id="stations" class="rlist"><p class="count">جار تحميل قائمة الإذاعات...</p></div>
+<p id="rfail" hidden>تعذر تحميل قائمة الإذاعات الآن. أغلق القائمة وحاول مرة أخرى.</p>
+</div>
+</div>
+<p class="callout">المصدر: <a href="https://mp3quran.net" rel="noopener" target="_blank">موقع mp3quran.net</a>. التلاوات لأصحابها من القراء، والبث مقدم من خدمة mp3quran.net التي تصرح بإتاحة موادها للجميع. الاستماع يتم عبر اتصال مباشر من متصفحك بخوادمهم، ولا نستضيف أي ملف صوتي على موقعنا.</p>
+<script>
+(function(){
+var audio=document.getElementById('radio'),now=document.getElementById('now'),box=document.getElementById('stations'),q=document.getElementById('rq');
+var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
+var rows=[],cur=null,playing=false;
+function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
+function ui(){rplay.disabled=!cur;icp.style.display=playing?'none':'';ics.style.display=playing?'':'none';rlive.style.display=playing?'inline-flex':'none';
+rhint.textContent=playing?'':(cur?'اضغط تشغيل للاستماع':'اختر إذاعة للبدء');}
+function stop(){audio.pause();audio.removeAttribute('src');audio.load();playing=false;rows.forEach(function(r){r.classList.remove('on');});ui();}
+function fail(){now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';playing=false;ui();}
+function openSheet(){sheet.hidden=false;document.body.style.overflow='hidden';q.focus();}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow='';}
+document.getElementById('ropen').addEventListener('click',openSheet);
+document.getElementById('rclose').addEventListener('click',closeSheet);
+document.getElementById('rback').addEventListener('click',closeSheet);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
+audio.addEventListener('error',function(){if(audio.getAttribute('src'))fail();});
+audio.addEventListener('ended',function(){playing=false;ui();});
+rplay.addEventListener('click',function(){
+if(!cur)return;
+if(playing){stop();now.textContent='متوقف: '+cur.name;return;}
+now.textContent='يعمل الآن: '+cur.name;
+audio.src=cur.url;
+audio.play().then(function(){playing=true;ui();}).catch(fail);
+});
+fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+box.innerHTML='';
+(d.radios||[]).forEach(function(x){
+var a=document.createElement('div');a.className='row st';a.setAttribute('role','button');a.setAttribute('tabindex','0');
+var s=document.createElement('span');s.className='rt';var t=document.createElement('b');t.textContent=x.name;s.appendChild(t);a.appendChild(s);
+function pick(){rows.forEach(function(r){r.classList.remove('on');});stop();cur=x;a.classList.add('on');closeSheet();now.textContent='يعمل الآن: '+x.name;audio.src=x.url;audio.play().then(function(){playing=true;ui();}).catch(fail);}
+a.addEventListener('click',pick);
+a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+box.appendChild(a);rows.push(a);
+});
+q.addEventListener('input',function(){var v=n(q.value.trim());rows.forEach(function(r){r.hidden=!!v&&n(r.textContent).indexOf(v)<0;});});
+}).catch(function(){box.innerHTML='';document.getElementById('rfail').hidden=false;});
+ui();
+})();
+</script>
