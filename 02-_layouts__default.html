@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.layout == "sermon" %}{% assign st = page.title | remove_first: "خطبة الجمعة عن " | remove_first: "خطبة جمعة عن " | remove_first: "خطبة الجمعة" | remove_first: "خطبة " %}{% assign t = "خطبة جمعة عن " | append: st %}{% else %}{% assign t = page.title | default: site.title %}{% endif %}
+{% assign d = page.summary | default: site.description %}
+<title>{% if page.layout == "sermon" %}{{ t }}: نص مكتوب | {{ site.title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}نداء المنابر: مكتبة خطب الجمعة وكتب الخطب{% endif %}</title>
+<meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html', '' }}">
+<meta property="og:type" content="{% if page.layout == 'sermon' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="نداء المنابر">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ d | strip_html | normalize_whitespace | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url | replace: 'index.html', '' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{{ '/og-image.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0f4d3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
+      "url": "{{ '/' | absolute_url }}",
+      "name": "نداء المنابر",
+      "alternateName": ["نداء المنابر", "نداء المنابر مكتبة خطب الجمعة", "Nidaa al-Manabir", "Nidaa Al Manabir"],
+      "description": "مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.",
+      "inLanguage": "ar",
+      "publisher": { "@id": "{{ '/' | absolute_url }}#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": "نداء المنابر",
+      "alternateName": "Nidaa al-Manabir",
+      "url": "{{ '/' | absolute_url }}"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4056190640878444" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="card">
+<header class="hero"><p class="bism">بسم الله الرحمن الرحيم</p>{% if page.layout == "sermon" %}<p class="title"><a href="index.html">نداء المنابر</a></p>{% else %}<h1 class="title"><a href="index.html">نداء المنابر</a></h1>{% endif %}<p class="sub">مكتبة خطب الجمعة وكتب الخطب</p><span class="orn" aria-hidden="true"></span></header>
+<nav class="nav" aria-label="أقسام الموقع"><a href="index.html"{% if page.layout == "sermon" or page.url == "/" %} aria-current="page"{% endif %}>الخطب</a><a href="books.html"{% if page.url == "/books.html" %} aria-current="page"{% endif %}>الكتب</a><a href="adab-al-jumaa.html"{% if page.url == "/adab-al-jumaa.html" %} aria-current="page"{% endif %}>آداب الجمعة</a><a href="awqaf.html"{% if page.url == "/awqaf.html" %} aria-current="page"{% endif %}>الأوقاف</a><a href="radio.html"{% if page.url == "/radio.html" %} aria-current="page"{% endif %}>الراديو</a><a href="about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>من نحن</a></nav>
+<main>
+{{ content }}
+</main>
+<p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
+<p class="note">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء.</p>
+<p class="note"><a href="index.html">الخطب</a> · <a href="books.html">الكتب</a> · <a href="adab-al-jumaa.html">آداب الجمعة</a> · <a href="awqaf.html">الأوقاف</a> · <a href="radio.html">الراديو</a> · <a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+<p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.</p>
+</div>
+{% if page.url == "/" %}<script src="search.js"></script>{% endif %}
+</body>
+</html>
+
