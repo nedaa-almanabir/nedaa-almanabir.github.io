@@ -57,6 +57,7 @@ input.s{width:100%;padding:11px;border:1px solid #cdd8d2;border-radius:10px;font
 .ln{columns:2;font-size:13px;line-height:1.9}
 #toast{position:fixed;top:12px;left:12px;right:12px;background:#0b3d2e;color:#fff;padding:14px;border-radius:12px;z-index:20;font-size:16px;display:none;text-align:center;box-shadow:0 4px 14px #0006}
 .st{overflow-x:auto;white-space:nowrap}.tb{width:100%;border-collapse:collapse;background:#fff;font-size:13px}.tb th,.tb td{padding:7px 4px;text-align:center;border-bottom:1px solid #eee}.tb .tn{text-align:right;white-space:nowrap}.tb img{width:20px;height:20px;vertical-align:middle;margin-left:6px}.tb tr.fv{background:#fff6d6}
+.acts{display:flex;gap:8px;justify-content:center;margin:8px 0}
 </style></head><body>
 <div id="toast"></div>
 <header><h1><span>⚽ أهداف</span><small id="upd"></small></h1>
@@ -191,6 +192,8 @@ function render(){
   <input class="s" id="q" placeholder="دوّر على فريق (بالعربي)، مثلا الأهلي..."><div id="res"></div></div>
   <div class="card"><h3>الإشعارات</h3><div class="note">لما فريقك يسجّل أو يستقبل هدف هييجيلك إشعار. التعليق الصوتي: صوت التليفون بينطق الجول للفرق المفضلة بس، بتأخير 30-60 ثانية عن التلفزيون. محتاج صوت عربي متحمّل على التليفون.</div>
   <button class="btn" id="spk">${ld("speak",false)?"🔊 التعليق الصوتي شغال (دوس لإيقافه)":"🔈 شغّل التعليق الصوتي"}</button> <button class="btn" id="vt">🎙️ جرّب الصوت</button> <button class="btn" id="perm">فعّل الإشعارات</button> <button class="btn" id="test">جرّب إشعار</button><div class="note" id="pn">${N?"التطبيق بيتابع الماتشات حتى وهو مقفول.":(perm==="granted"?"الإشعارات متفعلة. لازم التطبيق يكون مفتوح (ولو في الخلفية).":"")}</div></div>
+  <div class="card"><h3>🕌 تذكير الصلاة</h3><div class="note">لو فريقك المفضل بيلعب وقت الصلاة (توقيت القاهرة، الهيئة المصرية العامة للمساحة) هييجيلك تنبيه بنغمة هادية وصوت "لا تنسَ الصلاة". مفيش أذان ولا تلاوة.${N&&N.prayerTimes?"<br>مواعيد النهارده: "+N.prayerTimes():""}</div><button class="btn" id="pry">${ld("prayer",true)?"✅ تذكير الصلاة شغال (دوس لإيقافه)":"⛔ تذكير الصلاة واقف (دوس لتشغيله)"}</button> <button class="btn" id="ptest">جرّب التنبيه</button></div>
+  <div class="card"><h3>الودجت</h3><div class="note">ضغطة طويلة على شاشة الموبايل الرئيسية ثم "الودجت" ثم "أهداف": بتعرض ماتش فريقك المفضل (لايف أو الجاي أو الأخير) وبتتحدث مع الخدمة اللي بتتابع الأهداف. محتاج فريق مفضل. وفي التفاصيل: التشكيل بيجيلك إشعار قبل الماتش بساعة تقريبا لو المصدر نزّله.</div></div>
   <div class="card"><h3>معلومات مهمة</h3><div class="note">• النتايج والترتيب من 365Scores (مصدر مجاني غير رسمي)، وبتتحدّث كل 30 ثانية لما يكون في ماتش شغال. ممكن تتأخر شوية عن التلفزيون أو تقف.<br>• لو اخترت فريق كنت مختاره في النسخة القديمة، اختاره تاني.<br>• القنوات الناقلة متوقعة حسب حقوق البث للبطولة في مصر (مش بتتأكد لكل ماتش)، راجع جدول القناة.<br>• الإشعارات وهو مقفول شغالة في نسخة الأندرويد (APK) بس.</div></div>`;
  }
 }
@@ -204,6 +207,10 @@ document.addEventListener("click",e=>{
  const n=e.target.closest("nav button");if(n){view=n.dataset.v;render();scrollTo(0,0);return}
  if(e.target.id==="perm"){if(N)N.askPermission();else if("Notification"in window)Notification.requestPermission().then(render);else toast("المتصفح ده مش بيدعم الإشعارات")}
  if(e.target.id==="spk"){const v=!ld("speak",false);sv("speak",v);if(N){try{N.setSpeak(v)}catch(x){}}render();if(v)notify("التعليق الصوتي شغال","تجربة")}
+ if(e.target.dataset.act==="cal"){addCal();return}
+ if(e.target.dataset.act==="shr"){shareRes();return}
+ if(e.target.id==="pry"){const v=!ld("prayer",true);sv("prayer",v);if(N){try{N.setPrayer(v)}catch(x){}}render();return}
+ if(e.target.id==="ptest"){if(N){try{N.testPrayer()}catch(x){toast("محتاج النسخة الأخيرة")}}else notify("لا تنسَ الصلاة 🕌","الصلاة أحسن من الماتش (تجربة)");return}
  if(e.target.id==="vt"){if(N){try{N.testVoice()}catch(x){toast("الميزة دي محتاجة النسخة الأخيرة من التطبيق")}}else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance("جووول! الأهلي سجّل. ده اختبار الصوت");u.lang="ar";speechSynthesis.speak(u);toast("لو مسمعتش صوت، المتصفح ما عندوش صوت عربي")}else toast("المتصفح ده مش بيدعم الصوت")}
  if(e.target.id==="otts"&&N){try{N.openTts()}catch(x){}}
  if(e.target.id==="test")notify("جووول! ⚽ تجربة","فريقك سجّل هدف (ده إشعار تجريبي)");
@@ -245,6 +252,8 @@ async function fillDet(gid){
   const logo=c=>"https://imagecache.365scores.com/image/upload/f_png,w_64,h_64,c_limit,q_auto:eco,dpr_2,d_Competitors:default1.png/Competitors/"+c.id;
   let h=`<div class="top"><span>${G.competitionDisplayName||""}</span><button onclick="closeDet()">✕</button></div>
   <div class="big"><div><img src="${logo(H)}"><div class="n">${H.name}</div></div><div><div class="s">${Math.max(0,A.score)} - ${Math.max(0,H.score)}</div><div class="${live?"live":""}" style="font-size:13px">${live?"جاري اللعب "+(G.gameTimeDisplay||""):G.statusText}</div></div><div><img src="${logo(A)}"><div class="n">${A.name}</div></div></div>`;
+  window.curG={H,A,G};
+  h+=`<div class="acts"><button class="btn" data-act="cal">📅 ضيف للتقويم</button> <button class="btn" data-act="shr">🖼️ شارك النتيجة</button></div>`;
   const tv=(G.tvNetworks||[]).map(x=>x.name).join("، ");
   h+=`<div class="sec"><h4>القناة الناقلة</h4>${tv||"مش متاحة في المصدر لهذا الماتش"}${G.venue&&G.venue.name?"<br>الملعب: "+G.venue.name:""}</div>`;
   const evs=(G.events||[]).filter(e=>e.isMajor!==false||true);
@@ -258,9 +267,28 @@ async function fillDet(gid){
   $("#dt").innerHTML=h;
  }catch(e){$("#dt").innerHTML='<div class="top"><span>تفاصيل المباراة</span><button onclick="closeDet()">✕</button></div><div class="err">مقدرتش أجيب التفاصيل دلوقتي.</div>'}
 }
-window.ttsResult=c=>{const m={ok:"الصوت العربي شغال. لو مسمعتش حاجة، ارفع صوت الميديا في التليفون.",nolang:"التليفون مفيهوش صوت عربي متحمّل. افتح إعدادات تحويل النص لكلام ونزّل بيانات الصوت العربي (مثلا Google Speech Services) وجرّب تاني.",noengine:"مفيش محرك نطق على التليفون أو مش شغال. ثبّت Speech Services by Google من المتجر وجرّب تاني."}[c]||c;toast(m);if(c!=="ok"){$("#pn")&&($("#pn").innerHTML=m+' <button class="btn" id="otts">افتح إعدادات الصوت</button>')}};
+
+function drawShare(){
+ const {H,A,G}=window.curG,c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,"#0b3d2e");g.addColorStop(1,"#14724f");x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.textAlign="center";x.direction="rtl";x.fillStyle="#ffd84d";x.font="bold 48px sans-serif";x.fillText(G.competitionDisplayName||"",540,130);
+ x.fillStyle="#fff";x.font="bold 190px sans-serif";x.direction="ltr";x.fillText("-",540,520);x.fillText(String(Math.max(0,H.score)),680,520);x.fillText(String(Math.max(0,A.score)),400,520);x.direction="rtl";
+ x.font="bold 64px sans-serif";const wrap=(t,cx,y)=>{const w=t.split(" ");let l1="",l2="";w.forEach(k=>{if((l1+" "+k).length<=13||!l1)l1=(l1+" "+k).trim();else l2=(l2+" "+k).trim()});x.fillText(l1,cx,y);if(l2)x.fillText(l2,cx,y+76)};
+ wrap(H.name,810,700);wrap(A.name,270,700);
+ x.fillStyle="#cfe9dc";x.font="44px sans-serif";x.fillText(G.statusGroup===3?"جاري اللعب "+(G.gameTimeDisplay||""):G.statusText,540,880);
+ x.font="36px sans-serif";x.fillText(new Date(G.startTime).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}),540,945);
+ x.fillStyle="#ffd84d";x.font="bold 40px sans-serif";x.fillText("⚽ أهداف",540,1030);
+ return c;
+}
+function shareRes(){if(!window.curG)return;const c=drawShare();
+ if(N&&N.shareImage){try{N.shareImage(c.toDataURL("image/png").split(",")[1])}catch(e){toast("المشاركة محتاجة النسخة الأخيرة من التطبيق")}}
+ else c.toBlob(b=>{const f=new File([b],"score.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="score.png";a.click()}})}
+function addCal(){if(!window.curG)return;const {H,A,G}=window.curG,st=new Date(G.startTime).getTime(),en=st+2*3600000,t=H.name+" × "+A.name,loc=(G.venue&&G.venue.name)||"";
+ if(N&&N.addCal){try{N.addCal(t,st,en,loc)}catch(e){toast("التقويم محتاج النسخة الأخيرة من التطبيق")}}
+ else{const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,"");const ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:"+z(st)+"\r\nDTEND:"+z(en)+"\r\nSUMMARY:"+t+"\r\nLOCATION:"+loc+"\r\nEND:VEVENT\r\nEND:VCALENDAR";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="match.ics";a.click()}}
+window.ttsResult=c=>{const m={nocal:"مفيش تطبيق تقويم على التليفون.",noshare:"مقدرتش أشارك الصورة.",ok:"الصوت العربي شغال. لو مسمعتش حاجة، ارفع صوت الميديا في التليفون.",nolang:"التليفون مفيهوش صوت عربي متحمّل. افتح إعدادات تحويل النص لكلام ونزّل بيانات الصوت العربي (مثلا Google Speech Services) وجرّب تاني.",noengine:"مفيش محرك نطق على التليفون أو مش شغال. ثبّت Speech Services by Google من المتجر وجرّب تاني."}[c]||c;toast(m);if(c==="nolang"||c==="noengine"){$("#pn")&&($("#pn").innerHTML=m+' <button class="btn" id="otts">افتح إعدادات الصوت</button>')}};
 function sync(){if(N){try{N.setFavs(JSON.stringify(favs))}catch(e){}}}
 if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
-sync();if(N){try{N.setSpeak(ld("speak",false))}catch(e){}}render();load();
+sync();if(N){try{N.setSpeak(ld("speak",false));N.setPrayer(ld("prayer",true))}catch(e){}}render();load();
 </script></body></html>
