@@ -6,11 +6,11 @@ description: "استمع إلى إذاعات القرآن الكريم بث مب
 <h2>راديو القرآن الكريم</h2>
 <p>بث مباشر لإذاعات التلاوة بأصوات أشهر القراء. اختر الإذاعة واضغط تشغيل؛ لا يبدأ الصوت إلا بطلب منك.</p>
 <div class="rcard">
-<p class="rlive" id="rlive" hidden><span class="rdot"></span> بث مباشر</p>
+<p class="rlive" id="rlive" style="display:none"><span class="rdot"></span> بث مباشر</p>
 <p class="rnow" id="now">لم يبدأ التشغيل بعد.</p>
 <button type="button" class="rplay" id="rplay" aria-label="تشغيل" disabled>
 <svg id="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-<svg id="ic-stop" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6h12v12H6z"/></svg>
+<svg id="ic-stop" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 6h12v12H6z"/></svg>
 </button>
 <p class="rhint" id="rhint">اختر إذاعة للبدء</p>
 <button type="button" class="rchoose" id="ropen" aria-haspopup="dialog">اختر إذاعة</button>
@@ -33,7 +33,7 @@ var audio=document.getElementById('radio'),now=document.getElementById('now'),bo
 var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
 var rows=[],cur=null,playing=false;
 function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
-function ui(){rplay.disabled=!cur;icp.hidden=playing;ics.hidden=!playing;rlive.hidden=!playing;
+function ui(){rplay.disabled=!cur;icp.style.display=playing?'none':'';ics.style.display=playing?'':'none';rlive.style.display=playing?'inline-flex':'none';
 rhint.textContent=playing?'':(cur?'اضغط تشغيل للاستماع':'اختر إذاعة للبدء');}
 function stop(){audio.pause();audio.removeAttribute('src');audio.load();playing=false;rows.forEach(function(r){r.classList.remove('on');});ui();}
 function fail(){now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';playing=false;ui();}
