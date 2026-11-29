@@ -76,3 +76,11 @@ h2{font-size:1.35rem}
 .p{--psz:1.15rem;line-height:2}
 }
 @media print{.hero::after{display:none!important}}
+
+.player{border:2px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.7);padding:12px 14px;margin:14px 0}
+.player .now{margin:0 0 8px;font-weight:700;color:var(--g)}
+.player audio{width:100%;display:block}
+.player .pbtns{margin:8px 0 0}
+.row.st.on{background:#fff;border-inline-start-color:var(--g2)}
+button.btn.play{flex:0 0 auto}
+@media print{.player,#stations,#rq,label[for=rq]{display:none!important}}

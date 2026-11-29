@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
-{% assign total = site.sermons | size %}{% assign iman = site.sermons | where: "topic", "الإيمان" %}{% assign usra = site.sermons | where: "topic", "الأسرة" %}{% assign akhlaq = site.sermons | where: "topic", "الأخلاق" %}{% assign munasabat = site.sermons | where: "topic", "المناسبات" %}{% assign f = site.sermons | first %}
+{% assign total = site.sermons | size %}{% assign topics = site.sermons | map: "topic" | uniq | sort %}{% assign iman = site.sermons | where: "topic", "الإيمان" %}{% assign usra = site.sermons | where: "topic", "الأسرة" %}{% assign akhlaq = site.sermons | where: "topic", "الأخلاق" %}{% assign munasabat = site.sermons | where: "topic", "المناسبات" %}{% assign f = site.sermons | first %}
 <p>خطب جمعة مكتوبة، مرتّبة حسب الموضوع، لكل خطبة صفحة كاملة تُقرأ من أولها إلى آخرها، مع إمكانية تكبير الخط وطباعتها وتحميلها.</p>
-<p class="stats"><b>{{ total }}</b> خطبة مكتوبة في <b>٤</b> موضوعات · قراءة وتحميل مجانًا</p>
+<p class="stats"><b>{{ total }}</b> خطبة مكتوبة في <b>{{ topics.size }}</b> موضوعات · قراءة وتحميل مجانًا</p>
 {% if f %}<section class="featured" aria-label="خطبة مختارة">
 <span class="badge">خطبة مختارة</span>
 <h3><a href="{{ f.url | relative_url | remove_first: '/' }}">{{ f.title }}</a></h3>
@@ -20,12 +20,14 @@ layout: default
 </div>
 <h2>مكتبة الخطب</h2>
 <label class="lbl" for="q">ابحث في الخطب</label><input id="q" type="search" autocomplete="off">
-<div class="chips" role="group" aria-label="الموضوع"><button type="button" class="chip on" data-t="">الكل</button>{% assign topics = site.sermons | map: "topic" | uniq | sort %}{% for tp in topics %}<button type="button" class="chip" data-t="{{ tp }}">{{ tp }}</button>{% endfor %}</div>
+<div class="chips" role="group" aria-label="الموضوع"><button type="button" class="chip on" data-t="">الكل</button>{% for tp in topics %}<button type="button" class="chip" data-t="{{ tp }}">{{ tp }}</button>{% endfor %}</div>
 <div id="list">{% for s in site.sermons %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}" data-topic="{{ s.topic }}" data-text="{{ s.title }} {{ s.topic }} {{ s.summary }} {{ s.content | strip_html | normalize_whitespace | escape }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.topic }}</span></a>{% endfor %}</div>
 <p id="empty" hidden>لا توجد خطبة بهذا البحث. جرّب كلمة أخرى.</p>
 <p class="count" id="count"></p>
 <h2>آداب الجمعة</h2>
 <p>ما يستحب للخطيب وللمستمعين يوم الجمعة: الغسل والطيب والتبكير والإنصات وسورة الكهف والصلاة على النبي ﷺ، وكل أدب بدليله. اقرأها في <a href="adab-al-jumaa.html">صفحة آداب الجمعة</a>.</p>
+<h2>الراديو</h2>
+<p>بث مباشر لإذاعات تلاوة القرآن الكريم بأصوات أشهر القراء، من خدمة mp3quran.net: <a href="radio.html">صفحة الراديو</a>.</p>
 <h2>موضوع خطبة الأوقاف</h2>
 <p>تعلن وزارة الأوقاف المصرية موضوعًا لخطبة الجمعة كل أسبوع. صفحة <a href="awqaf.html">موضوع خطبة الأوقاف الأسبوعي</a> تشرح من أين تتابعه من المنصة الرسمية، وكيف تستفيد منه مع خطب المكتبة.</p>
 <p class="note"><a href="about.html">من نحن</a> · <a href="books.html">كتب الخطب</a> · <a href="privacy.html">سياسة الخصوصية</a></p>

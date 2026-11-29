@@ -53,13 +53,13 @@
 <body>
 <div class="card">
 <header class="hero"><p class="bism">بسم الله الرحمن الرحيم</p><h1 class="title"><a href="index.html">نداء المنابر</a></h1><p class="sub">مكتبة خطب الجمعة وكتب الخطب</p><span class="orn" aria-hidden="true"></span></header>
-<nav class="nav" aria-label="أقسام الموقع"><a href="index.html"{% if page.layout == "sermon" or page.url == "/" %} aria-current="page"{% endif %}>الخطب</a><a href="books.html"{% if page.url == "/books.html" %} aria-current="page"{% endif %}>الكتب</a><a href="adab-al-jumaa.html"{% if page.url == "/adab-al-jumaa.html" %} aria-current="page"{% endif %}>آداب الجمعة</a><a href="awqaf.html"{% if page.url == "/awqaf.html" %} aria-current="page"{% endif %}>الأوقاف</a><a href="about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>من نحن</a></nav>
+<nav class="nav" aria-label="أقسام الموقع"><a href="index.html"{% if page.layout == "sermon" or page.url == "/" %} aria-current="page"{% endif %}>الخطب</a><a href="books.html"{% if page.url == "/books.html" %} aria-current="page"{% endif %}>الكتب</a><a href="adab-al-jumaa.html"{% if page.url == "/adab-al-jumaa.html" %} aria-current="page"{% endif %}>آداب الجمعة</a><a href="awqaf.html"{% if page.url == "/awqaf.html" %} aria-current="page"{% endif %}>الأوقاف</a><a href="radio.html"{% if page.url == "/radio.html" %} aria-current="page"{% endif %}>الراديو</a><a href="about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>من نحن</a></nav>
 <main>
 {{ content }}
 </main>
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
 <p class="note">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء.</p>
-<p class="note"><a href="index.html">الخطب</a> · <a href="books.html">الكتب</a> · <a href="adab-al-jumaa.html">آداب الجمعة</a> · <a href="awqaf.html">الأوقاف</a> · <a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+<p class="note"><a href="index.html">الخطب</a> · <a href="books.html">الكتب</a> · <a href="adab-al-jumaa.html">آداب الجمعة</a> · <a href="awqaf.html">الأوقاف</a> · <a href="radio.html">الراديو</a> · <a href="about.html">من نحن</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
 <p class="note"><a href="{{ '/' | relative_url }}">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع.</p>
 </div>
 {% if page.url == "/" %}<script src="search.js"></script>{% endif %}

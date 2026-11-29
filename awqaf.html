@@ -15,6 +15,9 @@ description: "كيف تتابع موضوع خطبة الجمعة الأسبوع�
 <li><strong>تستعين بخطبة قريبة من الموضوع:</strong> إن جاء موضوع الأسبوع في الإيمان أو الأسرة أو الأخلاق، ففي المكتبة خطب مكتوبة في هذه الموضوعات: <a href="topic-iman.html">الإيمان</a> · <a href="topic-usra.html">الأسرة</a> · <a href="topic-akhlaq.html">الأخلاق</a>.</li>
 <li><strong>تراجع قبل الإلقاء:</strong> ما في المكتبة مسودات تحتاج مراجعة عالم أو إمام، وكذلك ما تكتبه أنت.</li>
 </ul>
-<h3>تنبيه</h3>
+{% assign awc = 0 %}{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}{% assign awc = awc | plus: 1 %}{% endif %}{% endfor %}{% if awc > 0 %}<h3>خطب من المكتبة على موضوعات الأوقاف</h3>
+<p>خطب مكتوبة في مكتبتنا على موضوعات أعلنتها الأوقاف في أسابيع سابقة:</p>
+<ul class="links">{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a></li>{% endif %}{% endfor %}</ul>
+{% endif %}<h3>تنبيه</h3>
 <p>«نداء المنابر» موقع مستقل، لا يتبع وزارة الأوقاف ولا أي جهة رسمية، ولا يمثلها. نضع الرابط للإفادة، والمرجع في كل حال ما تنشره الوزارة نفسها.</p>
 <p><a class="btn" href="index.html">تصفّح الخطب</a> <a class="btn" href="books.html">كتب الخطب</a></p>
