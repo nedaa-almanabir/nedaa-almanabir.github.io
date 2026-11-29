@@ -1,0 +1,37 @@
+---
+layout: default
+title: "الراديو"
+description: "استمع إلى إذاعات القرآن الكريم بث مباشر بأصوات أشهر القراء، من خدمة mp3quran.net، دون تحميل ودون تسجيل."
+---
+<h2>راديو القرآن الكريم</h2>
+<p>بث مباشر لإذاعات التلاوة بأصوات أشهر القراء. اختر الإذاعة واضغط تشغيل؛ لا يبدأ الصوت إلا بطلب منك.</p>
+<div class="player">
+<p class="now" id="now">لم يبدأ التشغيل بعد.</p>
+<audio id="radio" controls preload="none"></audio>
+<p class="pbtns"><button type="button" class="btn" id="stop">إيقاف</button></p>
+</div>
+<label class="lbl" for="rq">ابحث في الإذاعات</label><input id="rq" type="search" autocomplete="off">
+<div id="stations"><p class="count">جار تحميل قائمة الإذاعات...</p></div>
+<p id="rfail" hidden>تعذر تحميل قائمة الإذاعات الآن. جرّب تحديث الصفحة.</p>
+<p class="callout">المصدر: <a href="https://mp3quran.net" rel="noopener" target="_blank">موقع mp3quran.net</a>. التلاوات لأصحابها من القراء، والبث مقدم من خدمة mp3quran.net التي تصرح بإتاحة موادها للجميع. الاستماع يتم عبر اتصال مباشر من متصفحك بخوادمهم، ولا نستضيف أي ملف صوتي على موقعنا.</p>
+<script>
+(function(){
+var audio=document.getElementById('radio'),now=document.getElementById('now'),box=document.getElementById('stations'),q=document.getElementById('rq');
+var rows=[];
+function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
+function stop(){audio.pause();audio.removeAttribute('src');audio.load();now.textContent='لم يبدأ التشغيل بعد.';rows.forEach(function(r){r.classList.remove('on');});}
+document.getElementById('stop').addEventListener('click',stop);
+audio.addEventListener('error',function(){if(audio.getAttribute('src'))now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';});
+fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+box.innerHTML='';
+(d.radios||[]).forEach(function(x){
+var a=document.createElement('div');a.className='row st';
+var s=document.createElement('span');s.className='rt';var t=document.createElement('b');t.textContent=x.name;s.appendChild(t);
+var b=document.createElement('button');b.type='button';b.className='btn play';b.textContent='تشغيل';
+b.addEventListener('click',function(){stop();audio.src=x.url;now.textContent='يعمل الآن: '+x.name;a.classList.add('on');audio.play().catch(function(){now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';a.classList.remove('on');});});
+a.appendChild(s);a.appendChild(b);box.appendChild(a);rows.push(a);
+});
+q.addEventListener('input',function(){var v=n(q.value.trim());rows.forEach(function(r){r.hidden=!!v&&n(r.textContent).indexOf(v)<0;});});
+}).catch(function(){box.innerHTML='';document.getElementById('rfail').hidden=false;});
+})();
+</script>
