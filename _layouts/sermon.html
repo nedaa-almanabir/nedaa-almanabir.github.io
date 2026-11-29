@@ -3,11 +3,12 @@ layout: default
 ---
 {% assign tslug = "index.html" %}{% case page.topic %}{% when "الإيمان" %}{% assign tslug = "topic-iman.html" %}{% when "الأسرة" %}{% assign tslug = "topic-usra.html" %}{% when "الأخلاق" %}{% assign tslug = "topic-akhlaq.html" %}{% when "المناسبات" %}{% assign tslug = "topic-munasabat.html" %}{% endcase %}{% assign all = site.sermons %}{% for s in all %}{% if s.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
 <p class="topic"><a href="{{ tslug | relative_url | remove_first: '/' }}">{{ page.topic }}</a></p><h2>{{ page.title }}</h2>{% if page.minutes %}<p class="meta">المدة التقريبية: {{ page.minutes }} دقيقة</p>{% endif %}
+<div class="bar tools"><button type="button" class="btn" id="fs-minus">تصغير الخط</button><button type="button" class="btn" id="fs-plus">تكبير الخط</button><button type="button" class="btn" id="print-sermon">طباعة الخطبة</button><button type="button" class="btn dark" id="dl-sermon">تحميل الخطبة (ملف نصي)</button></div>
 <article id="sermon-body">
 {{ content }}
 </article>
 {% assign rel = site.sermons | where: "topic", page.topic %}{% if rel.size > 1 %}<h3>خطب أخرى في {{ page.topic }}</h3><ul class="links">{% for s in rel %}{% unless s.url == page.url %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a></li>{% endunless %}{% endfor %}</ul>{% endif %}
-<div class="bar"><button type="button" class="btn" id="dl-sermon">تحميل الخطبة (ملف نصي)</button>{% if idx > 0 %}{% assign pi = idx | minus: 1 %}<a class="btn" href="{{ all[pi].url | relative_url | remove_first: '/' }}">الخطبة السابقة</a>{% endif %}<a class="btn" href="index.html">كل الخطب</a>{% assign ni = idx | plus: 1 %}{% if ni < all.size %}<a class="btn" href="{{ all[ni].url | relative_url | remove_first: '/' }}">الخطبة التالية</a>{% endif %}</div>
+<div class="bar">{% if idx > 0 %}{% assign pi = idx | minus: 1 %}<a class="btn" href="{{ all[pi].url | relative_url | remove_first: '/' }}">الخطبة السابقة</a>{% endif %}<a class="btn" href="index.html">كل الخطب</a>{% assign ni = idx | plus: 1 %}{% if ni < all.size %}<a class="btn" href="{{ all[ni].url | relative_url | remove_first: '/' }}">الخطبة التالية</a>{% endif %}</div>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"{{ page.title | escape }}","description":"{{ page.summary | escape }}","inLanguage":"ar","url":"{{ page.url | absolute_url }}","mainEntityOfPage":{"@type":"WebPage","@id":"{{ page.url | absolute_url }}"},"about":{"@type":"Thing","name":"{{ page.topic | escape }}"},"isPartOf":{"@id":"{{ '/' | absolute_url }}#website"},"publisher":{"@id":"{{ '/' | absolute_url }}#organization"}}
 </script>
@@ -21,4 +22,10 @@ var blob=new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf-8'});
 var a=document.createElement('a');a.href=URL.createObjectURL(blob);
 a.download=t.replace(/[\\/:*?"<>|]/g,'').trim()+'.txt';
 document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);});})();
+(function(){var body=document.getElementById('sermon-body');if(!body)return;var sizes=['1.15rem','1.3rem','1.45rem','1.6rem'];var st=1;
+function ap(){body.style.setProperty('--psz',sizes[st]);}
+var plus=document.getElementById('fs-plus'),minus=document.getElementById('fs-minus'),pr=document.getElementById('print-sermon');
+if(plus)plus.addEventListener('click',function(){if(st<sizes.length-1){st++;ap();}});
+if(minus)minus.addEventListener('click',function(){if(st>0){st--;ap();}});
+if(pr)pr.addEventListener('click',function(){window.print();});})();
 </script>
