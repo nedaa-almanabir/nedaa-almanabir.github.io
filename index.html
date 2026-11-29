@@ -19,6 +19,37 @@ layout: default
 <a class="tcard" href="topic-munasabat.html"><b>المناسبات</b><span class="n">{{ munasabat.size }} خطبة</span><p>رمضان والعيدان والعشر من ذي الحجة ومواسم الخير.</p></a>
 </div>
 <h2>مكتبة الخطب</h2>
+<p class="note"><button type="button" class="btn" id="dl-all">نزّل كل الخطب للقراءة بدون إنترنت</button> <span id="dl-all-status" role="status"></span></p>
+<script>
+(function(){
+  var b=document.getElementById('dl-all'), st=document.getElementById('dl-all-status');
+  if(!b) return;
+  if(!('serviceWorker' in navigator) || !('caches' in window)){ b.disabled=true; b.textContent='التحميل بدون إنترنت غير متاح في هذا المتصفح'; return; }
+  b.addEventListener('click', function(){
+    b.disabled=true; st.textContent='جاري التحميل...';
+    fetch('/sitemap.xml').then(function(r){ return r.text(); }).then(function(t){
+      var doc=new DOMParser().parseFromString(t,'text/xml');
+      var locs=Array.prototype.map.call(doc.getElementsByTagName('loc'), function(n){ return n.textContent; });
+      var base=location.origin;
+      var pages=locs.filter(function(u){ return u.indexOf(base)===0 && (u.slice(-5)==='.html' || u===base+'/'); });
+      var done=0, ok=0;
+      return caches.open('nm-v1').then(function(c){
+        return pages.reduce(function(chain,u){
+          return chain.then(function(){
+            return fetch(u,{cache:'reload'}).then(function(res){
+              if(res && res.status===200) return c.put(u,res).then(function(){ ok++; });
+            }).catch(function(){}).then(function(){ done++; st.textContent='تم تحميل '+done+' من '+pages.length; });
+          });
+        }, Promise.resolve()).then(function(){
+          st.textContent='تم: '+ok+' صفحة متاحة بدون إنترنت على هذا الجهاز';
+          b.textContent='تم التحميل';
+        });
+      });
+    }).catch(function(){ st.textContent='تعذّر التحميل، جرّب تاني.'; b.disabled=false; });
+  });
+})();
+</script>
+
 <label class="lbl" for="q">ابحث في الخطب</label><input id="q" type="search" autocomplete="off">
 <div class="chips" role="group" aria-label="الموضوع"><button type="button" class="chip on" data-t="">الكل</button>{% for tp in topics %}<button type="button" class="chip" data-t="{{ tp }}">{{ tp }}</button>{% endfor %}</div>
 <div id="list">{% for s in site.sermons %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}" data-topic="{{ s.topic }}" data-text="{{ s.title }} {{ s.topic }} {{ s.summary }} {{ s.content | strip_html | normalize_whitespace | escape }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.topic }}</span></a>{% endfor %}</div>
@@ -31,3 +62,4 @@ layout: default
 <h2>موضوع خطبة الأوقاف</h2>
 <p>تعلن وزارة الأوقاف المصرية موضوعًا لخطبة الجمعة كل أسبوع. صفحة <a href="awqaf.html">موضوع خطبة الأوقاف الأسبوعي</a> تشرح من أين تتابعه من المنصة الرسمية، وكيف تستفيد منه مع خطب المكتبة.</p>
 <p class="note"><a href="about.html">من نحن</a> · <a href="books.html">كتب الخطب</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+
