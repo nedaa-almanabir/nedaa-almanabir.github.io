@@ -1,4 +1,0 @@
----
-layout: null
----
-{"v":"{{ site.time | date: '%s' }}","s":[{% assign n = 0 %}{% for s in site.sermons %}{% unless s.source %}{% if n > 0 %},{% endif %}{% assign n = n | plus: 1 %}{"id":{{ s.slug | jsonify }},"title":{{ s.title | jsonify }},"topic":{{ s.topic | jsonify }},"summary":{{ s.summary | jsonify }},"minutes":{{ s.minutes | jsonify }},"body":{{ s.content | strip | jsonify }}}{% endunless %}{% endfor %}]}
