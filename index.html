@@ -4,6 +4,7 @@ layout: default
 {% assign total = site.sermons | size %}{% assign topics = site.sermons | map: "topic" | uniq | sort %}{% assign iman = site.sermons | where: "topic", "الإيمان" %}{% assign usra = site.sermons | where: "topic", "الأسرة" %}{% assign akhlaq = site.sermons | where: "topic", "الأخلاق" %}{% assign munasabat = site.sermons | where: "topic", "المناسبات" %}{% assign f = site.sermons | first %}
 <p>خطب جمعة مكتوبة، مرتّبة حسب الموضوع، لكل خطبة صفحة كاملة تُقرأ من أولها إلى آخرها، مع إمكانية تكبير الخط وطباعتها وتحميلها.</p>
 <p class="stats"><b>{{ total }}</b> خطبة مكتوبة في <b>{{ topics.size }}</b> موضوعات · قراءة وتحميل مجانًا</p>
+<p class="note"><a class="btn dark" href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة ٤ ديسمبر ٢٠٢٦: اقرأها الآن</a></p>
 {% if f %}<section class="featured" aria-label="خطبة مختارة">
 <span class="badge">خطبة مختارة</span>
 <h3><a href="{{ f.url | relative_url | remove_first: '/' }}">{{ f.title }}</a></h3>
@@ -62,4 +63,3 @@ layout: default
 <h2>موضوع خطبة الأوقاف</h2>
 <p>تعلن وزارة الأوقاف المصرية موضوعًا لخطبة الجمعة كل أسبوع. صفحة <a href="awqaf.html">موضوع خطبة الأوقاف الأسبوعي</a> تشرح من أين تتابعه من المنصة الرسمية، وكيف تستفيد منه مع خطب المكتبة.</p>
 <p class="note"><a href="about.html">من نحن</a> · <a href="books.html">كتب الخطب</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
-
