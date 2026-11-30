@@ -1,0 +1,32 @@
+name: fixticker
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fixticker.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add ticker script
+        run: |
+          python3 - <<'PY'
+          import glob
+          tag='<script src="/ticker.js" defer></script>\n'
+          n=0
+          for f in glob.glob('*.html'):
+              s=open(f,encoding='utf-8').read()
+              if 'ticker.js' in s or s.count('</head>')!=1: continue
+              open(f,'w',encoding='utf-8').write(s.replace('</head>',tag+'</head>',1)); n+=1
+          print('changed',n)
+          PY
+      - name: commit
+        run: |
+          git config user.name "site-fix"
+          git config user.email "site-fix@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add announcement ticker script to static pages"
+          git push
