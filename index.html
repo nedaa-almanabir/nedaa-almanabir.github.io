@@ -5,6 +5,13 @@ layout: default
 <p>خطب جمعة مكتوبة، مرتّبة حسب الموضوع، لكل خطبة صفحة كاملة تُقرأ من أولها إلى آخرها، مع إمكانية تكبير الخط وطباعتها وتحميلها.</p>
 <p class="stats"><b>{{ total }}</b> خطبة مكتوبة في <b>{{ topics.size }}</b> موضوعات · قراءة وتحميل مجانًا</p>
 <p class="note"><a class="btn dark" href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة ٤ ديسمبر ٢٠٢٦: اقرأها الآن</a></p>
+<section class="featured" id="app" aria-label="تطبيق ذكر ومنبر">
+<span class="badge">تطبيق أندرويد</span>
+<h3>تطبيق «ذكر ومنبر»</h3>
+<p>أذكار وأدعية من القرآن والسنة، وخطب الجمعة، في تطبيق مجاني على هاتفك. لا يطلب حسابًا ولا يجمع بيانات. الإصدار ١٫١.</p>
+<p><a class="btn dark" href="zikr/zikr-wa-minbar-1.1.apk" download>حمّل التطبيق (ملف APK)</a></p>
+<p class="meta">بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المصدر عند الطلب. <a href="zikr/privacy.html">سياسة الخصوصية</a></p>
+</section>
 {% if f %}<section class="featured" aria-label="خطبة مختارة">
 <span class="badge">خطبة مختارة</span>
 <h3><a href="{{ f.url | relative_url | remove_first: '/' }}">{{ f.title }}</a></h3>
