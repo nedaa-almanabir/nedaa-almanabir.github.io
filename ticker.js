@@ -12,7 +12,7 @@
     '.ntk-b{flex:none;background:transparent;border:0;color:#fff;font-size:16px;padding:0 14px;cursor:pointer;font-family:inherit}' +
     '.ntk-b:focus-visible,a.ntk-i:focus-visible{outline:2px solid #ffe9a8;outline-offset:-2px}' +
     '.ntk:hover .ntk-t,.ntk:focus-within .ntk-t,.ntk.ntk-p .ntk-t{animation-play-state:paused}' +
-    '@keyframes ntk-run{from{transform:translateX(0)}to{transform:translateX(var(--s,-50%))}}' +
+    '@keyframes ntk-run{from{transform:translateX(var(--s,50%))}to{transform:translateX(0)}}' +
     '@media (prefers-reduced-motion:reduce){.ntk-t{animation:none}.ntk-v{overflow-x:auto}.ntk-g[aria-hidden]{display:none}.ntk-b{display:none}}' +
     '@media (max-width:600px){.ntk{font-size:14px}.ntk-l{padding:6px 10px}.ntk-i{padding:6px 16px}}' +
     '@media print{.ntk{display:none}}';
@@ -49,7 +49,7 @@
     kids.forEach(function (k) { var c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); Array.prototype.forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; }); half.appendChild(c); });
     track.appendChild(half);
     var w = gw * reps;
-    track.style.setProperty('--s', '-' + w + 'px');
+    track.style.setProperty('--s', w + 'px');
     track.style.setProperty('--d', Math.max(12, Math.round(w / 55)) + 's');
   }
   function run() {
