@@ -5,6 +5,9 @@ topic: "الأخلاق"
 summary: "خطبة جمعة عن حديث «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»: ميزان الإيمان، والأخوة، وإيثار الأنصار، وداء الحسد، وعون الأخ في كربه، مع صور من واقعنا."
 minutes: 18
 needs_review: true
+pin: true
+related: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-yuhibb-liakhihi-muzayyad.html"
+related_label: "نسخة مزودة بالشعر من نفس الخطبة"
 ---
 
 ### الخطبة الأولى
