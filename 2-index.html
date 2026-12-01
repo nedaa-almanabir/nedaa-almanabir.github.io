@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign total = site.sermons | size %}{% assign topics = site.sermons | map: "topic" | uniq | sort %}{% assign iman = site.sermons | where: "topic", "الإيمان" %}{% assign usra = site.sermons | where: "topic", "الأسرة" %}{% assign akhlaq = site.sermons | where: "topic", "الأخلاق" %}{% assign munasabat = site.sermons | where: "topic", "المناسبات" %}{% assign f = site.sermons | first %}
+<p>خطب جمعة مكتوبة، مرتّبة حسب الموضوع، لكل خطبة صفحة كاملة تُقرأ من أولها إلى آخرها، مع إمكانية تكبير الخط وطباعتها وتحميلها.</p>
+<p class="stats"><b>{{ total }}</b> خطبة مكتوبة في <b>{{ topics.size }}</b> موضوعات · قراءة وتحميل مجانًا</p>
+<p class="note"><a class="btn dark" href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة ٤ ديسمبر ٢٠٢٦: اقرأها الآن</a></p>
+<section class="featured" id="app" aria-label="تطبيق ذكر ومنبر">
+<span class="badge">تطبيق أندرويد</span>
+<h3>تطبيق «ذكر ومنبر»</h3>
+<p>أذكار وأدعية من القرآن والسنة، وخطب الجمعة، في تطبيق مجاني على هاتفك. لا يطلب حسابًا ولا يجمع بيانات. الإصدار 1.5.</p>
+<p><a class="btn dark" href="zikr/zikr-wa-minbar-2.1.apk" download>حمّل التطبيق (ملف APK)</a></p>
+<p class="meta">بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المصدر عند الطلب. <a href="zikr/privacy.html">سياسة الخصوصية</a></p>
+</section>
+<section class="featured" id="youtube" aria-label="قناتنا على يوتيوب">
+<span class="badge">يوتيوب</span>
+<h3>قناة «نداء المنابر» على يوتيوب</h3>
+<p>أذكار وأدعية وقصص من التراث في مقاطع قصيرة، كل يوم.</p>
+<p><a class="btn dark" href="youtube.html">شاهد فيديوهات القناة</a></p>
+</section>
+{% if f %}<section class="featured" aria-label="خطبة مختارة">
+<span class="badge">خطبة مختارة</span>
+<h3><a href="{{ f.url | relative_url | remove_first: '/' }}">{{ f.title }}</a></h3>
+<p>{{ f.summary }}</p>
+<p class="meta">{{ f.topic }}{% if f.minutes %} · المدة التقريبية: {{ f.minutes }} دقيقة{% endif %}</p>
+<a class="btn dark" href="{{ f.url | relative_url | remove_first: '/' }}">اقرأ الخطبة كاملة</a>
+</section>{% endif %}
+<h2>تصفح حسب الموضوع</h2>
+<div class="cards">
+<a class="tcard" href="topic-iman.html"><b>الإيمان</b><span class="n">{{ iman.size }} خطبة</span><p>التقوى والصبر وصلاح القلب والثبات على الطاعة.</p></a>
+<a class="tcard" href="topic-usra.html"><b>الأسرة</b><span class="n">{{ usra.size }} خطبة</span><p>بر الوالدين وصلة الرحم وتربية الأولاد وحسن العشرة.</p></a>
+<a class="tcard" href="topic-akhlaq.html"><b>الأخلاق</b><span class="n">{{ akhlaq.size }} خطبة</span><p>الصدق والأمانة وحسن الخلق وسلامة الصدر.</p></a>
+<a class="tcard" href="topic-munasabat.html"><b>المناسبات</b><span class="n">{{ munasabat.size }} خطبة</span><p>رمضان والعيدان والعشر من ذي الحجة ومواسم الخير.</p></a>
+</div>
+<h2>مكتبة الخطب</h2>
+<p class="note"><button type="button" class="btn" id="dl-all">نزّل كل الخطب للقراءة بدون إنترنت</button> <span id="dl-all-status" role="status"></span></p>
+<script>
+(function(){
+  var b=document.getElementById('dl-all'), st=document.getElementById('dl-all-status');
+  if(!b) return;
+  if(!('serviceWorker' in navigator) || !('caches' in window)){ b.disabled=true; b.textContent='التحميل بدون إنترنت غير متاح في هذا المتصفح'; return; }
+  b.addEventListener('click', function(){
+    b.disabled=true; st.textContent='جاري التحميل...';
+    fetch('/sitemap.xml').then(function(r){ return r.text(); }).then(function(t){
+      var doc=new DOMParser().parseFromString(t,'text/xml');
+      var locs=Array.prototype.map.call(doc.getElementsByTagName('loc'), function(n){ return n.textContent; });
+      var base=location.origin;
+      var pages=locs.filter(function(u){ return u.indexOf(base)===0 && (u.slice(-5)==='.html' || u===base+'/'); });
+      var done=0, ok=0;
+      return caches.open('nm-v1').then(function(c){
+        return pages.reduce(function(chain,u){
+          return chain.then(function(){
+            return fetch(u,{cache:'reload'}).then(function(res){
+              if(res && res.status===200) return c.put(u,res).then(function(){ ok++; });
+            }).catch(function(){}).then(function(){ done++; st.textContent='تم تحميل '+done+' من '+pages.length; });
+          });
+        }, Promise.resolve()).then(function(){
+          st.textContent='تم: '+ok+' صفحة متاحة بدون إنترنت على هذا الجهاز';
+          b.textContent='تم التحميل';
+        });
+      });
+    }).catch(function(){ st.textContent='تعذّر التحميل، جرّب تاني.'; b.disabled=false; });
+  });
+})();
+</script>
+
+<label class="lbl" for="q">ابحث في الخطب</label><input id="q" type="search" autocomplete="off">
+<div class="chips" role="group" aria-label="الموضوع"><button type="button" class="chip on" data-t="">الكل</button>{% for tp in topics %}<button type="button" class="chip" data-t="{{ tp }}">{{ tp }}</button>{% endfor %}</div>
+<div id="list">{% assign pinned = site.sermons | where: "pin", true %}{% assign others = site.sermons | where_exp: "x", "x.pin != true" %}{% assign ordered = pinned | concat: others %}{% for s in ordered %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}" data-topic="{{ s.topic }}" data-text="{{ s.title }} {{ s.topic }} {{ s.summary }} {{ s.content | strip_html | normalize_whitespace | escape }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span>{% if s.related %}<span role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();location.href='{{ s.related }}'" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();location.href='{{ s.related }}'}" style="display:inline-block;margin-top:6px;padding:4px 10px;background:#fff3c4;border:1px solid var(--gold);border-radius:6px;font-weight:700;color:#7a5a00;cursor:pointer">يوجد خطبة أخرى لنفس الموضوع: {{ s.related_label }} &larr;</span>{% endif %}</span><span class="rtag">{{ s.topic }}</span></a>{% endfor %}</div>
+<p id="empty" hidden>لا توجد خطبة بهذا البحث. جرّب كلمة أخرى.</p>
+<p class="count" id="count"></p>
+<h2>آداب الجمعة</h2>
+<p>ما يستحب للخطيب وللمستمعين يوم الجمعة: الغسل والطيب والتبكير والإنصات وسورة الكهف والصلاة على النبي ﷺ، وكل أدب بدليله. اقرأها في <a href="adab-al-jumaa.html">صفحة آداب الجمعة</a>.</p>
+<h2>الراديو</h2>
+<p>بث مباشر لإذاعات تلاوة القرآن الكريم بأصوات أشهر القراء، من خدمة mp3quran.net: <a href="radio.html">صفحة الراديو</a>.</p>
+<h2>موضوع خطبة الأوقاف</h2>
+<p>تعلن وزارة الأوقاف المصرية موضوعًا لخطبة الجمعة كل أسبوع. صفحة <a href="awqaf.html">موضوع خطبة الأوقاف الأسبوعي</a> تشرح من أين تتابعه من المنصة الرسمية، وكيف تستفيد منه مع خطب المكتبة.</p>
+<p class="note"><a href="about.html">من نحن</a> · <a href="books.html">كتب الخطب</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
