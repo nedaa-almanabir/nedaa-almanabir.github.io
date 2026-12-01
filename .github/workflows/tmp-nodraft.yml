@@ -1,0 +1,28 @@
+name: tmp-nodraft
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/tmp-nodraft.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove draft notices
+        run: |
+          grep -rlI --exclude-dir=.git --exclude-dir=zikr 'الخطب المكتوبة هنا مسودات' . | xargs -r perl -0pi -e 's#\s*<p class="note">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء\.</p>##g'
+          perl -0pi -e 's#\s*<p class="callout">الخطب المكتوبة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء\.</p>##' khutbat-aljumua-alqadima.html
+          perl -0pi -e 's#الخطب المنشورة هنا مسودات تحتاج مراجعة عالم أو إمام قبل الإلقاء\. والموقع#الموقع#' about.html
+          perl -0pi -e 's#\s*<li><strong>تراجع قبل الإلقاء:</strong> ما في المكتبة مسودات تحتاج مراجعة عالم أو إمام، وكذلك ما تكتبه أنت\.</li>##' awqaf.html
+          perl -0pi -e 's#The written sermons are working drafts\. They are meant to be read, edited and reviewed by a qualified scholar or imam before delivery\. ##' en/index.html
+          echo "remaining:"; grep -rIlE 'مسودات|مسودة|working drafts' --exclude-dir=.git --exclude-dir=zikr . || echo none
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "remove draft notices site-wide" || echo "no changes"
+          git push
