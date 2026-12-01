@@ -29,9 +29,11 @@ sitemap: false
 <div class="box"><b id="d1">…</b><span>أمس</span></div>
 <div class="box"><b id="d7">…</b><span>آخر 7 أيام</span></div>
 <div class="box"><b id="d30">…</b><span>آخر 30 يومًا</span></div>
+<div class="box"><b id="dl">…</b><span>ضغطات زر «حمّل التطبيق» بالموقع</span></div>
+<div class="box"><b id="gh">…</b><span>تحميلات التطبيق من GitHub Releases</span></div>
 <div class="box wide"><b id="dt">…</b><span>الإجمالي منذ بداية العدّاد (مشاهدات الصفحات)</span></div>
 </div>
-<p class="note" id="msg">الأرقام عدد مشاهدات الصفحات من GoatCounter (بدون كوكيز)، وتتحدّث تقريبًا كل ساعة. الصفحة دي مش ظاهرة للزوار ولا في محركات البحث.</p>
+<p class="note" id="msg">الأرقام من GoatCounter (مشاهدات الصفحات وضغطات الزر). تحميلات GitHub تخص ملفات الـRelease فقط، أما من يحمّل من رابط الموقع المباشر فيظهر في عدّاد الضغطات. الأرقام من GoatCounter (بدون كوكيز)، وتتحدّث تقريبًا كل ساعة. الصفحة دي مش ظاهرة للزوار ولا في محركات البحث.</p>
 </div>
 <script>
 (function(){
@@ -47,6 +49,8 @@ sitemap: false
   get('d7','?start='+ds(6));
   get('d30','?start='+ds(29));
   get('dt','');
+  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dl').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dl').textContent='؟';});
+  fetch('https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.github.io/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){n+=a.download_count||0})});document.getElementById('gh').textContent=n.toLocaleString('ar-EG');}).catch(function(){document.getElementById('gh').textContent='؟';});
 })();
 </script>
 </body>
