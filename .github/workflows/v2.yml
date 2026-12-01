@@ -1,0 +1,20 @@
+name: v2 layout
+on:
+  push:
+    paths: ['.github/workflows/v2.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _v2/v2.py
+      - run: |
+          git rm -rq _v2
+          git config user.name "site-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Site design v2: grouped menu with icons, responsive layout" || true
+          git push
