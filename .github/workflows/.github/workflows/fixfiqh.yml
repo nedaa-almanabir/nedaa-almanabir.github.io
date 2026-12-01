@@ -1,0 +1,46 @@
+name: fixfiqh
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fixfiqh.yml"
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add fiqh tab
+        run: |
+          python3 - <<'PY'
+          import glob,re
+          changed=0
+          files=[f for f in glob.glob('**/*.html',recursive=True) if not f.startswith(('zikr/','_site/'))]
+          for f in files:
+              s=open(f,encoding='utf-8').read()
+              m=re.search(r'<nav class="nav".*?</nav>',s,re.S)
+              if not m: continue
+              nav=m.group(0)
+              if 'الفقه</a>' in nav: continue
+              layout=f=='_layouts/default.html'
+              if layout:
+                  link='<a href="fiqh.html"{% if page.url == "/fiqh.html" %} aria-current="page"{% endif %}>الفقه</a>'
+              elif f=='fiqh.html':
+                  link='<a href="fiqh.html" aria-current="page">الفقه</a>'
+              else:
+                  link='<a href="fiqh.html">الفقه</a>'
+              n=re.sub(r'(<a href="hadith\.html"[^>]*>[^<]*</a>)',lambda x:x.group(1)+link,nav,1)
+              if n==nav: continue
+              if f=='fiqh.html':
+                  n=n.replace('<a href="hadith.html" aria-current="page">','<a href="hadith.html">',1)
+              open(f,'w',encoding='utf-8').write(s.replace(nav,n,1)); changed+=1
+          print('changed',changed)
+          PY
+      - name: commit
+        run: |
+          git config user.name "site-fix"
+          git config user.email "site-fix@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add fiqh tab to navigation"
+          git push
