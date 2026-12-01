@@ -1,6 +1,9 @@
 name: tmp-tiktok-nav
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/tmp-tiktok-nav.yml"
 permissions:
   contents: write
 jobs:
