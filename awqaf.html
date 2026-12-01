@@ -17,7 +17,7 @@ description: "كيف تتابع موضوع خطبة الجمعة الأسبوع�
 </ul>
 {% assign awc = 0 %}{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}{% assign awc = awc | plus: 1 %}{% endif %}{% endfor %}{% if awc > 0 %}<h3>خطب من المكتبة على موضوعات الأوقاف</h3>
 <p>خطب مكتوبة في مكتبتنا على موضوعات أعلنتها الأوقاف في أسابيع سابقة:</p>
-<ul class="links">{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a></li>{% endif %}{% endfor %}</ul>
+<ul class="links">{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a>{% if s.related %} <span style="background:#fff3c4;padding:2px 8px;border-radius:6px;font-weight:700">يوجد خطبة أخرى لنفس الموضوع: <a href="{{ s.related }}">{{ s.related_label }}</a></span>{% endif %}</li>{% endif %}{% endfor %}</ul>
 {% endif %}<h3>تنبيه</h3>
 <p>«نداء المنابر» موقع مستقل، لا يتبع وزارة الأوقاف ولا أي جهة رسمية، ولا يمثلها. نضع الرابط للإفادة، والمرجع في كل حال ما تنشره الوزارة نفسها.</p>
 <p><a class="btn" href="index.html">تصفّح الخطب</a> <a class="btn" href="books.html">كتب الخطب</a></p>
