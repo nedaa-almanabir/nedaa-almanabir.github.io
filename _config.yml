@@ -10,3 +10,12 @@ collections:
     permalink: /khutba-:name.html
 exclude:
   - README.md
+defaults:
+  - scope:
+      path: "goals"
+    values:
+      sitemap: false
+  - scope:
+      path: "nedaa"
+    values:
+      sitemap: false
