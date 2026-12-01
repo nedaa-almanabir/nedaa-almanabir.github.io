@@ -1,0 +1,30 @@
+name: tmp-noindex
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-noindex.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import glob,re
+          n=0
+          for f in sorted(glob.glob('bukhari-*.html')+glob.glob('muslim-*.html')):
+              s=open(f,encoding='utf-8').read(); o=s
+              s=s.replace('<meta name="robots" content="index, follow">','<meta name="robots" content="noindex, follow">')
+              s=re.sub(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=ca-pub-\d+" crossorigin="anonymous"></script>\n?','',s)
+              if s!=o:
+                  n+=1; open(f,'w',encoding='utf-8').write(s)
+          print('changed',n)
+          PY
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Hadith pages: noindex and no ads (copied text)"
+          git push
