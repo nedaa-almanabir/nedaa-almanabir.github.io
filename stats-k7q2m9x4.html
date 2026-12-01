@@ -1,0 +1,53 @@
+---
+sitemap: false
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>إحصائيات الزيارات</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.st{max-width:640px;margin:1.5rem auto;padding:0 1rem;font-family:inherit}
+.st h1{text-align:center;font-size:1.5rem;margin:.5rem 0 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.box{background:#f4f8f6;border:1px solid #cfe0d8;border-radius:12px;padding:1rem;text-align:center}
+.box b{display:block;font-size:2rem;color:#0f4d3a;line-height:1.3}
+.box span{font-size:.95rem;color:#333}
+.box.wide{grid-column:1/-1}
+.note{font-size:.85rem;color:#555;text-align:center;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="st">
+<h1>زيارات نداء المنابر</h1>
+<div class="grid">
+<div class="box"><b id="d0">…</b><span>اليوم</span></div>
+<div class="box"><b id="d1">…</b><span>أمس</span></div>
+<div class="box"><b id="d7">…</b><span>آخر 7 أيام</span></div>
+<div class="box"><b id="d30">…</b><span>آخر 30 يومًا</span></div>
+<div class="box wide"><b id="dt">…</b><span>الإجمالي منذ بداية العدّاد (مشاهدات الصفحات)</span></div>
+</div>
+<p class="note" id="msg">الأرقام عدد مشاهدات الصفحات من GoatCounter (بدون كوكيز)، وتتحدّث تقريبًا كل ساعة. الصفحة دي مش ظاهرة للزوار ولا في محركات البحث.</p>
+</div>
+<script>
+(function(){
+  var B='https://nedaa-almanabir.goatcounter.com/counter/TOTAL.json';
+  function ds(off){var d=new Date(Date.now()-off*864e5);return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(d);}
+  function get(id,q){
+    fetch(B+q,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      document.getElementById(id).textContent=Number(j.count).toLocaleString('ar-EG');
+    }).catch(function(){document.getElementById(id).textContent='؟';document.getElementById('msg').textContent='تعذّر تحميل الأرقام الآن. جرّب بعد قليل.';});
+  }
+  get('d0','?start='+ds(0));
+  get('d1','?start='+ds(1)+'&end='+ds(0));
+  get('d7','?start='+ds(6));
+  get('d30','?start='+ds(29));
+  get('dt','');
+})();
+</script>
+</body>
+</html>
