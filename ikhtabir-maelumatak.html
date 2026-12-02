@@ -65,8 +65,13 @@
 <p>أسئلة صح وخطأ واختيار من متعدد، كتبناها بأنفسنا للموقع، وبعد كل إجابة تظهر الإجابة الصحيحة مع شرح مختصر ومصدره بالكتاب والرقم (آية من المصحف أو حديث من الصحيحين). في النهاية تظهر درجتك، ومواضعك الضعيفة، وروابط للمراجعة. كل شيء يعمل في متصفحك بلا حساب.</p>
 <div id="qz-setup" style="background:#f3f8f4;border:1px solid #c9a24b;border-radius:12px;padding:.8rem;margin:.6rem 0">
 <p><label for="qz-topic"><b>الموضوع</b></label><br><select id="qz-topic" style="font-size:1.05rem"></select></p>
-<p><label for="qz-n"><b>عدد الأسئلة</b></label><br><select id="qz-n" style="font-size:1.05rem"><option value="10">١٠ أسئلة</option><option value="20">٢٠ سؤالًا</option><option value="0">كل الأسئلة</option></select></p>
+<p><label for="qz-n"><b>عدد الأسئلة</b></label><br><select id="qz-n" style="font-size:1.05rem"><option value="10">١٠ أسئلة</option><option value="20">٢٠ سؤالًا</option><option value="30">٣٠ سؤالًا</option><option value="50">٥٠ سؤالًا</option><option value="c">عدد مخصص</option></select> <input id="qz-nc" type="number" min="1" value="15" style="font-size:1.05rem;width:5.5rem;display:none"></p>
 <p><button type="button" class="btn dark" id="qz-go">ابدأ الاختبار</button> <span id="qz-count" class="note"></span></p>
+<p class="note" style="margin:.3rem 0 0">لا يُعيد الاختبار سؤالًا أجبتَ عنه من قبل على هذا الجهاز. <a href="#" id="qz-reset">إعادة ضبط الأسئلة المشاهَدة</a></p>
+</div>
+<div id="qz-done" hidden style="background:#fffaf0;border:1px solid #c9a24b;border-radius:12px;padding:.8rem;margin:.6rem 0">
+<p><b>ما شاء الله!</b> أنهيتَ كل الأسئلة الجديدة المتاحة في هذا الاختيار.</p>
+<p><button type="button" class="btn dark" id="qz-reset2">أعد ضبط الأسئلة وابدأ من جديد</button></p>
 </div>
 <div id="qz-box" hidden>
 <p class="note" id="qz-prog"></p>
@@ -85,14 +90,25 @@
 var QZ=window.QZ||[];
 function $(i){return document.getElementById(i)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var SKEY="qz_seen_v1";
+function gseen(){try{return JSON.parse(localStorage.getItem(SKEY))||[]}catch(e){return[]}}
+function markSeen(i){try{var s=gseen();if(s.indexOf(i)<0){s.push(i);localStorage.setItem(SKEY,JSON.stringify(s))}}catch(e){}}
+function clearSeen(){try{localStorage.removeItem(SKEY)}catch(e){}}
+QZ.forEach(function(q,i){q._i=i});
 var topics=[];QZ.forEach(function(q){if(topics.indexOf(q.k)<0)topics.push(q.k)});
 var ts=$("qz-topic");var o0=document.createElement("option");o0.value="";o0.textContent="كل المواضيع";ts.appendChild(o0);
 topics.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t;ts.appendChild(o)});
-function cnt(){var t=ts.value;var n=QZ.filter(function(q){return !t||q.k===t}).length;$("qz-count").textContent="المتاح: "+n+" سؤالًا"}
-ts.onchange=cnt;cnt();
+function unseen(t){var s=gseen();return QZ.filter(function(q){return(!t||q.k===t)&&s.indexOf(q._i)<0})}
+function cnt(){var t=ts.value;var tot=QZ.filter(function(q){return !t||q.k===t}).length;var n=unseen(t).length;$("qz-count").textContent="الجديدة المتاحة: "+n+" من "+tot+" سؤالًا"}
+ts.onchange=cnt;
+var nsel=$("qz-n"),ncin=$("qz-nc");
+nsel.onchange=function(){ncin.style.display=nsel.value==="c"?"inline-block":"none"};
+$("qz-reset").onclick=function(e){e.preventDefault();clearSeen();cnt();return false};
+$("qz-reset2").onclick=function(){clearSeen();$("qz-done").hidden=true;$("qz-setup").hidden=false;cnt()};
+cnt();
 var run=[],idx=0,res=[],locked=false;
 function start(list){run=list;idx=0;res=[];$("qz-setup").hidden=true;$("qz-end").hidden=true;$("qz-box").hidden=false;show()}
-$("qz-go").onclick=function(){var t=ts.value,n=+$("qz-n").value;var pool=shuf(QZ.filter(function(q){return !t||q.k===t}));if(!pool.length)return;if(n&&n<pool.length)pool=pool.slice(0,n);start(pool)};
+$("qz-go").onclick=function(){var t=ts.value;var n=nsel.value==="c"?Math.max(1,parseInt(ncin.value,10)||10):+nsel.value;var pool=shuf(unseen(t));if(!pool.length){$("qz-setup").hidden=true;$("qz-end").hidden=true;$("qz-box").hidden=true;$("qz-done").hidden=false;return}if(n&&n<pool.length)pool=pool.slice(0,n);start(pool)};
 function show(){
  var q=run[idx];locked=false;$("qz-exp").hidden=true;$("qz-next").hidden=true;
  $("qz-prog").textContent="السؤال "+(idx+1)+" من "+run.length+" · "+q.k;
@@ -106,7 +122,7 @@ function pick(b,op,ops,q){
  var bs=$("qz-opts").children;
  for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(ops[i].ok)bs[i].classList.add("ok")}
  if(!op.ok)b.classList.add("no");
- res.push({q:q,ok:op.ok});
+ res.push({q:q,ok:op.ok});markSeen(q._i);
  var e=$("qz-exp");e.innerHTML="";
  var h=document.createElement("p");h.innerHTML=op.ok?"<b>إجابة صحيحة.</b>":"<b>الإجابة غير صحيحة.</b>";e.appendChild(h);
  var p=document.createElement("p");p.textContent=q.e;e.appendChild(p);
