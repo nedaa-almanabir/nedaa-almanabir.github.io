@@ -15,8 +15,12 @@ description: "كيف تتابع موضوع خطبة الجمعة الأسبوع�
 <li><strong>تستعين بخطبة قريبة من الموضوع:</strong> إن جاء موضوع الأسبوع في الإيمان أو الأسرة أو الأخلاق، ففي المكتبة خطب مكتوبة في هذه الموضوعات: <a href="topic-iman.html">الإيمان</a> · <a href="topic-usra.html">الأسرة</a> · <a href="topic-akhlaq.html">الأخلاق</a>.</li>
 </ul>
 {% assign awc = 0 %}{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}{% assign awc = awc | plus: 1 %}{% endif %}{% endfor %}{% if awc > 0 %}<h3>خطب من المكتبة على موضوعات الأوقاف</h3>
+<h3>خطبة الجمعة القادمة ٤ ديسمبر ٢٠٢٦</h3>
+<p>تنويه: غيّرت وزارة الأوقاف موضوع هذه الجمعة إلى «آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية الخاطئة»، وحدّثنا الخطبة. وللموضوع روايتان.</p>
+<ul class="links">{% for s in site.sermons %}{% if s.slug contains "2026-12-04-adab" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> <small>({{ s.version }})</small></li>{% endif %}{% endfor %}</ul>
+<h3>الأرشيف: خطب أسابيع سابقة</h3>
 <p>خطب مكتوبة في مكتبتنا على موضوعات أعلنتها الأوقاف في أسابيع سابقة:</p>
-<ul class="links">{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a>{% if s.related %} <span style="background:#fff3c4;padding:2px 8px;border-radius:6px;font-weight:700">يوجد خطبة أخرى لنفس الموضوع: <a href="{{ s.related }}">{{ s.related_label }}</a></span>{% endif %}</li>{% endif %}{% endfor %}</ul>
+<ul class="links">{% for s in site.sermons %}{% if s.slug contains "awqaf-" %}{% unless s.slug contains "2026-12-04-adab" %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a></li>{% endunless %}{% endif %}{% endfor %}</ul>
 {% endif %}<h3>تنبيه</h3>
 <p>«نداء المنابر» موقع مستقل، لا يتبع وزارة الأوقاف ولا أي جهة رسمية، ولا يمثلها. نضع الرابط للإفادة، والمرجع في كل حال ما تنشره الوزارة نفسها.</p>
 <p><a class="btn" href="index.html">تصفّح الخطب</a> <a class="btn" href="books.html">كتب الخطب</a></p>
