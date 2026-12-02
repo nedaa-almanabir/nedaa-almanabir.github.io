@@ -1,0 +1,43 @@
+name: tmp-idx
+on:
+  push:
+    paths: ['.github/workflows/tmp-idx.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/sec.html <<'SECEOF'
+          <section class="featured" id="khateeb" aria-label="للخطيب">
+          <span class="badge">للخطيب</span>
+          <h3><a href="khateeb.html">دليل الخطيب</a></h3>
+          <p>كل ما يعين من يصعد المنبر: إعداد الخطبة وإلقاؤها وأخطاء شائعة وأسئلة الخطيب.</p>
+          <p><a class="btn dark" href="khateeb.html">افتح دليل الخطيب</a> <a class="btn" href="iftitah-alkhutba.html">افتتاحية الخطبة (نسخ)</a> <a class="btn" href="mouaqqit-alkhutba.html">مؤقّت الخطبة</a> <a class="btn" href="jahhiz-khutbatak.html">جهّز خطبتك</a> <a class="btn" href="ahadith-lilkhateeb.html">أحاديث للخطيب</a></p>
+          </section>
+          SECEOF
+          cat > /tmp/p.py <<'PYEOF'
+          import io
+          p="index.html"
+          s=io.open(p,encoding="utf-8").read()
+          if 'id="khateeb"' in s: raise SystemExit("already")
+          sec=io.open("/tmp/sec.html",encoding="utf-8").read()
+          k="</div><h2>تصفح حسب الموضوع</h2>"
+          assert s.count(k)==1
+          s=s.replace(k,"</div>\n"+sec+"<h2>تصفح حسب الموضوع</h2>")
+          o='<a href="privacy.html">سياسة الخصوصية</a></p>\n\n</main>'
+          assert o in s
+          s=s.replace(o,'<a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">تواصل معنا</a> · <a href="terms.html">شروط الاستخدام</a></p>\n\n</main>',1)
+          f='<a href="awqaf.html">الأوقاف</a> · <a href="radio.html">الراديو</a> · <a href="about.html">من نحن</a>'
+          assert f in s
+          s=s.replace(f,'<a href="khateeb.html">للخطيب</a> · '+f,1)
+          io.open(p,"w",encoding="utf-8").write(s)
+          PYEOF
+          python3 /tmp/p.py || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m "homepage: khateeb section and footer links"
+          git push
