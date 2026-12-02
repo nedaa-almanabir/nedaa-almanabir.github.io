@@ -222,7 +222,7 @@ function submit(){
   seed=0;go(t);
 }
 function init(lib){
-  LIB=lib.filter(function(e){return e&&e.id&&e.html}).map(parse);
+  var seenT={};LIB=lib.filter(function(e){if(!e||!e.id||!e.html)return false;var k=norm(e.title);if(seenT[k])return false;seenT[k]=1;return true}).map(parse);
   LIB.forEach(function(d){BYID[d.id]=d});
   link();
   topics=LIB.filter(function(d){return !d.donor&&d.wa.length>0});
