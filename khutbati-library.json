@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /khutbati-library.json
+sitemap: false
+---
+{% comment %}
+مكتبة خطبتي. تُبنى تلقائيا عند النشر من كل ملف في _sermons.
+المطلوب في كل خطبة جديدة حتى تظهر في صفحة خطبتي: layout: sermon و title و topic و summary (كما هو معتاد)،
+وأن يحتوي النص على العناوين: ### الخطبة الأولى ثم ### وقفة ...: ثم ### المخارج ثم ### ختام: ... ثم ### الخطبة الثانية.
+اختياري: keywords: [كلمات بحث] لتحسين المطابقة، و builder: false لاستبعاد خطبة من خطبتي.
+{% endcomment %}
+[{"id":""}{% for s in site.sermons %}{% unless s.builder == false %},{"id":{{ s.slug | jsonify }},"url":{{ s.url | jsonify }},"title":{{ s.title | jsonify }},"topic":{{ s.topic | jsonify }},"summary":{{ s.summary | jsonify }},"keywords":{{ s.keywords | jsonify }},"html":{{ s.content | markdownify | jsonify }}}{% endunless %}{% endfor %}]

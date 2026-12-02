@@ -7,6 +7,7 @@ minutes: 25
 source: "وزارة الأوقاف المصرية - https://awkafonline.gov.eg/friday-sermon/post/34/12698/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%88%D8%A7%D9%84%D8%AB%D9%85%D8%A7%D9%86%D9%88%D9%86-%D8%B3%D9%84%D8%B3%D9%84%D8%A9-%D8%B2%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D8%A6%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D8%AE%D8%B7%D8%A8%D8%A7%D8%A1-%D9%84%D8%A7-%D9%8A%D8%A4%D9%85%D9%86-%D8%A3%D8%AD%D8%AF%D9%83%D9%85-%D8%AD%D8%AA%D9%89-%D9%8A%D8%AD%D8%A8-%D9%84%D8%A3%D8%AE%D9%8A%D9%87-%D9%85%D8%A7-%D9%8A%D8%AD%D8%A8-%D9%84%D9%86%D9%81%D8%B3%D9%87"
 noindex: true
 sitemap: false
+builder: false
 ---
 > **أرشيف:** كانت هذه خطبة الجمعة ٤ ديسمبر ٢٠٢٦ قبل أن تغيّر وزارة الأوقاف موضوع الجمعة. خطبة الجمعة الحالية: [آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية](khutba-awqaf-2026-12-04-adab-attariq.html).
 

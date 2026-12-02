@@ -10,6 +10,7 @@ version: "رواية ثانية"
 related: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq.html"
 related_label: "الرواية الأولى من الخطبة"
 app_id: "awqaf-2026-12-04-z-adab-attariq-2"
+builder: false
 ---
 
 > **تنويه:** غيّرت وزارة الأوقاف موضوع خطبة هذه الجمعة (٤ ديسمبر ٢٠٢٦) إلى «آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية الخاطئة»، وتم تحديث الخطبة لتوافق الموضوع الجديد.
