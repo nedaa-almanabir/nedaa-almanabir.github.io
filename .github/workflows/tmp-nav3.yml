@@ -1,0 +1,22 @@
+name: tmp-nav3
+on:
+  push:
+    paths: ['.github/workflows/tmp-nav3.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PYEOF'
+          import zlib,base64
+          open("/tmp/s.py","wb").write(zlib.decompress(base64.b64decode("eNqVksGO0zAQhu99ipEvdto0VUuRViEOD8GxFMlJJo1F4gR7uoE74rAvwnJBQhxW4knSp+AVcNJlVaRyWB8s2zO/55vf1k3XWgKL4aFus1mnSFqM8rbpdI3CcpEoqCyWkn3QTrmlMpn+pN5GFTU1271L9/M0mr9OVioNeOiVb4IZriV/UjlEq6pzepro5gB5rZyTTOeg8yX1DJzNJVsZdavz1rgV9ct1+XKbRe72wEDVJBmDXhdUSbbZMqhQHyqa1mniOmXS4evp8/DzdDf8GL4lq+loBOIz3FyQvK+OpLKlUZl+Ns4LtX0GzvfhYbiHker0Zbg/3cHvh1//cJWthRK0gdHzaJzEJd78zBfEM/CDZNuhEWWIJm8LbQ6SHalc3rAgsqgKEUxZSlKkTYEfBU88+9+2/JLx4BVkF+Gxt5SH6iw0knYqzvbnW4pCClyDLoH/5/04mJZGdgNYOwTOg4XAzYXkutFXdFNJrxsDvnIM3nDS5ohToJH+M0YOlc0rQaEKM9+Hbwr9d23Ccsp5dIb17Io7vdWEgnZxE6HxPu0XvsiCdo/beO/v66w2JMpg9gcJ8f5p")))
+          PYEOF
+          python3 /tmp/s.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add khutab-nabi*.html
+          git commit -m "tmp-nav3" || true
+          git push
