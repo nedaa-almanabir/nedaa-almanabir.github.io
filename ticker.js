@@ -57,3 +57,41 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* Share bar on khutba pages (WhatsApp first). No third-party code. */
+(function () {
+  function init() {
+    var h = document.querySelector('h1.stitle');
+    if (!h || document.getElementById('shb')) return;
+    var url = location.origin + location.pathname;
+    var title = h.textContent.trim();
+    var m = document.querySelector('meta[name="description"]');
+    var desc = m ? m.getAttribute('content') : '';
+    var text = '📖 ' + title + (desc ? '\n' + desc : '') + '\n' + url + '\n— نداء المنابر';
+    var css = document.createElement('style');
+    css.textContent = '.shb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.8rem 0;padding:.6rem;border:1px solid #c9a24b;border-radius:12px;background:#f7faf8}.shb b{flex:1 1 100%;font-size:1rem}.shb a,.shb button{font:inherit;font-size:1rem;padding:.5rem .9rem;border-radius:10px;border:1px solid #0f4d3a;background:#fff;color:#0f4d3a;text-decoration:none;cursor:pointer}.shb .wa{background:#25D366;border-color:#1da851;color:#073b1b;font-weight:700}';
+    document.head.appendChild(css);
+    var d = document.createElement('div');
+    d.className = 'shb'; d.id = 'shb';
+    d.innerHTML = '<b>شارك الخطبة</b>';
+    var wa = document.createElement('a');
+    wa.className = 'wa'; wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    wa.textContent = 'واتساب';
+    var fb = document.createElement('a');
+    fb.target = '_blank'; fb.rel = 'noopener';
+    fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    fb.textContent = 'فيسبوك';
+    var cp = document.createElement('button');
+    cp.type = 'button'; cp.textContent = 'انسخ نص المشاركة';
+    cp.onclick = function () {
+      var o = cp.textContent;
+      function ok() { cp.textContent = 'تم النسخ'; setTimeout(function () { cp.textContent = o; }, 1500); }
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(ok); }
+      else { var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); }
+    };
+    d.appendChild(wa); d.appendChild(fb); d.appendChild(cp);
+    h.parentNode.insertBefore(d, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
