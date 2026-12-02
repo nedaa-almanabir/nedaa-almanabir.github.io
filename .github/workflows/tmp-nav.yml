@@ -1,0 +1,32 @@
+name: tmp-nav
+on:
+  push:
+    paths: ['.github/workflows/tmp-nav.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/link.html <<'LEOF'
+          <a href="khateeb.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4"/></svg><span>للخطيب</span></a>
+          LEOF
+          cat > /tmp/p.py <<'PYEOF'
+          import io
+          p="index.html"
+          s=io.open(p,encoding="utf-8").read()
+          k='<details class="more">'
+          L=io.open("/tmp/link.html",encoding="utf-8").read().strip()
+          if 'href="khateeb.html"><svg' in s: raise SystemExit("already")
+          assert s.count(k)==1
+          s=s.replace(k,L+k,1)
+          io.open(p,"w",encoding="utf-8").write(s)
+          PYEOF
+          python3 /tmp/p.py || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git diff --cached --quiet || git commit -m "homepage nav: khateeb"
+          git push
