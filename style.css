@@ -180,3 +180,4 @@ main>h2{font-size:1.8rem}
 @media(max-width:600px){.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav a{flex:none;min-width:0;padding:6px 2px;font-size:.9rem;white-space:normal;text-align:center;justify-content:center;border-radius:10px;background:rgba(15,77,58,.06)}.nav a[aria-current=page]{background:var(--g);color:#f6e3a1}}
 .hero{border-radius:0}.hero::after{display:none}
 .ic-brand{stroke:none}.ic-app{border-radius:6px;object-fit:cover;margin-inline-end:7px}
+.ic-tw{width:1.3em;height:1.3em;stroke:none;fill:none;margin-inline-end:7px}@media(max-width:600px){.nav a .ic-tw{width:1.6em;height:1.6em;margin:0}}
