@@ -1,0 +1,34 @@
+name: tmp-nav2
+on:
+  push:
+    paths: ['.github/workflows/tmp-nav2.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/link.html <<'LEOF'
+          <a href="khateeb.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4"/></svg><span>للخطيب</span></a>
+          LEOF
+          cat > /tmp/p.py <<'PYEOF'
+          import io,glob,os
+          L=io.open("/tmp/link.html",encoding="utf-8").read().strip()
+          k='<details class="more">'
+          n=0;skip=[]
+          for p in sorted(glob.glob("*.html")):
+              if p.startswith("zikr") or p=="index.html": continue
+              s=io.open(p,encoding="utf-8").read()
+              if s.count(k)!=1 or 'href="khateeb.html"><svg' in s or "{%" in s[:300] and "layout:" in s[:20]:
+                  skip.append(p); continue
+              io.open(p,"w",encoding="utf-8",newline="").write(s.replace(k,L+k,1)); n+=1
+          print("patched",n,"skipped",len(skip))
+          PYEOF
+          python3 /tmp/p.py
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A '*.html'
+          git diff --cached --quiet || git commit -m "nav: add khateeb link to static pages"
+          git push
