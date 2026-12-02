@@ -111,7 +111,7 @@ function update(){save();render()}
 function add(kind,title,text){blocks.push({kind:kind,title:title,text:text});update();var l=$("mf-list").lastChild;if(l&&l.scrollIntoView)l.scrollIntoView({block:"nearest"})}
 function pal(){var P=$("mf-pal");P.innerHTML="";(DATA[tab]||[]).forEach(function(it){var d=document.createElement("div");d.className="mfp";var s=document.createElement("small");s.textContent=it[0];var p=document.createElement("div");p.textContent=it[1].length>160?it[1].slice(0,160)+"…":it[1];var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="أضف";b.onclick=function(){add(tab,it[0],it[1])};d.appendChild(s);d.appendChild(p);d.appendChild(b);P.appendChild(d)})}
 function tabs(){var T=$("mf-tabs");T.innerHTML="";TABS.forEach(function(x){var b=document.createElement("button");b.type="button";b.className=x[0]===tab?"btn dark":"btn";b.textContent=x[1];b.onclick=function(){tab=x[0];tabs();pal()};T.appendChild(b)})}
-function full(){var t=$("mf-title").value.trim();var o=(t?"خطبة: "+t+"\n":"")+"المدة المقدّرة: "+Math.round(blocks.reduce(function(a,b){return a+words(b.text)},0)/WPM)+" دقيقة\n\n";blocks.forEach(function(b){o+=b.text.trim()+"\n\n"});return o+"أُعدّت بمصنع الخطبة - نداء المنابر | nedaa-almanabir.github.io\n"}
+function full(){var t=$("mf-title").value.trim();var o=(t?"خطبة: "+t+"\n":"")+"المدة المقدّرة: "+Math.round(blocks.reduce(function(a,b){return a+words(b.text)},0)/WPM)+" دقيقة\n\n";blocks.forEach(function(b){o+=b.text.trim()+"\n\n"});return o+"أُعدّت بمصنع الخطبة - نداء المنابر | nedaa-almanabir.github.io\nحصري - جميع الحقوق محفوظة لنداء المنابر\n"}
 [].forEach.call(document.querySelectorAll("[data-t]"),function(b){b.onclick=function(){target=+b.dataset.t;save();timeBox()}});
 [].forEach.call(document.querySelectorAll("[data-free]"),function(b){b.onclick=function(){var k=b.dataset.free;add(k,"",k==="آية"?"﴿ ... ﴾ [السورة: رقم الآية]":(k==="حديث"?"قال رسول الله ﷺ: ... (رواه ... رقم ...)":(k==="أبيات"?"... ... ... ...":"")))}});
 $("mf-title").oninput=save;
@@ -120,7 +120,7 @@ $("mf-copy").onclick=function(){var t=full(),b=this,o=b.textContent;function ok(
 $("mf-txt").onclick=function(){var bl=new Blob(["\ufeff"+full()],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="khutba.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)};
 $("mf-print").onclick=function(){var w=window.open("","_blank");if(!w){alert("اسمح بالنوافذ المنبثقة للطباعة");return}var t=$("mf-title").value.trim();var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
 var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(t||"خطبة")+'</title><style>body{font-family:serif;font-size:20pt;line-height:2;margin:2cm}h1{font-size:26pt;text-align:center}p{margin:0 0 .8em;white-space:pre-wrap}.f{font-size:11pt;color:#555;text-align:center;margin-top:1.5em}</style></head><body><h1>'+esc(t||"خطبة")+'</h1>';
-blocks.forEach(function(b){h+="<p>"+esc(b.text)+"</p>"});h+='<p class="f">أُعدّت بمصنع الخطبة · نداء المنابر</p></body></html>';
+blocks.forEach(function(b){h+="<p>"+esc(b.text)+"</p>"});h+='<p class="f">أُعدّت بمصنع الخطبة · نداء المنابر · حصري - جميع الحقوق محفوظة لنداء المنابر</p></body></html>';
 w.document.write(h);w.document.close();w.focus();setTimeout(function(){w.print()},400)};
 load();tabs();pal();render();
 })();
