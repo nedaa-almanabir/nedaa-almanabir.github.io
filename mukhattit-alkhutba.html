@@ -103,7 +103,7 @@ function build(){
  if(hasSt){var s=DT.stories[t.st];B.push({kind:"قصة",title:s.t+" ("+mins("st")+" د)",text:s.x});B.push({kind:"انتقال",title:"انتقال إلى الآية",text:pick(DT.tr,t.st)})}
  else{B.push({kind:"انتقال",title:"تمهيد الآيات",text:"ومعنا آيات من كتاب الله تتصل بـ«"+t.t+"»:"})}
  vs.forEach(function(v){B.push({kind:"آية",title:"دليل من القرآن ("+mins("ev")+" د)",text:v})});
- if(t.hd&&M>=10){B.push({kind:"انتقال",title:"انتقال إلى الحديث",text:pick(DT.tr,6+(t.st||0))});B.push({kind:"حديث",title:"حديث صحيح",text:t.hd.t+"\n("+t.hd.s+")"})}
+ if(t.hd&&M>=10){B.push({kind:"انتقال",title:"انتقال إلى الحديث",text:"وفي السنة الصحيحة ما يبيّن هذا المعنى:"});B.push({kind:"حديث",title:"حديث صحيح",text:t.hd.t+"\n("+t.hd.s+")"})}
  B.push({kind:"انتقال",title:"انتقال إلى المحور",text:"وبعد هذا الدليل نقف مع محور حديثنا:"});
  B.push({kind:"محور",title:"المحور ("+mins("mh")+" د)",text:t.m});
  var ap=[];if(aud==="y"||aud==="m")ap.push(t.y);if(aud==="e"||aud==="m")ap.push(t.e);ap.push(pl==="v"?t.vi:t.ci);
