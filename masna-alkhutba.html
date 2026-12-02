@@ -111,7 +111,7 @@ function update(){save();render()}
 function add(kind,title,text){blocks.push({kind:kind,title:title,text:text});update();var l=$("mf-list").lastChild;if(l&&l.scrollIntoView)l.scrollIntoView({block:"nearest"})}
 function pal(){var P=$("mf-pal");P.innerHTML="";(DATA[tab]||[]).forEach(function(it){var d=document.createElement("div");d.className="mfp";var s=document.createElement("small");s.textContent=it[0];var p=document.createElement("div");p.textContent=it[1].length>160?it[1].slice(0,160)+"…":it[1];var b=document.createElement("button");b.type="button";b.className="btn";b.textContent="أضف";b.onclick=function(){add(tab,it[0],it[1])};d.appendChild(s);d.appendChild(p);d.appendChild(b);P.appendChild(d)})}
 function tabs(){var T=$("mf-tabs");T.innerHTML="";TABS.forEach(function(x){var b=document.createElement("button");b.type="button";b.className=x[0]===tab?"btn dark":"btn";b.textContent=x[1];b.onclick=function(){tab=x[0];tabs();pal()};T.appendChild(b)})}
-function full(){var t=$("mf-title").value.trim();var o=(t?"خطبة: "+t+"\n":"")+"المدة المقدّرة: "+Math.round(blocks.reduce(function(a,b){return a+words(b.text)},0)/WPM)+" دقيقة\n\n";blocks.forEach(function(b){o+=b.text.trim()+"\n\n"});return o+"أعدّت بمصنع الخطبة - نداء المنابر\n"}
+function full(){var t=$("mf-title").value.trim();var o=(t?"خطبة: "+t+"\n":"")+"المدة المقدّرة: "+Math.round(blocks.reduce(function(a,b){return a+words(b.text)},0)/WPM)+" دقيقة\n\n";blocks.forEach(function(b){o+=b.text.trim()+"\n\n"});return o+"أُعدّت بمصنع الخطبة - نداء المنابر | nedaa-almanabir.github.io\n"}
 [].forEach.call(document.querySelectorAll("[data-t]"),function(b){b.onclick=function(){target=+b.dataset.t;save();timeBox()}});
 [].forEach.call(document.querySelectorAll("[data-free]"),function(b){b.onclick=function(){var k=b.dataset.free;add(k,"",k==="آية"?"﴿ ... ﴾ [السورة: رقم الآية]":(k==="حديث"?"قال رسول الله ﷺ: ... (رواه ... رقم ...)":(k==="أبيات"?"... ... ... ...":"")))}});
 $("mf-title").oninput=save;
@@ -127,6 +127,7 @@ load();tabs();pal();render();
 </script>
 </main>
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
+<p class="note copyright">© ٢٠٢٦ نداء المنابر · <a href="terms.html#huquq">حقوق النشر وشروط الاستخدام</a></p>
 <p class="note"><a href="index.html">الخطب</a> · <a href="books.html">الكتب</a> · <a href="hadith.html">الحديث</a> · <a href="adab-al-jumaa.html">آداب الجمعة</a> · <a href="awqaf.html">الأوقاف</a> · <a href="radio.html">الراديو</a> · <a href="about.html">من نحن</a> · <a href="contact.html">تواصل معنا</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
 <p class="note"><a href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a> · <a href="qisas-anbiya.html">قصص الأنبياء</a> · <a href="zikr-app.html">تطبيق ذكر ومنبر</a> · <a href="https://www.youtube.com/@nedaa-almanabir">قناتنا على يوتيوب</a></p>
 <p class="note"><a href="/">نداء المنابر</a> — مكتبة خطب الجمعة المكتوبة، وكتب الخطب التي تُقرأ على الموقع. · <a href="/en/" hreflang="en" lang="en">English</a></p>
