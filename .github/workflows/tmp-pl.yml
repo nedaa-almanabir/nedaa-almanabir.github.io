@@ -1,0 +1,40 @@
+name: tmp-pl
+on:
+  push:
+    paths: ['.github/workflows/tmp-pl.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PYEOF'
+          import re,io
+          def rw(fn,f):
+              s=open(fn,encoding='utf-8').read(); n=f(s)
+              assert n!=s,fn+' unchanged'
+              open(fn,'w',encoding='utf-8').write(n)
+          def terms(s):
+              return s.replace('وبنك المواقف، ومصنع الخطبة، وجهّز خطبتك','وبنك المواقف، ومصنع الخطبة، ومخطط الخطبة، وجهّز خطبتك',1).replace('<li>© ٢٠٢٦ نداء المنابر.','<li>مخطط الخطبة (mukhattit-alkhutba.html) ومخرجاته حصري - جميع الحقوق محفوظة لنداء المنابر.</li>\n<li>© ٢٠٢٦ نداء المنابر.',1)
+          def khateeb(s):
+              k='<li><a href="masna-alkhutba.html">'
+              return s.replace(k,'<li><a href="mukhattit-alkhutba.html"><b>مخطط الخطبة: أجب عن أسئلة قصيرة ونجهّز لك هيكل خطبة بالدقائق</b></a></li>\n'+k,1)
+          def index(s):
+              k='<a class="btn dark" href="masna-alkhutba.html">مصنع الخطبة</a>'
+              return s.replace(k,'<a class="btn dark" href="mukhattit-alkhutba.html">مخطط الخطبة</a> '+k,1)
+          def masna(s):
+              s=s.replace('أُعدّت بمصنع الخطبة - نداء المنابر | nedaa-almanabir.github.io\\n','أُعدّت بمصنع الخطبة - نداء المنابر | nedaa-almanabir.github.io\\nحصري - جميع الحقوق محفوظة لنداء المنابر\\n',1)
+              s=s.replace('أعدّت بمصنع الخطبة - نداء المنابر\\n','أعدّت بمصنع الخطبة - نداء المنابر\\nحصري - جميع الحقوق محفوظة لنداء المنابر\\n')
+              s=s.replace('أُعدّت بمصنع الخطبة · نداء المنابر</p>','أُعدّت بمصنع الخطبة · نداء المنابر · حصري - جميع الحقوق محفوظة لنداء المنابر</p>')
+              return s
+          for fn,f in [('terms.html',terms),('khateeb.html',khateeb),('index.html',index),('masna-alkhutba.html',masna)]:
+              rw(fn,f)
+          print('ok')
+          PYEOF
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "planner links, exclusivity lines"
+          git push
