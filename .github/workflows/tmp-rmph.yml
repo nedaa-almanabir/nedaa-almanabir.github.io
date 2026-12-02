@@ -1,0 +1,17 @@
+name: tmp-rmph
+on:
+  push:
+    paths: ['.github/workflows/tmp-rmph.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -r -q -f photos || true
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git diff --cached --quiet || git commit -m "remove photos folder"
+          git push
