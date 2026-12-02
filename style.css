@@ -181,3 +181,5 @@ main>h2{font-size:1.8rem}
 .hero{border-radius:0}.hero::after{display:none}
 .ic-brand{stroke:none}.ic-app{border-radius:6px;object-fit:cover;margin-inline-end:7px}
 .ic-tw{width:1.3em;height:1.3em;stroke:none;fill:none;margin-inline-end:7px}@media(max-width:600px){.nav a .ic-tw{width:1.6em;height:1.6em;margin:0}}
+
+.btn.hot{background:#8a5a00;color:#fff;border-color:#8a5a00}.btn.hot:hover{background:#6f4800;color:#fff}
