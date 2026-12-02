@@ -92,6 +92,7 @@
     };
     d.appendChild(wa); d.appendChild(fb); d.appendChild(cp);
     h.parentNode.insertBefore(d, h.nextSibling);
+    var old = document.querySelectorAll('p.note.share'); for (var i = 0; i < old.length; i++) old[i].remove();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
