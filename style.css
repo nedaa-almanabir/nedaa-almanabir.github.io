@@ -176,3 +176,7 @@ main>h2{font-size:1.8rem}
 .ic{width:1.2em;height:1.2em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:7px}
 .nav .more summary .ic{stroke-width:3}
 @media(max-width:600px){.nav a{flex-direction:column;gap:2px;line-height:1.3;padding:6px 2px}.nav a .ic{margin:0;width:1.35em;height:1.35em}.nav .more summary{flex-direction:row}.nav .more>div a{flex-direction:row;gap:0}.nav .more>div a .ic{margin-inline-end:7px;width:1.2em;height:1.2em}}
+
+@media(max-width:600px){.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav a{flex:none;min-width:0;padding:6px 2px;font-size:.9rem;white-space:normal;text-align:center;justify-content:center;border-radius:10px;background:rgba(15,77,58,.06)}.nav a[aria-current=page]{background:var(--g);color:#f6e3a1}}
+.hero{border-radius:0}.hero::after{display:none}
+.ic-brand{stroke:none}.ic-app{border-radius:6px;object-fit:cover;margin-inline-end:7px}
