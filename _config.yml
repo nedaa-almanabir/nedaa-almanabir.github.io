@@ -10,6 +10,8 @@ collections:
     permalink: /khutba-:name.html
 exclude:
   - README.md
+include:
+  - .well-known
 defaults:
   - scope:
       path: "goals"
