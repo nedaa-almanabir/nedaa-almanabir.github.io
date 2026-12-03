@@ -932,4 +932,9 @@
 <loc>https://nedaa-almanabir.github.io/khutba-annadhafa-wattahara.html</loc>
 <lastmod>2026-12-03T09:04:44+00:00</lastmod>
 </url>
+  <url>
+    <loc>https://nedaa-almanabir.github.io/mosaada.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
