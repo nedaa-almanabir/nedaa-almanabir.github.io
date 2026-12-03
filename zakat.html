@@ -1,0 +1,73 @@
+---
+layout: default
+title: "حاسبة الزكاة: النقود والذهب والفضة وعروض التجارة"
+summary: "حاسبة زكاة مجانية بالعربي: تحسب زكاة النقود والمدخرات والذهب والفضة وعروض التجارة بعد خصم الديون، وتقارن مالك بنصاب الذهب (٨٥ جرامًا) أو نصاب الفضة (٥٩٥ جرامًا)، وتخرج الزكاة ٢٫٥٪. أسعار الذهب والفضة قابلة للتعديل."
+---
+<h1>حاسبة الزكاة</h1>
+<p>احسب زكاة مالك: النقود والمدخرات، والذهب، والفضة، وعروض التجارة، بعد خصم الديون الحالّة عليك. الحاسبة تقارن مالك بنصاب الذهب أو نصاب الفضة، وتخرج الزكاة ٢٫٥٪ (ربع العشر).</p>
+
+<section class="featured calc" aria-label="حاسبة الزكاة">
+<p><label class="lbl" for="cash">النقود والمدخرات (جنيه)</label>
+<input id="cash" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
+<p><label class="lbl" for="goldg">الذهب (جرام)</label>
+<input id="goldg" type="number" inputmode="decimal" min="0" step="any" value="0">
+<label class="lbl" for="karat">العيار</label>
+<select id="karat"><option value="24">عيار ٢٤</option><option value="21" selected>عيار ٢١</option><option value="18">عيار ١٨</option><option value="14">عيار ١٤</option></select></p>
+<p><label class="lbl" for="silverg">الفضة (جرام)</label>
+<input id="silverg" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
+<p><label class="lbl" for="trade">عروض التجارة (قيمة البيع بالجنيه)</label>
+<input id="trade" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
+<p><label class="lbl" for="debt">ديون حالّة عليك (جنيه)</label>
+<input id="debt" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
+<p><label class="lbl" for="goldprice">سعر جرام الذهب عيار ٢٤ (جنيه)</label>
+<input id="goldprice" type="number" inputmode="decimal" min="0" step="any" value="6600"></p>
+<p><label class="lbl" for="silverprice">سعر جرام الفضة (جنيه)</label>
+<input id="silverprice" type="number" inputmode="decimal" min="0" step="any" value="80"></p>
+<p><label class="lbl" for="nisab">النصاب المعتمد</label>
+<select id="nisab"><option value="silver" selected>نصاب الفضة (الأقل، والأحوط للفقراء)</option><option value="gold">نصاب الذهب</option></select></p>
+<p class="note">الأسعار الافتراضية تقريبية بتاريخ ٣ ديسمبر ٢٠٢٦، وعندك تعدّلها بسعر يومك.</p>
+</section>
+
+<h2>النتيجة</h2>
+<p id="out" class="callout" aria-live="polite">اكتب أرقامك فوق، والنتيجة تظهر هنا.</p>
+
+<h2>كيف تُحسب</h2>
+<p>المال الخاضع للزكاة = النقود + قيمة الذهب + قيمة الفضة + عروض التجارة − الديون الحالّة عليك. وقيمة الذهب تُحسب بسعر الجرام عيار ٢٤ مضروبًا في نسبة العيار: عيار ٢١ = ٢١÷٢٤ من سعر عيار ٢٤، وعيار ١٨ = ١٨÷٢٤، وعيار ١٤ = ١٤÷٢٤.</p>
+<p>إذا بلغ المال النصاب وحال عليه الحول الهجري وجبت الزكاة، ومقدارها ٢٫٥٪ من المال.</p>
+<p>نصاب الفضة ٥٩٥ جرامًا (مئتا درهم)، ونصاب الذهب ٨٥ جرامًا (عشرون مثقالًا). ونصاب الفضة في هذه الأيام أقل قيمة من نصاب الذهب، فمن بلغ ماله نصاب الفضة وجبت فيه الزكاة عند من يرى اعتبار الأدنى، وهو الأحوط للفقراء. والحاسبة تعرض لك النصابين فتختار.</p>
+<p class="note">المصدر: نصاب الفضة في حديث أبي سعيد الخدري رضي الله عنه: «ليس فيما دون خمس أواق من الورق صدقة»، صحيح البخاري ١٤٤٧. ونصاب الذهب عشرون مثقالًا، وهو مثبت في كتب الزكاة.</p>
+
+<h2>تنبيهات</h2>
+<p>الديون التي عليك تُخصم إن كانت حالّة، وأما الدين الذي لك فلا تزكيه حتى تقبضه. والذهب المستعمل للزينة فيه خلاف بين الفقهاء، فمن احتاط أدّى زكاته.</p>
+<p class="note">هذه حاسبة حسابية لا فتوى، والمسائل الخلافية يُرجع فيها إلى أهل العلم. الحاسبة تعمل في متصفحك، والأرقام لا تُرسل إلى أي مكان.</p>
+<p><a href="fiqh.html">الفقه</a> · <a href="index.html">الخطب</a> · <a href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a></p>
+
+<script>
+(function(){
+  var ids=['cash','goldg','karat','silverg','trade','debt','goldprice','silverprice','nisab'];
+  function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0;}
+  function money(x){return x.toLocaleString('ar-EG',{maximumFractionDigits:0})+' جنيه';}
+  function calc(){
+    var cash=n('cash'),gg=n('goldg'),k=n('karat'),sg=n('silverg'),tr=n('trade'),debt=n('debt');
+    var gp=n('goldprice'),sp=n('silverprice');
+    var goldVal=gg*gp*(k/24);
+    var silverVal=sg*sp;
+    var base=Math.max(0,cash+goldVal+silverVal+tr-debt);
+    var nisabSilver=595*sp, nisabGold=85*gp;
+    var chosen=document.getElementById('nisab').value==='gold'?nisabGold:nisabSilver;
+    var zakat=base>=chosen?base*0.025:0;
+    var out=document.getElementById('out');
+    var html='<b>المال الخاضع للزكاة:</b> '+money(base)+'<br>';
+    if(gg>0){html+='قيمة الذهب: '+money(goldVal)+'<br>';}
+    if(sg>0){html+='قيمة الفضة: '+money(silverVal)+'<br>';}
+    html+='<b>النصاب المستخدم:</b> '+money(chosen)+' ('+(document.getElementById('nisab').value==='gold'?'نصاب الذهب':'نصاب الفضة')+')<br>';
+    html+='<span class="note">نصاب الذهب: '+money(nisabGold)+' · نصاب الفضة: '+money(nisabSilver)+'</span><br>';
+    if(base<=0){html+='<b>اكتب مالك لحساب الزكاة.</b>';}
+    else if(zakat>0){html+='<b>الزكاة الواجبة: '+money(zakat)+'</b>';}
+    else {html+='<b>مالك أقل من النصاب، فلا زكاة فيه الآن.</b>';}
+    out.innerHTML=html;
+  }
+  for(var i=0;i<ids.length;i++){document.getElementById(ids[i]).addEventListener('input',calc);document.getElementById(ids[i]).addEventListener('change',calc);}
+  calc();
+})();
+</script>

@@ -189,3 +189,8 @@ main>h2{font-size:1.8rem}
 .crumbs{font-size:.92rem;color:rgba(32,48,42,.75);margin:14px 0 4px}.crumbs a{color:var(--g)}
 .sermon-intro{margin:10px 0}
 .fmap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px;margin:20px 0;text-align:right}.fmap h4{margin:0 0 4px;color:var(--gold);font-size:1rem}.fmap ul{list-style:none;margin:0;padding:0}.fmap li{margin:3px 0;font-size:.95rem}.fmap a{color:var(--g)}@media(min-width:700px){.fmap{grid-template-columns:repeat(5,1fr)}}@media print{.fmap,.crumbs{display:none}}
+
+.calc input,.calc select{width:100%;padding:12px;font:inherit;border:1px solid var(--gold);border-radius:8px;background:rgba(255,255,255,.7);min-height:46px;margin-bottom:6px;box-sizing:border-box}
+.calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.calc .row2{grid-template-columns:1fr}}
+.calc #out{font-size:1.05rem;line-height:1.9}
