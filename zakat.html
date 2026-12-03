@@ -6,6 +6,17 @@ summary: "حاسبة زكاة مجانية بالعربي: تحسب زكاة ا�
 <h1>حاسبة الزكاة</h1>
 <p>احسب زكاة مالك: النقود والمدخرات، والذهب، والفضة، وعروض التجارة، بعد خصم الديون الحالّة عليك. الحاسبة تقارن مالك بنصاب الذهب أو نصاب الفضة، وتخرج الزكاة ٢٫٥٪ (ربع العشر).</p>
 
+<section class="featured" aria-label="أسعار الذهب والفضة اليوم">
+<p><span class="badge">أولًا: أسعار اليوم</span></p>
+<p><b>اكتب سعر الجرام بنفسك.</b> الأسعار المكتوبة تحت تقديرية وبتاريخ ٣ ديسمبر ٢٠٢٦، وليست سعر اليوم. اكتب سعر جرام الذهب عيار ٢٤ وسعر جرام الفضة عيار ٩٩٩ بسعر السوق عندك الآن، والحاسبة تحسب على ما تكتبه.</p>
+<p><label class="lbl" for="goldprice">سعر جرام الذهب عيار ٢٤ (جنيه)</label>
+<input id="goldprice" type="number" inputmode="decimal" min="0" step="any" value="6595"></p>
+<p><label class="lbl" for="silverprice">سعر جرام الفضة عيار ٩٩٩ (جنيه)</label>
+<input id="silverprice" type="number" inputmode="decimal" min="0" step="any" value="80"></p>
+<p class="note">القيمة المرجعية بتاريخ ٣ ديسمبر ٢٠٢٦: الذهب عيار ٢٤ = ٦٬٥٩٥ جنيهًا، والفضة عيار ٩٩٩ = ٨٠ جنيهًا (السوق المصري). غيّرها بسعر يومك.</p>
+</section>
+
+<h2>ثانيًا: أموالك</h2>
 <section class="featured calc" aria-label="حاسبة الزكاة">
 <p><label class="lbl" for="cash">النقود والمدخرات (جنيه)</label>
 <input id="cash" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
@@ -19,13 +30,8 @@ summary: "حاسبة زكاة مجانية بالعربي: تحسب زكاة ا�
 <input id="trade" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
 <p><label class="lbl" for="debt">ديون حالّة عليك (جنيه)</label>
 <input id="debt" type="number" inputmode="decimal" min="0" step="any" value="0"></p>
-<p><label class="lbl" for="goldprice">سعر جرام الذهب عيار ٢٤ (جنيه)</label>
-<input id="goldprice" type="number" inputmode="decimal" min="0" step="any" value="6595"></p>
-<p><label class="lbl" for="silverprice">سعر جرام الفضة عيار ٩٩٩ (جنيه)</label>
-<input id="silverprice" type="number" inputmode="decimal" min="0" step="any" value="80"></p>
 <p><label class="lbl" for="nisab">النصاب المعتمد</label>
 <select id="nisab"><option value="silver" selected>نصاب الفضة (الأقل، والأحوط للفقراء)</option><option value="gold">نصاب الذهب</option></select></p>
-<p class="note">الأسعار بتاريخ ٣ ديسمبر ٢٠٢٦: الذهب عيار ٢٤ = ٦٬٥٩٥ جنيهًا، والفضة عيار ٩٩٩ = ٨٠ جنيهًا (أسعار السوق المصري). عدّلها بسعر يومك.</p>
 </section>
 
 <h2>النتيجة</h2>
