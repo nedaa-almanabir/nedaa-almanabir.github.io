@@ -3,6 +3,7 @@
 <head>
   <script data-goatcounter="https://nedaa-almanabir.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.layout == "sermon" %}{% assign st = page.title | remove_first: "خطبة الجمعة عن " | remove_first: "خطبة جمعة عن " | remove_first: "خطبة الجمعة" | remove_first: "خطبة " %}{% assign t = "خطبة جمعة عن " | append: st %}{% else %}{% assign t = page.title | default: site.title %}{% endif %}
 {% assign d = page.summary | default: site.description %}
