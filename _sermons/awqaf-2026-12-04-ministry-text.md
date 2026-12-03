@@ -21,4 +21,4 @@ builder: false
 
 ## خطبتنا في الموضوع نفسه
 
-كتبنا خطبة أصلية في الموضوع نفسه بصياغتنا: [خطبة الجمعة: لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه](khutba-awqaf-2026-12-04-yuhibb-liakhihi.html)، ومعها [نسخة مزودة بالشعر](khutba-awqaf-2026-12-04-yuhibb-liakhihi-muzayyad.html).
+كتبنا خطبة أصلية في الموضوع نفسه بصياغتنا: [خطبة الجمعة: لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه](khutba-awqaf-2026-12-04-adab-attariq.html)، ومعها [نسخة مزودة بالشعر](khutba-awqaf-2026-12-04-yuhibb-liakhihi-muzayyad.html).
