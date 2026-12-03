@@ -10,6 +10,7 @@ sitemap: false
 <link>{{ '/' | absolute_url }}</link>
 <description>مكتبة خطب الجمعة المكتوبة، مرتبة حسب الموضوع، تُقرأ وتُحمَّل مجانًا.</description>
 <language>ar</language>
+<lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
 <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
 {% for s in site.sermons %}<item>
 <title>{{ s.title | xml_escape }}</title>
