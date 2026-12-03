@@ -6,24 +6,28 @@ permalink: /fr/
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nidaa al-Manabir — bibliothèque de sermons du vendredi (khutba) écrits en arabe</title>
-<meta name="description" content="Nidaa al-Manabir (نداء المنابر) est une bibliothèque gratuite de sermons du vendredi (khutba) rédigés en arabe, classés par thème, avec des livres de sermons du domaine public, un guide des convenances du vendredi et une radio coranique.">
+<title>Nidaa al-Manabir — bibliothèque gratuite de khutbas du vendredi en arabe</title>
+<meta name="description" content="Une bibliothèque gratuite de khutbas (sermons du vendredi) en arabe : 48 sermons classés par thème, 12 versions de cinq minutes, les sermons du Prophète, les récits des prophètes, la biographie, une bibliothèque de hadiths et des outils pour le khatib.">
 <link rel="canonical" href="https://nedaa-almanabir.github.io/fr/">
+<link rel="alternate" hreflang="ar" href="https://nedaa-almanabir.github.io/">
+<link rel="alternate" hreflang="en" href="https://nedaa-almanabir.github.io/en/">
+<link rel="alternate" hreflang="fr" href="https://nedaa-almanabir.github.io/fr/">
+<link rel="alternate" hreflang="x-default" href="https://nedaa-almanabir.github.io/">
 <link rel="alternate" type="application/rss+xml" title="Nidaa al-Manabir — RSS" href="https://nedaa-almanabir.github.io/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Nidaa al-Manabir">
-<meta property="og:title" content="Nidaa al-Manabir — sermons du vendredi écrits en arabe">
-<meta property="og:description" content="Bibliothèque gratuite de sermons du vendredi (khutba) en arabe, classés par thème.">
+<meta property="og:title" content="Nidaa al-Manabir — khutbas du vendredi écrites, en arabe">
+<meta property="og:description" content="Une bibliothèque gratuite de khutbas du vendredi en arabe, classées par thème, avec une bibliothèque de hadiths et des outils pour le khatib.">
 <meta property="og:url" content="https://nedaa-almanabir.github.io/fr/">
 <meta property="og:image" content="https://nedaa-almanabir.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f4d3a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Nidaa al-Manabir — présentation en français","url":"https://nedaa-almanabir.github.io/fr/","inLanguage":"fr","isPartOf":{"@id":"https://nedaa-almanabir.github.io/#website"},"about":{"@id":"https://nedaa-almanabir.github.io/#organization"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Nidaa al-Manabir — guide en français","url":"https://nedaa-almanabir.github.io/fr/","inLanguage":"fr","isPartOf":{"@id":"https://nedaa-almanabir.github.io/#website"},"about":{"@id":"https://nedaa-almanabir.github.io/#organization"}}
 </script>
 <style>
 :root{--g:#0f4d3a;--g2:#1b6b52;--gold:#b8913a;--gold2:#e3c878;--cream:#f8f2e2;--ink:#20302a}
@@ -37,11 +41,14 @@ a{color:var(--g)}
 .hero .sub{margin:8px 0 0;color:#e9efe6;font-size:1.05rem}
 .lead{font-size:1.12rem;margin-top:24px}
 h2{color:var(--g);font-size:1.35rem;margin:28px 0 6px;border-bottom:1px solid rgba(184,145,58,.45);padding-bottom:6px}
+h3{color:var(--g);font-size:1.08rem;margin:18px 0 2px}
 ul{padding-left:20px}
 li{margin:8px 0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--gold);border-radius:10px;background:#fff;color:var(--g);text-decoration:none;font-weight:700}
 .links a:hover{background:var(--g2);color:#fff;border-color:var(--g2)}
+.note{background:#fff;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:18px 0;font-size:.98rem}
+.faq h3{margin-bottom:0}
 footer{margin-top:22px;border-top:1px solid rgba(184,145,58,.45);padding-top:12px;font-size:.95rem;color:rgba(32,48,42,.8)}
 footer a{color:var(--g)}
 </style>
@@ -51,34 +58,93 @@ footer a{color:var(--g)}
 <header class="hero">
 <p class="ar" lang="ar" dir="rtl">نداء المنابر</p>
 <h1>Nidaa al-Manabir</h1>
-<p class="sub">Bibliothèque gratuite de sermons du vendredi (khutba) en arabe</p>
+<p class="sub">Une bibliothèque gratuite de khutbas du vendredi écrites, en arabe</p>
 </header>
-<p class="lead">Nidaa al-Manabir (en arabe « l’appel des minbars ») réunit des sermons du vendredi complets, rédigés en arabe et classés par thème : on peut en ouvrir un, le lire en entier, l’imprimer ou le télécharger en fichier texte.</p>
-<h2>Ce que vous trouverez</h2>
+
+<p class="lead">Nidaa al-Manabir — « l’appel des chaires » — est un site arabe indépendant qui publie des khutbas du vendredi (sermons) entièrement rédigées, les classe par thème et donne au khatib (celui qui prononce le sermon) les outils pour préparer, chronométrer et imprimer la sienne. Tout est gratuit, il n’y a pas de compte, et rien n’est payant.</p>
+
+<p>Cette page explique en français ce que contient la bibliothèque et comment l’utiliser. Les sermons eux-mêmes sont en arabe, puisque c’est la langue dans laquelle ils sont prononcés.</p>
+
+<h2>Ce que contient la bibliothèque</h2>
 <ul>
-<li><b>Sermons par thème</b> — foi, famille, bon caractère et occasions de l’année, chacun avec une page complète et un court résumé.</li>
-<li><b>Livres de sermons du domaine public</b> — anciens recueils libres de droits, en PDF, avec leur source indiquée.</li>
-<li><b>Convenances du vendredi (adab al-joumou‘a)</b> — les pratiques recommandées de ce jour, chacune avec sa preuve.</li>
-<li><b>Radio coranique</b> — récitations en direct par des récitateurs connus.</li>
-<li><b>Le thème hebdomadaire des Awqaf d’Égypte</b> — où suivre le thème annoncé et comment l’utiliser avec la bibliothèque.</li>
+<li><b>48 khutbas du vendredi complètes</b>, classées par thème : la foi, la famille, le bon caractère, et les occasions de l’année (Ramadan, les deux Aïd, les dix premiers jours de Dhoul-Hijja, le pèlerinage, Achoura, la naissance du Prophète et d’autres). Chacune est un texte entier avec ses versets et ses hadiths, pas un plan.</li>
+<li><b>12 sermons de cinq minutes</b> — des versions courtes des mêmes sujets, pour un vendredi où le temps manque ou pour un mot bref après une leçon.</li>
+<li><b>10 sermons du Prophète ﷺ</b> — les sermons du vendredi et d’autres, rapportés de façon authentique, chacun avec sa référence dans les livres de hadith.</li>
+<li><b>34 récits des prophètes</b> — d’Adam au Prophète Muhammad ﷺ, tirés du Coran et de la Sunna authentique, les ajouts populaires étant soit écartés, soit signalés clairement.</li>
+<li><b>La biographie du Prophète en huit parties</b>, de sa naissance à sa mort, ainsi que cinq pages sur ses Compagnons et quatre sur les grandes batailles.</li>
+<li><b>Une bibliothèque de hadiths</b> — le Sahih d’al-Boukhari et le Sahih de Mouslim classés par livre, pour lire un chapitre entier avec ses chaînes de transmission, avec en plus des recueils plus courts pour le khatib. C’est une bibliothèque de lecture, pas un moteur de recherche : la recherche dans le texte a son propre outil (ci-dessous).</li>
+<li><b>Cinq recueils de khutbas classiques</b> tombés dans le domaine public, proposés en PDF avec leurs sources.</li>
+<li><b>Le thème hebdomadaire du ministère égyptien des Awqaf</b> — le sujet du vendredi annoncé par le ministère, avec son texte officiel et une khutba écrite par ce site sur les mêmes points.</li>
 </ul>
-<h2>Fonctionnement du site</h2>
-<p>Chaque sermon a sa page, avec taille du texte réglable, impression, téléchargement en texte brut et liens de partage. Toute la bibliothèque est consultable depuis l’accueil, et le site est en HTML simple, rapide même avec une connexion lente.</p>
+
+<h2>Des outils pour le khatib</h2>
+<p>Plus de dix petits outils fonctionnent dans le navigateur, sans installation :</p>
+<ul>
+<li><b>Recherche sur le site</b> — un mot suffit pour trouver une khutba par titre ou par sujet dans toute la bibliothèque.</li>
+<li><b>Recherche de hadiths</b> — chercher dans plus de 14 000 hadiths d’al-Boukhari et de Mouslim par n’importe quel passage du texte, sans tenir compte des voyelles ni des variantes d’orthographe.</li>
+<li><b>Atelier de khutba</b> — composer un sermon à partir de parties prêtes : ouverture, points principaux, verset et hadith, récit, applications pratiques, conclusion.</li>
+<li><b>Planificateur et chronomètre de minbar</b> — répartir les minutes du sermon avant de l’écrire, et respecter le temps une fois sur la chaire.</li>
+<li><b>Auto-évaluation</b> — un court quiz sur la biographie, les Compagnons et les hadiths, avec la source de chaque réponse.</li>
+<li><b>Calendrier des khutbas</b> — les vendredis de l’année et les occasions qui y tombent.</li>
+<li><b>Index des versets et des hadiths</b> — chaque verset et chaque hadith utilisé sur le site, avec la page où il figure.</li>
+</ul>
+
+<h2>Comment se présente une khutba</h2>
+<p>Chaque khutba s’ouvre comme une seule page, à lire du début à la fin. Le texte peut être agrandi ou réduit, imprimé seul, téléchargé en PDF pour l’impression ou en fichier Word pour la modification, et partagé. Chaque khutba porte ses sources : la sourate et le numéro du verset pour chaque verset, le livre et le numéro pour chaque hadith.</p>
+
+<h2>Règles éditoriales</h2>
+<div class="note">
+<p>Seuls des hadiths classés sahih ou hasan sont utilisés comme preuve, toujours avec le livre et le numéro pour que le lecteur puisse les vérifier. Les versets coraniques sont vérifiés sur un texte sûr. Les récits qui ne sont pas authentiques sont soit écartés, soit signalés comme récits populaires. Le site ne rend pas de fatwas : une question sur une règle relève des gens de savoir.</p>
+<p>Tout ce qui est publié est original, tombé dans le domaine public, ou utilisé avec autorisation. Rien n’est repris d’un site qui l’interdit, et un ayant droit qui s’y oppose peut demander le retrait d’un texte.</p>
+</div>
+
+<h2>Autres sections</h2>
+<ul>
+<li><b>Sawt al-Manabir</b> — radio coranique en direct : choisir la station d’un récitateur et appuyer sur lecture. Les flux viennent de mp3quran.net et de la radio coranique du Caire ; aucun fichier audio n’est hébergé ici.</li>
+<li><b>Zikr wa Minbar</b> — une application Android gratuite avec les invocations, les évocations et les khutbas, sans compte et sans collecte de données.</li>
+<li><b>YouTube et TikTok</b> — de courtes vidéos d’évocations, d’invocations et de récits tirés des mêmes textes.</li>
+</ul>
+
+<h2>Questions</h2>
+<div class="faq">
+<h3>Est-ce vraiment gratuit ?</h3>
+<p>Oui. Lire, imprimer et télécharger ne coûtent rien et ne demandent aucune inscription. Le site vit de la publicité.</p>
+<h3>Faut-il un compte ?</h3>
+<p>Non. Rien n’est stocké sur un serveur : l’atelier de khutba garde votre brouillon dans votre propre navigateur.</p>
+<h3>Puis-je imprimer une khutba et l’utiliser ?</h3>
+<p>Oui, c’est même le but. Si un texte est republié ailleurs, merci de citer le site et de garder les sources avec lui.</p>
+<h3>À quel rythme publiez-vous ?</h3>
+<p>Une nouvelle khutba du vendredi chaque semaine, sur le thème annoncé par le ministère des Awqaf, avec une version de cinq minutes.</p>
+<h3>Qui écrit les khutbas ?</h3>
+<p>Le site est tenu par une seule personne, de façon indépendante. Il n’est lié à aucun ministère, aucune mosquée, aucune institution, et ne parle qu’en son nom.</p>
+<h3>Comment signaler une erreur ?</h3>
+<p>Par la page de contact (en arabe) ou le compte TikTok. Un message qui indique la page et l’endroit exact est le plus utile, et il est vérifié à la source avant toute modification.</p>
+</div>
+
 <h2>Langue</h2>
-<p>La bibliothèque est en arabe, langue des sermons. Cette page est une courte présentation en français. Traduction automatique relue : des erreurs restent possibles.</p>
-<p><a href="https://nedaa-almanabir.github.io/">Aller à la bibliothèque en arabe →</a></p>
-<h2>Note éditoriale</h2>
-<p>Le site ne représente aucun ministère, mosquée ou institution, et il est gratuit.</p>
-<nav class="links" aria-label="Rubriques">
-<a href="https://nedaa-almanabir.github.io/">Sermons</a>
+<p>La bibliothèque est en arabe. Cette page est un guide pour les lecteurs qui ne lisent pas l’arabe ; il en existe aussi une version anglaise. <a href="https://nedaa-almanabir.github.io/en/" hreflang="en" lang="en">Read in English</a></p>
+
+<p><a href="https://nedaa-almanabir.github.io/">Aller à la bibliothèque arabe →</a></p>
+
+<nav class="links" aria-label="Sections">
+<a href="https://nedaa-almanabir.github.io/">Les khutbas</a>
+<a href="https://nedaa-almanabir.github.io/khutba-5-daqaiq.html">Sermons de 5 minutes</a>
+<a href="https://nedaa-almanabir.github.io/khutab-nabi.html">Sermons du Prophète</a>
+<a href="https://nedaa-almanabir.github.io/qisas-anbiya.html">Récits des prophètes</a>
+<a href="https://nedaa-almanabir.github.io/seerah.html">Biographie</a>
+<a href="https://nedaa-almanabir.github.io/khutbat-aljumua-alqadima.html">Khutbas classiques</a>
+<a href="https://nedaa-almanabir.github.io/bukhari.html">Sahih al-Boukhari</a>
+<a href="https://nedaa-almanabir.github.io/muslim.html">Sahih Mouslim</a>
 <a href="https://nedaa-almanabir.github.io/books.html">Livres</a>
-<a href="https://nedaa-almanabir.github.io/adab-al-jumaa.html">Convenances du vendredi</a>
+<a href="https://nedaa-almanabir.github.io/hadith-search.html">Recherche de hadiths</a>
+<a href="https://nedaa-almanabir.github.io/khutbati.html">Atelier de khutba</a>
 <a href="https://nedaa-almanabir.github.io/awqaf.html">Thème des Awqaf</a>
-<a href="https://nedaa-almanabir.github.io/radio.html">Sawt al-Manabir (radio)</a>
+<a href="https://nedaa-almanabir.github.io/radio.html">Radio coranique</a>
 <a href="https://nedaa-almanabir.github.io/about.html">À propos (arabe)</a>
+<a href="https://nedaa-almanabir.github.io/contact.html">Contact (arabe)</a>
 </nav>
 <footer>
-<p><a href="https://nedaa-almanabir.github.io/" lang="ar" dir="rtl">نداء المنابر</a> · <a href="https://nedaa-almanabir.github.io/feed.xml">RSS</a> · <a href="https://nedaa-almanabir.github.io/privacy.html">Confidentialité (arabe)</a></p>
+<p><a href="https://nedaa-almanabir.github.io/" lang="ar" dir="rtl">نداء المنابر</a> · <a href="https://nedaa-almanabir.github.io/feed.xml">RSS</a> · <a href="https://nedaa-almanabir.github.io/privacy.html">Confidentialité (arabe)</a> · <a href="https://nedaa-almanabir.github.io/en/" hreflang="en" lang="en">English</a></p>
 </footer>
 </main>
 </body>
