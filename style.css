@@ -1,6 +1,9 @@
-@font-face{font-family:"NM Amiri";src:url(amiri-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"NM Amiri";src:url(amiri-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"NM Kufi";src:url(reemkufi.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"NM Amiri";src:url(amiri-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"NM Amiri";src:url(amiri-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-05FF,U+2000-2BFF}
+@font-face{font-family:"NM Amiri";src:url(amiri-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"NM Amiri";src:url(amiri-700-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-05FF,U+2000-2BFF}
+@font-face{font-family:"NM Kufi";src:url(reemkufi.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"NM Kufi";src:url(reemkufi-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-05FF,U+2000-2BFF}
 :root{--g:#0f4d3a;--g2:#1b6b52;--gold:#b8913a;--gold2:#e3c878;--cream:#f8f2e2;--ink:#20302a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"NM Amiri","Noto Naskh Arabic",serif;font-size:18px;line-height:1.8}

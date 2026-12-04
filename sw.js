@@ -1,6 +1,6 @@
 /* Nidaa al-Manabir offline reading: network-first, cache fallback */
-var CACHE = 'nm-v1';
-var PRECACHE = ['/', '/style.css', '/amiri-400.woff2', '/amiri-700.woff2', '/reemkufi.woff2', '/favicon.svg', '/en/'];
+var CACHE = 'nm-v2';
+var PRECACHE = ['/', '/style.css', '/amiri-400.woff2', '/amiri-700.woff2', '/amiri-400-latin.woff2', '/amiri-700-latin.woff2', '/reemkufi-latin.woff2', '/reemkufi.woff2', '/favicon.svg', '/en/'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
