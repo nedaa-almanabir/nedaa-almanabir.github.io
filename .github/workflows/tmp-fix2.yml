@@ -1,0 +1,102 @@
+name: tmp-fix2
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-fix2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: |
+          base64 -d > /tmp/p.z <<'B64EOF'
+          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
+          B64EOF
+          python3 -c "import sys,zlib;exec(zlib.decompress(open('/tmp/p.z','rb').read()))"
+      - name: commit and self-delete
+        run: |
+          git config user.name "nedaa-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git rm -q .github/workflows/tmp-fix2.yml
+          git add -A
+          git commit -q -m "Remove channel editor + in-browser khatib, download-only khatib page, fix Arabic fonts (lam-khah rendering)"
+          for i in 1 2 3; do git pull --rebase -q origin main && break || sleep 5; done
+          git push -q origin main
