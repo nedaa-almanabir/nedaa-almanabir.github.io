@@ -194,3 +194,42 @@ main>h2{font-size:1.8rem}
 .calc .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.calc .row2{grid-template-columns:1fr}}
 .calc #out{font-size:1.05rem;line-height:1.9}
+
+/* ===== تحسين التصميم (ديسمبر 2026): ألوان الموقع نفسها، تباعد وبطاقات أوضح ===== */
+html{scroll-behavior:smooth}
+:target{scroll-margin-top:12px}
+::selection{background:rgba(227,200,120,.55);color:#0f4d3a}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+h2{position:relative;padding-bottom:6px}
+h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.featured h2::after,.hero h2::after,.tile h2::after,.tcard h2::after{display:none}
+.btn,.chip{transition:background .18s,box-shadow .18s,transform .18s}
+.btn:hover,.chip:hover{box-shadow:0 3px 10px rgba(15,77,58,.18)}
+.btn.dark:hover{background:var(--g);color:#f6e3a1}
+.featured{border-radius:18px;box-shadow:0 4px 16px rgba(15,77,58,.10)}
+.featured .badge{border:1px solid var(--gold2)}
+.links li{line-height:1.9}
+.grp{font-family:"NM Kufi","NM Amiri",serif;font-size:1.7rem;color:var(--g);margin:38px 0 10px;padding:0 0 8px;border-bottom:3px solid var(--gold2);display:flex;align-items:center;gap:10px}
+.grp::before{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg);flex:none;border-radius:2px}
+.grp::after{display:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 8px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;padding:16px 8px 14px;background:linear-gradient(180deg,#fff,#fbf6e6);border:2px solid var(--gold2);border-radius:18px;color:var(--g);text-decoration:none;min-height:132px;box-shadow:0 3px 12px rgba(15,77,58,.08);transition:transform .18s,box-shadow .18s,border-color .18s}
+.tile:hover{border-color:var(--gold);box-shadow:0 8px 20px rgba(15,77,58,.16)}
+.tile:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.tile .ic-tw{width:2.4em;height:2.4em;margin:0 0 2px}
+.tile b{font-size:1.25rem;line-height:1.4}
+.tile span{font-size:.95rem;line-height:1.5;color:rgba(32,48,42,.78)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-3px)}}
+.starthere{margin:22px 0 6px;text-align:center}
+.starthere h2{margin:0;font-size:1.9rem}
+.starthere h2::after{margin:6px auto 0}
+.starthere p{margin:4px 0 0;color:rgba(32,48,42,.75)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#nm-notice{position:fixed;inset-inline:10px;bottom:10px;z-index:9999;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;background:#fffaf0;border:2px solid #e3c878;border-radius:16px;box-shadow:0 6px 24px rgba(15,77,58,.25);padding:10px 14px;max-width:760px;margin-inline:auto;direction:rtl;font-size:.95rem;line-height:1.7;color:#20302a}
+#nm-notice p{margin:0;flex:1 1 260px}
+#nm-notice a{color:#1b6b52;font-weight:700}
+#nm-notice button{font:inherit;min-height:44px;padding:6px 26px;border-radius:12px;border:2px solid #e3c878;background:#1b6b52;color:#f9edc0;font-weight:700;cursor:pointer}
+@media print{#nm-notice{display:none}}

@@ -96,3 +96,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Cookie/privacy notice: informational, remembered on this device only. */
+(function(){
+  try{ if(localStorage.getItem('nm-notice-ok')) return; }catch(e){}
+  function go(){
+    if(document.getElementById('nm-notice')) return;
+    var d=document.createElement('div'); d.id='nm-notice'; d.setAttribute('role','region'); d.setAttribute('aria-label','إشعار الخصوصية');
+    d.innerHTML='<p>نستخدم عدّادًا بسيطًا لا يضع ملفات تعريف ارتباط، ونحفظ تفضيلاتك (مثل حجم الخط) على جهازك فقط، وقد تستخدم Google ملفات تعريف ارتباط للإعلانات. <a href="/privacy.html">اقرأ التفاصيل</a></p><button type="button">موافق</button>';
+    d.querySelector('button').onclick=function(){try{localStorage.setItem('nm-notice-ok','1')}catch(e){} d.remove();};
+    document.body.appendChild(d);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
