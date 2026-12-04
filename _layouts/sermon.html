@@ -9,6 +9,7 @@ layout: default
 <div class="bar dl"><a class="btn" href="downloads/{{ page.slug }}.pdf" download>تحميل PDF</a> <a class="btn" href="downloads/{{ page.slug }}.docx" download>تحميل Word</a> <a class="btn" href="tahmil-alkhutab.html">كل الملفات</a></div>
 <article id="sermon-body">
 {{ content }}
+<p style="text-align:center;margin:10px 0"><a href="https://t.me/ELSADEK23" rel="noopener" style="display:inline-block;background:#8a5a00;color:#fff;padding:9px 26px;border-radius:24px;font-weight:bold;text-decoration:none">تواصل معنا: لطلب خطبة أو أي استفسار</a></p>
 {% if page.related %}<p class="callout"><a href="{{ page.related }}">{{ page.related_label | default: "خطبة مرتبطة" }}</a></p>{% endif %}
 </article>
 {% assign rel = site.sermons | where: "topic", page.topic %}{% if rel.size > 1 %}<h2>خطب أخرى في {{ page.topic }}</h2><ul class="links">{% for s in rel %}{% unless s.url == page.url %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a></li>{% endunless %}{% endfor %}</ul>{% endif %}
