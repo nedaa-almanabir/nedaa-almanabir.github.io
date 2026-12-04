@@ -126,8 +126,10 @@ e.querySelector("p").textContent="نتيجتك: "+score+" من "+queue.length;
 $("nmAgain").onclick=function(){start("new")};$("nmRev").onclick=function(){start("wrong")};$("nmBack").onclick=backToLesson;stats()}
 $("nmNext").onclick=function(){idx++;if(idx<queue.length)show();else end()};
 $("nmStartExam").onclick=startExam;$("nmStartNew").onclick=function(){start("new")};$("nmStartWrong").onclick=function(){start("wrong")};
-$("nmTopic").onchange=function(){$("nmQuiz").style.display="none";$("nmEnd").style.display="none";lesson()};
+$("nmTopic").onchange=function(){S.lt=+$("nmTopic").value;save();$("nmQuiz").style.display="none";$("nmEnd").style.display="none";lesson()};
 var gb=document.querySelectorAll("#nmGrades button");for(var i=0;i<gb.length;i++){(function(b){b.onclick=function(){setGrade(+b.getAttribute("data-g"))}})(gb[i])}
-setGrade(S.g===2?2:1);
+var P={};try{location.search.slice(1).split("&").forEach(function(x){var k=x.split("=");P[k[0]]=k[1]})}catch(e){}
+setGrade(P.g==="2"?2:P.g==="1"?1:(S.g===2?2:1));
+(function(){var n=+P.t||+S.lt||1;var o=$("nmTopic").options;if(n>=o.length)n=1;$("nmTopic").value=String(n);lesson()})();
 })();
 </script>
