@@ -1,0 +1,88 @@
+---
+layout: default
+title: "ميزان الإلقاء: سرعة قراءتك على المنبر | نداء المنابر"
+description: "أداة أصلية من نداء المنابر: قِس سرعتك في القراءة بصوت مسموع، واحسب كم كلمة تحتاج خطبتك لكل دقيقة، واعرف هل نصك أطول من وقتك أم أقصر."
+permalink: /mizan-aliqa.html
+---
+
+<div class="page-card">
+<h1>ميزان الإلقاء</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">أداة من الموقع</span></p>
+
+<p>من أكثر ما يوقع الخطيب في الحرج أن ينتهي وقته ونصه لم ينته، أو أن يقف ساكتًا قبل الأذان بعشر دقائق. السبب في الغالب واحد: لم يقس سرعته ولا طول نصه. هذه الأداة تقيس لك الأمرين: سرعتك أنت في القراءة بصوت مسموع، وعدد الكلمات التي يحتاجها نصّك ليملأ وقته.</p>
+
+<h2>أولًا: قِس سرعتك</h2>
+<p>اضغط «ابدأ»، واقرأ النص الآتي بصوت مسموع كما تقرأ على المنبر، ثم اضغط «انتهيت» فور وصولك إلى آخره. لا تتكلّف سرعة ولا بطئًا، اقرأ على سجيتك.</p>
+<div id="sample" style="background:#f7f4ec;border:1px solid #d9cba8;border-radius:10px;padding:14px 18px;line-height:2;font-size:1.05em">الخطابة صنعة تُتعلَّم قبل أن تكون موهبة تُوهَب. وأول ما يتعلمه الخطيب أن يعرف وقته: كم دقيقة يقف على المنبر، وكم كلمة تسعها هذه الدقائق. فالخطبة التي تُكتب بلا حساب تنتهي غالبًا إلى أحد أمرين: إما اختصار يُخل بالمعنى، وإما استطراد يُمل الحاضرين ويقطع الصلاة. والخطيب المتمكن يقرأ نصه بصوت مسموع قبل الجمعة مرة أو مرتين، ويحسب زمنه بساعته لا بتقديره، لأن التقدير يخون صاحبه. ثم هو يترك في آخره فسحة للطوارئ: سؤال عارض، أو آية يريد أن يتلوها، أو ثقل في صوت المكبر. ومن أدرك أن الكلمة محسوبة، وأن الوقت أمانة، كتب بإحكام، وقرأ بتمهُّل، وانصرف وقد أدّى ما عليه.</div>
+<p style="text-align:center;margin:1em 0">
+<button id="startBtn" class="btn dark" style="cursor:pointer">ابدأ القراءة</button>
+<button id="stopBtn" class="btn" style="cursor:pointer" disabled>انتهيت</button>
+</p>
+<p style="text-align:center;font-size:1.15em">الزمن: <b id="clock">0.0</b> ثانية</p>
+<div id="speedResult"></div>
+
+<h2>ثانيًا: احسب نص خطبتك</h2>
+<p>الصق نص خطبتك هنا، واكتب عدد الدقائق المتاحة لك للكلام (بعد الخطبة الأولى والثانية وقبل الأذان).</p>
+<p><textarea id="khutbaText" rows="8" style="width:100%;box-sizing:border-box;font-size:1.05em;padding:10px;border:1px solid #cbbf9e;border-radius:8px;font-family:inherit" placeholder="الصق نص الخطبة هنا..."></textarea></p>
+<p>عدد الكلمات: <b id="wc">0</b> · الدقائق المتاحة: <input id="mins" type="number" min="1" max="120" value="20" style="width:80px;padding:6px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit"> دقيقة</p>
+<p style="text-align:center"><button id="calcBtn" class="btn dark" style="cursor:pointer">احسب</button></p>
+<div id="calcResult"></div>
+
+<h2>كيف تقرأ النتيجة</h2>
+<ul>
+<li><b>السرعة المريحة على المنبر</b> بين 110 و140 كلمة في الدقيقة. أسرع من ذلك يُتعب المستمع ويضيّع الوقفات، وأبطأ من ذلك يجعل الخطبة ثقيلة.</li>
+<li>إن كانت سرعتك أعلى من المطلوب لنصّك، فعندك وقت فائض: أضف تفصيلًا أو وقفة تدبّر، ولا تملأه بكلام لا معنى له.</li>
+<li>إن كانت أبطأ، فإما تختصر من النص، وإما تحذف الأجزاء التي يمكن الاستغناء عنها، ولا تحاول أن تقرأ أسرع من طبعك في نفس اليوم.</li>
+</ul>
+
+<p class="note">كل الحساب يجري في متصفحك، ولا يُرسل نصك ولا نتيجتك إلى أي مكان. <a href="khateeb.html">دليل الخطيب</a> · <a href="mouaqqit-alminbar.html">مؤقت المنبر</a> · <a href="index.html">الرئيسية</a></p>
+</div>
+
+<script>
+(function(){
+var sampleWords = document.getElementById('sample').textContent.trim().split(/\s+/).length;
+var t0 = 0, timer = null, running = false;
+var clock = document.getElementById('clock');
+var startBtn = document.getElementById('startBtn'), stopBtn = document.getElementById('stopBtn');
+var speedResult = document.getElementById('speedResult');
+function fmt(s){ return (Math.round(s*10)/10).toFixed(1); }
+startBtn.addEventListener('click', function(){
+  if (running) return;
+  running = true; t0 = Date.now();
+  startBtn.disabled = true; stopBtn.disabled = false;
+  speedResult.innerHTML = '';
+  timer = setInterval(function(){ clock.textContent = fmt((Date.now()-t0)/1000); }, 100);
+});
+stopBtn.addEventListener('click', function(){
+  if (!running) return;
+  clearInterval(timer); running = false;
+  var secs = (Date.now()-t0)/1000;
+  clock.textContent = fmt(secs);
+  startBtn.disabled = false; stopBtn.disabled = true;
+  if (secs < 5) { speedResult.innerHTML = '<p class="note">الزمن قصير جدًا، أعد المحاولة واقرأ النص كاملًا.</p>'; return; }
+  var wpm = sampleWords / (secs/60);
+  var band, color;
+  if (wpm < 110) { band = 'أبطأ من السرعة المريحة على المنبر'; color = '#8a5a00'; }
+  else if (wpm > 140) { band = 'أسرع من السرعة المريحة على المنبر'; color = '#8a5a00'; }
+  else { band = 'داخل السرعة المريحة على المنبر'; color = '#1d6b3a'; }
+  speedResult.innerHTML = '<p style="text-align:center;font-size:1.2em;margin-top:1em">سرعتك: <b>' + Math.round(wpm) + '</b> كلمة في الدقيقة<br><span style="color:' + color + ';font-weight:bold">' + band + '</span></p><p class="note" style="text-align:center">النص الذي قرأته ' + sampleWords + ' كلمة.</p>';
+});
+document.getElementById('khutbaText').addEventListener('input', function(){
+  var w = this.value.trim().split(/\s+/).filter(Boolean).length;
+  document.getElementById('wc').textContent = w;
+});
+document.getElementById('calcBtn').addEventListener('click', function(){
+  var txt = document.getElementById('khutbaText').value;
+  var w = txt.trim().split(/\s+/).filter(Boolean).length;
+  var m = parseInt(document.getElementById('mins').value, 10);
+  var out = document.getElementById('calcResult');
+  if (!w || !m || m < 1) { out.innerHTML = '<p class="note" style="text-align:center">الصق نص الخطبة وحدّد الدقائق أولًا.</p>'; return; }
+  var need = w / m;
+  var msg;
+  if (need > 140) msg = 'نصّك أطول من وقتك. تحتاج قراءة سريعة جدًا (' + Math.round(need) + ' كلمة/دقيقة). اختر: احذف نحو <b>' + Math.max(0, Math.round(w - 130*m)) + '</b> كلمة، أو وزّع الخطبة على وقت أطول.';
+  else if (need < 100) msg = 'نصّك أقصر من وقتك بكثير. تحتاج قراءة بطيئة (' + Math.round(need) + ' كلمة/دقيقة) وقد تقف ساكتًا. أضف نحو <b>' + Math.max(0, Math.round(120*m - w)) + '</b> كلمة، أو اقتصر على وقت أقل.';
+  else msg = 'الطول مناسب لوقتك: تحتاج نحو <b>' + Math.round(need) + '</b> كلمة في الدقيقة، وهي سرعة معقولة على المنبر.';
+  out.innerHTML = '<p style="text-align:center;font-size:1.1em;margin-top:.6em">' + w + ' كلمة ÷ ' + m + ' دقيقة = <b>' + Math.round(need) + '</b> كلمة/دقيقة</p><p style="text-align:center;line-height:1.9">' + msg + '</p>';
+});
+})();
+</script>

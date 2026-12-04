@@ -1,0 +1,89 @@
+---
+layout: default
+title: "مفكرة الخطيب: سجل خطبك وملاحظاتك | نداء المنابر"
+description: "أداة أصلية من نداء المنابر: سجّل كل خطبة خطبتها بتاريخها ومكانها وموضوعها وملاحظاتك عليها، لتعرف ما كررته وما نسيت، وتراجع أداءك من جمعة إلى جمعة."
+permalink: /mufakkirat-alkhatib.html
+---
+
+<div class="page-card">
+<h1>مفكرة الخطيب</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">أداة من الموقع</span></p>
+
+<p>الخطيب الذي يخطب كل جمعة ينسى بعد أشهر: ماذا قال؟ وأين؟ وهل كرّر نفس الموضوع في نفس المسجد؟ هذه مفكرة صغيرة تحفظ لك سجل خطبك وملاحظاتك بعد كل واحدة، وتبقى على جهازك أنت.</p>
+
+<h2>أضف خطبة</h2>
+<p><label>التاريخ: <input id="d" type="date" style="padding:6px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit"></label>
+<label>المكان: <input id="p" type="text" placeholder="المسجد أو القرية" style="padding:6px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit"></label></p>
+<p><label>الموضوع: <input id="t" type="text" placeholder="عنوان الخطبة" style="width:70%;padding:6px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit"></label></p>
+<p><label>ملاحظاتك بعد الخطبة: <textarea id="n" rows="3" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit" placeholder="ما نجح؟ ما تعثّرت فيه؟ ما سمعته من الناس؟"></textarea></label></p>
+<p style="text-align:center"><button id="add" class="btn dark" style="cursor:pointer">أضف إلى المفكرة</button> <button id="exp" class="btn" style="cursor:pointer">نزّل نسخة احتياطية</button> <button id="prn" class="btn" style="cursor:pointer">اطبع</button></p>
+
+<h2>سجل الخطبات</h2>
+<p id="count" class="note">لا توجد خطبات مسجلة بعد.</p>
+<div id="list"></div>
+
+<h2>لماذا تكتب لنفسك؟</h2>
+<ul>
+<li>تعرف ما كررته على نفس المسجد، فتُغيّر ولا تُعيد.</li>
+<li>تراجع أداءك: الملاحظة التي كتبتها بعد الخطبة أنفع من عشر نصائح قبلها.</li>
+<li>تبني ذخيرة: الموضوع الذي نجح معك يصلح لمسجد آخر بعد شهور.</li>
+</ul>
+
+<p class="note">كل شيء محفوظ في متصفحك على جهازك فقط، ولا يُرسل إلى أي مكان. إن مسحت بيانات المتصفح فقد تمسح المفكرة، فاستخدم زر النسخة الاحتياطية من وقت لآخر. <a href="khateeb.html">دليل الخطيب</a> · <a href="index.html">الرئيسية</a></p>
+</div>
+
+<script>
+(function(){
+var KEY = 'nm-khutab-log-v1';
+function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; } }
+function save(a){ localStorage.setItem(KEY, JSON.stringify(a)); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function render(){
+  var a = load();
+  var list = document.getElementById('list');
+  var count = document.getElementById('count');
+  if (!a.length) { list.innerHTML = ''; count.textContent = 'لا توجد خطبات مسجلة بعد.'; return; }
+  count.textContent = 'عدد الخطبات المسجلة: ' + a.length;
+  var html = '';
+  for (var i = a.length - 1; i >= 0; i--) {
+    var e = a[i];
+    html += '<div style="border:1px solid #d9cba8;border-radius:10px;padding:10px 14px;margin:10px 0;background:#fdfbf5">'
+      + '<p style="margin:0 0 6px"><b>' + esc(e.topic || 'بلا عنوان') + '</b>'
+      + (e.date ? ' · ' + esc(e.date) : '') + (e.place ? ' · ' + esc(e.place) : '') + '</p>'
+      + (e.notes ? '<p style="margin:0 0 6px;line-height:1.9">' + esc(e.notes) + '</p>' : '')
+      + '<p style="margin:0"><button data-del="' + i + '" style="cursor:pointer;background:none;border:none;color:#8a2b1d;font-family:inherit">احذف</button></p></div>';
+  }
+  list.innerHTML = html;
+  var btns = list.querySelectorAll('button[data-del]');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener('click', function(){
+      var idx = parseInt(this.getAttribute('data-del'), 10);
+      if (!confirm('تحذف هذه الخطبة من المفكرة؟')) return;
+      var arr = load(); arr.splice(idx, 1); save(arr); render();
+    });
+  }
+}
+document.getElementById('add').addEventListener('click', function(){
+  var d = document.getElementById('d').value;
+  var p = document.getElementById('p').value.trim();
+  var t = document.getElementById('t').value.trim();
+  var n = document.getElementById('n').value.trim();
+  if (!t && !n) { alert('اكتب موضوع الخطبة أو ملاحظة واحدة على الأقل.'); return; }
+  var a = load(); a.push({date:d, place:p, topic:t, notes:n});
+  save(a);
+  document.getElementById('t').value = ''; document.getElementById('n').value = '';
+  render();
+});
+document.getElementById('exp').addEventListener('click', function(){
+  var a = load();
+  var blob = new Blob(['\ufeff' + JSON.stringify(a, null, 2)], {type:'application/json;charset=utf-8'});
+  var el = document.createElement('a');
+  el.href = URL.createObjectURL(blob);
+  el.download = 'mufakkirat-alkhatib.json';
+  document.body.appendChild(el); el.click(); el.remove();
+  setTimeout(function(){ URL.revokeObjectURL(el.href); }, 3000);
+});
+document.getElementById('prn').addEventListener('click', function(){ window.print(); });
+render();
+})();
+</script>
