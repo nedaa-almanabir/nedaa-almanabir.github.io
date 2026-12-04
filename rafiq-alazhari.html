@@ -1,0 +1,124 @@
+---
+layout: default
+title: "رفيق الطالب الأزهري: خطة مذاكرة وعد تنازلي ومؤقت | نداء المنابر"
+description: "أداة مجانية لطالب الأزهر الثانوي: اختر صفك ومواد دراستك برابط الكتب الرسمية، وحدد موعد امتحانك، واحصل على خطة أسبوعية وعد تنازلي ومؤقت مذاكرة، وتابع تقدمك على جهازك دون حساب."
+permalink: /rafiq-alazhari.html
+---
+
+<div class="page-card">
+<h1>رفيق الطالب الأزهري</h1>
+<p><span style="background:#1b6b52;color:#f9edc0;padding:4px 14px;border-radius:20px;font-weight:bold">أداة من الموقع</span></p>
+<p>أداة تنظم مذاكرتك: اختر صفك ومواد دراستك، واكتب موعد امتحانك، فتحسب لك الأيام المتبقية وتوزع عليك الوحدات المتبقية على أيام الأسبوع. كل شيء يحفظ على جهازك داخل المتصفح، دون حساب ودون إرسال بيانات.</p>
+
+<h2>1. صفك</h2>
+<p id="rfGrades">
+<button type="button" class="btn dark" data-g="1" style="cursor:pointer">الأول الثانوي</button>
+<button type="button" class="btn" data-g="2" style="cursor:pointer">الثاني الثانوي</button>
+<button type="button" class="btn" data-g="3" style="cursor:pointer">الثالث الثانوي</button>
+</p>
+<p><label>شعبتك (لتسمية خطتك فقط): <select id="rfTrack" style="padding:8px;border:1px solid #cbbf9e;border-radius:8px;font-family:inherit">
+<option value="">غير محددة</option><option value="علمي">علمي</option><option value="أدبي">أدبي</option></select></label></p>
+
+<h2>2. موعد امتحانك</h2>
+<p><label>تاريخ بداية الامتحان: <input type="date" id="rfExam" style="padding:8px;border:1px solid #cbbf9e;border-radius:8px;font-family:inherit"></label></p>
+<div id="rfCount" style="background:#f3f8f4;border:1px solid #c9a24b;border-radius:10px;padding:10px 14px;margin:1em 0"></div>
+<p class="note">اكتب موعدك أنت من جدول الامتحانات الذي تلقيته من معهدك. لا تعرض الأداة مواعيد رسمية.</p>
+
+<h2>3. موادك وتقدمك</h2>
+<p>علّم المواد التي تدرسها. لكل مادة اكتب عدد وحداتها (دروس أو أبواب) ثم زد العدّاد كلما أنهيت وحدة. اضغط على اسم المادة لفتح كتابها الرسمي من موقع الأزهر.</p>
+<div id="rfSubs"></div>
+<p id="rfTotal" style="font-weight:bold"></p>
+
+<h2>4. خطتك الأسبوعية</h2>
+<div id="rfPlan"></div>
+
+<h2>5. مؤقت المذاكرة</h2>
+<p>25 دقيقة تركيز ثم 5 دقائق راحة، وبعد أربع جولات خذ راحة أطول.</p>
+<p style="text-align:center;font-size:2.4em;font-weight:bold;margin:.3em 0" id="rfClock">25:00</p>
+<p style="text-align:center;margin:0 0 .3em" id="rfPhase">وقت التركيز</p>
+<p style="text-align:center">
+<button type="button" id="rfStart" class="btn dark" style="cursor:pointer">ابدأ</button>
+<button type="button" id="rfPause" class="btn" style="cursor:pointer">إيقاف مؤقت</button>
+<button type="button" id="rfReset" class="btn" style="cursor:pointer">إعادة</button>
+</p>
+<p style="text-align:center">جولات هذا اليوم: <b id="rfRounds">0</b></p>
+
+<h2>6. تقييمك الأسبوعي</h2>
+<p>في نهاية كل أسبوع أجب بصدق، فهذا أصدق مقياس لحالك.</p>
+<div id="rfCheck"></div>
+
+<p><b>الكتب الرسمية للأزهر تُفتح من موقعه مباشرة ولا نستضيفها. المحتوى للتنظيم والمتابعة وليس بديلًا عن شرح المعلم، والمرجع الكتاب المقرر وجدول معهدك.</b></p>
+<p class="note">للتدريب على النحو: <a href="nahw-mudarrib.html">مدرب النحو والإعراب</a> · وجدت خطأ؟ راسلنا على <a href="https://t.me/ELSADEK23" target="_blank" rel="noopener">تيليجرام @ELSADEK23</a> · <a href="index.html">الرئيسية</a> · <a href="https://mtrl.azhar.gov.eg/education/index.htm" target="_blank" rel="noopener">ركن الطالب الرسمي</a></p>
+</div>
+
+<script>
+(function(){
+var SUBS={"1": [{"n": "التفسير (النسفي)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%B3%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "التوحيد", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الحديث", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20.pdf"}, {"n": "الصرف الميسر", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%B5%D8%B1%D9%81%201%D8%AB.pdf"}, {"n": "النحو (شرح ابن عقيل)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%B4%D8%B1%D8%AD%20%D8%A7%D8%A8%D9%86%20%D8%B9%D9%82%D9%8A%D9%84%201%D8%AB.pdf"}, {"n": "البلاغة", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A8%D9%84%D8%A7%D8%BA%D8%A9%201%20%D8%AB.pdf"}, {"n": "تاريخ الأدب", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A3%D8%AF%D8%A8%20-%201%20%D8%AB.pdf"}, {"n": "المطالعة والإنشاء", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D8%A9%20%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%201%D8%AB-.pdf"}, {"n": "المنطق", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D9%85%D9%86%D8%B7%D9%82%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه الحنفي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A%20-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه المالكي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D9%84%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه الشافعي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/1/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}], "2": [{"n": "التفسير (النسفي)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%B3%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "التوحيد", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الحديث", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20.pdf"}, {"n": "الصرف الميسر", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%B5%D8%B1%D9%81%202%D8%AB.pdf"}, {"n": "النحو (شرح ابن عقيل)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%B4%D8%B1%D8%AD%20%D8%A7%D8%A8%D9%86%20%D8%B9%D9%82%D9%8A%D9%84%202%D8%AB.pdf"}, {"n": "البلاغة", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A8%D9%84%D8%A7%D8%BA%D8%A9%202%20%D8%AB.pdf"}, {"n": "تاريخ الأدب", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A3%D8%AF%D8%A8%20-%202%D8%AB.pdf"}, {"n": "المطالعة والإنشاء", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D8%A9%20%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%202%D8%AB-.pdf"}, {"n": "المنطق", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D9%85%D9%86%D8%B7%D9%82%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه الحنفي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A%20-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه المالكي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه الشافعي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/2/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}], "3": [{"n": "التفسير (النسفي)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D8%B3%D9%81%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "التوحيد", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الحديث", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20.pdf"}, {"n": "الصرف الميسر", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%B5%D8%B1%D9%81%203%D8%AB.pdf"}, {"n": "النحو (شرح ابن عقيل)", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%B4%D8%B1%D8%AD%20%D8%A7%D8%A8%D9%86%20%D8%B9%D9%82%D9%8A%D9%84%203%D8%AB.pdf"}, {"n": "البلاغة", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A8%D9%84%D8%A7%D8%BA%D8%A9%203%20%D8%AB.pdf"}, {"n": "تاريخ الأدب", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A3%D8%AF%D8%A8%20-%203%20%D8%AB.pdf"}, {"n": "المطالعة والإنشاء", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D9%85%D8%B7%D8%A7%D9%84%D8%B9%D8%A9%20%D9%88%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%203%D8%AB-.pdf"}, {"n": "الفقه الحنفي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%AD%D9%86%D9%81%D9%8A%20-%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه المالكي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%83%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}, {"n": "الفقه الشافعي", "u": "https://mtrl.azhar.gov.eg/education/books-2026/sec/3/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%B4%D8%A7%D9%81%D8%B9%D9%8A%20-%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A.pdf"}]};
+var KEY="rf_v1",S;try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+S.g=S.g||1;S.track=S.track||"";S.exam=S.exam||"";S.p=S.p||{};S.chk=S.chk||{};S.rounds=S.rounds||{};
+var NAHW={1:13,2:19,3:10};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function P(){var k=String(S.g);S.p[k]=S.p[k]||{};return S.p[k]}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function pad(n){return n<10?"0"+n:""+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function info(i){var n=SUBS[String(S.g)][i].n,p=P()[i]||{};var def=n.indexOf("النحو")===0?(NAHW[S.g]||10):10;return{on:!!p.on,total:p.total||def,done:p.done||0}}
+function setP(i,k,v){var p=P();p[i]=p[i]||{};var cur=info(i);p[i].on=cur.on;p[i].total=cur.total;p[i].done=cur.done;p[i][k]=v;if(p[i].done>p[i].total)p[i].done=p[i].total;if(p[i].done<0)p[i].done=0;save();render()}
+function remaining(){var r=0,L=SUBS[String(S.g)];for(var i=0;i<L.length;i++){var x=info(i);if(x.on)r+=x.total-x.done}return r}
+function renderGrades(){var bs=document.querySelectorAll("#rfGrades button");for(var i=0;i<bs.length;i++)bs[i].className="btn"+(+bs[i].getAttribute("data-g")===S.g?" dark":"")}
+function wk(n){return n===1?"أسبوع":n===2?"أسبوعان":n<=10?n+" أسابيع":n+" أسبوعًا"}
+function renderCount(){var c=$("rfCount");if(!S.exam){c.textContent="اكتب تاريخ امتحانك ليبدأ العد التنازلي.";return}
+var d=new Date(S.exam+"T00:00:00"),t=today(),days=Math.round((d-t)/86400000);
+if(days<0)c.textContent="مضى هذا التاريخ. اختر موعدًا جديدًا.";else if(days===0)c.textContent="امتحانك يبدأ اليوم. وفقك الله.";else c.innerHTML="باقٍ على امتحانك <b>"+days+"</b> يومًا، أي نحو <b>"+wk(Math.ceil(days/7))+"</b>"+(S.track?" (شعبة "+S.track+")":"")+"."}
+function renderSubs(){var L=SUBS[String(S.g)],box=$("rfSubs");box.innerHTML="";
+L.forEach(function(s,i){var x=info(i),row=document.createElement("div");row.style.cssText="border:1px solid #d9cba8;border-radius:10px;padding:8px 12px;margin:8px 0;background:"+(x.on?"#f3f8f4":"#fff");
+var top=document.createElement("div");top.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+var cb=document.createElement("input");cb.type="checkbox";cb.checked=x.on;cb.setAttribute("aria-label","أدرس "+s.n);cb.onchange=function(){setP(i,"on",cb.checked)};
+var a=document.createElement("a");a.href=s.u;a.target="_blank";a.rel="noopener";a.textContent=s.n;a.style.fontWeight="bold";
+top.appendChild(cb);top.appendChild(a);row.appendChild(top);
+if(x.on){var ctl=document.createElement("div");ctl.style.cssText="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+var m=document.createElement("button");m.type="button";m.className="btn";m.textContent="−";m.style.cursor="pointer";m.setAttribute("aria-label","إنقاص");m.onclick=function(){setP(i,"done",x.done-1)};
+var pl=document.createElement("button");pl.type="button";pl.className="btn dark";pl.textContent="+";pl.style.cursor="pointer";pl.setAttribute("aria-label","زيادة");pl.onclick=function(){setP(i,"done",x.done+1)};
+var lab=document.createElement("span");lab.innerHTML="أنهيت <b>"+x.done+"</b> من ";
+var tot=document.createElement("input");tot.type="number";tot.min="1";tot.max="200";tot.value=x.total;tot.style.cssText="width:70px;padding:5px;border:1px solid #cbbf9e;border-radius:6px;font-family:inherit";tot.onchange=function(){var v=Math.max(1,Math.min(200,parseInt(tot.value,10)||1));setP(i,"total",v)};
+var u=document.createElement("span");u.textContent=" وحدة";
+ctl.appendChild(m);ctl.appendChild(pl);ctl.appendChild(lab);ctl.appendChild(tot);ctl.appendChild(u);row.appendChild(ctl);
+var bar=document.createElement("div");bar.style.cssText="background:#e6e0cf;border-radius:6px;height:10px;margin-top:8px;overflow:hidden";var f=document.createElement("div");f.style.cssText="background:#1b6b52;height:10px;width:"+Math.round(100*x.done/x.total)+"%";bar.appendChild(f);row.appendChild(bar)}
+box.appendChild(row)})}
+function renderPlan(){var L=SUBS[String(S.g)],on=[],box=$("rfPlan");
+L.forEach(function(s,i){var x=info(i);if(x.on&&x.done<x.total)on.push({n:s.n,left:x.total-x.done})});
+var r=remaining();$("rfTotal").textContent=r?"الوحدات المتبقية: "+r:"لم تختر مواد بعد، أو أنهيت كل ما اخترته.";
+if(!on.length){box.textContent="علّم موادك أولًا ليظهر جدولك.";return}
+var days=null,weeks=null;if(S.exam){var d=new Date(S.exam+"T00:00:00");days=Math.round((d-today())/86400000);if(days>0)weeks=Math.max(1,Math.ceil(days/7))}
+var perWeek=weeks?Math.ceil(r/weeks):null;
+var names=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"],cells=names.map(function(){return[]});
+on.forEach(function(o,k){cells[k%6].push(o.n)});
+var h="";if(perWeek)h+="<p>للحاق بامتحانك تحتاج إنجاز نحو <b>"+perWeek+"</b> وحدة في الأسبوع من الآن.</p>";else h+="<p>اكتب موعد امتحانك ليظهر لك عدد الوحدات المطلوب كل أسبوع.</p>";
+h+='<table style="width:100%;border-collapse:collapse"><tbody>';
+for(var i=0;i<6;i++)h+='<tr><td style="border:1px solid #d9cba8;padding:6px 10px;font-weight:bold;width:28%;background:#f7f4ec">'+names[i]+'</td><td class="rfc" style="border:1px solid #d9cba8;padding:6px 10px"></td></tr>';
+h+='<tr><td style="border:1px solid #d9cba8;padding:6px 10px;font-weight:bold;background:#f7f4ec">الجمعة</td><td style="border:1px solid #d9cba8;padding:6px 10px">راحة، ومراجعة خفيفة لما أخطأت فيه</td></tr></tbody></table>';
+box.innerHTML=h;var tds=box.querySelectorAll(".rfc");for(var j=0;j<6;j++)tds[j].textContent=cells[j].join("، ")||"مراجعة حرة"}
+var QS=["ذاكرت في معظم أيام الأسبوع حسب خطتي","أنهيت عدد الوحدات الذي حددته","راجعت ما أخطأت فيه","نمت وقتًا كافيًا"];
+function weekKey(){var t=today(),d=(t.getDay()+1)%7;t.setDate(t.getDate()-d);return iso(t)}
+function renderCheck(){var box=$("rfCheck"),k=weekKey();S.chk[k]=S.chk[k]||{};box.innerHTML="";
+QS.forEach(function(q,i){var l=document.createElement("label");l.style.cssText="display:block;margin:6px 0";var c=document.createElement("input");c.type="checkbox";c.checked=!!S.chk[k][i];c.onchange=function(){S.chk[k][i]=c.checked;save();sum()};l.appendChild(c);l.appendChild(document.createTextNode(" "+q));box.appendChild(l)});
+var s=document.createElement("p");s.id="rfSum";s.style.fontWeight="bold";box.appendChild(s);sum();
+function sum(){var n=0;QS.forEach(function(q,i){if(S.chk[k][i])n++});var m=["ابدأ من جديد هذا الأسبوع بخطوة صغيرة اليوم.","بداية طيبة، زد خطوة واحدة.","نصف الطريق، واصل.","ممتاز، بقي القليل.","أسبوع موفق، ثبّت عادتك."];s.textContent="أجبت بنعم على "+n+" من "+QS.length+": "+m[n]}}
+function render(){renderGrades();$("rfTrack").value=S.track;$("rfExam").value=S.exam;renderCount();renderSubs();renderPlan()}
+var gb=document.querySelectorAll("#rfGrades button");for(var i=0;i<gb.length;i++){(function(b){b.onclick=function(){S.g=+b.getAttribute("data-g");save();render()}})(gb[i])}
+$("rfTrack").onchange=function(){S.track=$("rfTrack").value;save();renderCount()};
+$("rfExam").onchange=function(){S.exam=$("rfExam").value;save();renderCount();renderPlan()};
+/* pomodoro */
+var mode="focus",left=25*60,timer=null;
+function clock(){$("rfClock").textContent=pad(Math.floor(left/60))+":"+pad(left%60);$("rfPhase").textContent=mode==="focus"?"وقت التركيز":(mode==="long"?"راحة طويلة":"وقت الراحة")}
+function rk(){return iso(today())}
+function tick(){left--;if(left<=0){clearInterval(timer);timer=null;if(mode==="focus"){S.rounds[rk()]=(S.rounds[rk()]||0)+1;save();$("rfRounds").textContent=S.rounds[rk()];if(S.rounds[rk()]%4===0){mode="long";left=15*60}else{mode="break";left=5*60}}else{mode="focus";left=25*60}
+try{if(navigator.vibrate)navigator.vibrate(300)}catch(e){}document.title="انتهى الوقت | رفيق الطالب الأزهري"}clock()}
+$("rfStart").onclick=function(){if(!timer){timer=setInterval(tick,1000)}};
+$("rfPause").onclick=function(){if(timer){clearInterval(timer);timer=null}};
+$("rfReset").onclick=function(){if(timer){clearInterval(timer);timer=null}mode="focus";left=25*60;clock()};
+$("rfRounds").textContent=S.rounds[rk()]||0;
+clock();render();renderCheck();
+})();
+</script>
