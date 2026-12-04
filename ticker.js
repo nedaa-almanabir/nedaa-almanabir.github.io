@@ -109,3 +109,15 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+/* Trust links in the footer of every page. */
+(function(){
+  function go(){
+    var f=document.querySelector('p.copyright'); if(!f||f.getAttribute('data-nm')) return;
+    f.setAttribute('data-nm','1');
+    var p=document.createElement('p'); p.className='note'; p.style.textAlign='center';
+    p.innerHTML='<a href="/about.html#shafafiya">الشفافية</a> · <a href="/manhaj-almawqi.html">منهجنا</a> · <a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a> · <a href="/contact.html">تواصل معنا</a>';
+    f.parentNode.insertBefore(p,f.nextSibling);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
