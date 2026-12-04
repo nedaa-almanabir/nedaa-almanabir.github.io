@@ -34,9 +34,10 @@ sitemap: false
 <div class="box"><b id="dl">…</b><span>ضغطات الملف المباشر (APK)</span></div>
 <div class="box"><b id="dp">…</b><span>فتح صفحة تحميل التطبيق</span></div>
 <div class="box"><b id="dr">…</b><span>ضغطات رابط GitHub البديل</span></div>
-<div class="box"><b id="gh">…</b><span>تحميلات التطبيق من GitHub Releases</span></div>
+<div class="box"><b id="gh">…</b><span>تحميلات GitHub Releases (بعد استبعاد تحميلاتك)</span></div>
 <div class="box wide"><b id="dt">…</b><span>الإجمالي منذ بداية العدّاد (مشاهدات الصفحات)</span></div>
 </div>
+<p class="note" id="ghb" style="text-align:right"></p>
 <p class="note" id="msg">الأرقام من GoatCounter (مشاهدات الصفحات وضغطات الزر). تحميلات GitHub تخص ملفات الـRelease فقط، أما من يحمّل من رابط الموقع المباشر فيظهر في عدّاد الضغطات. الأرقام من GoatCounter (بدون كوكيز)، وتتحدّث تقريبًا كل ساعة. الصفحة دي مش ظاهرة للزوار ولا في محركات البحث.</p>
 </div>
 <script>
@@ -56,7 +57,23 @@ sitemap: false
   fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dl').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dl').textContent='؟';});
   fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk-release.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dr').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dr').textContent='؟';});
   fetch('https://nedaa-almanabir.goatcounter.com/counter/download-page.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dp').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dp').textContent='؟';});
-  fetch('https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.github.io/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){var n=0;rs.forEach(function(r){(r.assets||[]).forEach(function(a){n+=a.download_count||0})});document.getElementById('gh').textContent=n.toLocaleString('ar-EG');}).catch(function(){document.getElementById('gh').textContent='؟';});
+  var OWN={'khatib-1.2.apk':0,'khatib-1.1.apk':0,'khatib-1.0.apk':0,'zikr-wa-minbar-2.2.apk':0,'zikr-wa-minbar-2.1.apk':0,'ChannelEditor.apk':0};
+  fetch('https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.github.io/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){
+    var apps={'مساعد الخطيب':{},'ذكر ومنبر':{},'محرر قنوات الريسيفر':{}},tot=0,ownTot=0;
+    rs.forEach(function(r){
+      var app=r.tag_name.indexOf('khatib')===0?'مساعد الخطيب':(r.tag_name.indexOf('channel')===0?'محرر قنوات الريسيفر':'ذكر ومنبر');
+      (r.assets||[]).forEach(function(a){
+        var own=OWN[a.name]||0,net=Math.max(0,(a.download_count||0)-own);
+        tot+=net;ownTot+=Math.min(own,a.download_count||0);
+        var v=r.tag_name.replace(/^khatib-/,'').replace(/^channel-editor-/,'');
+        apps[app][v]=(apps[app][v]||0)+net;
+      });
+    });
+    document.getElementById('gh').textContent=tot.toLocaleString('ar-EG');
+    var parts=[];
+    for(var app in apps){var vs=[],s=0;for(var v in apps[app]){vs.push(v+': '+apps[app][v].toLocaleString('ar-EG'));s+=apps[app][v];}parts.push(app+' ('+s.toLocaleString('ar-EG')+') — '+vs.join('، '));}
+    document.getElementById('ghb').textContent='التفصيل لكل تطبيق وإصدار: '+parts.join(' • ')+(ownTot?' — استُبعدت '+ownTot.toLocaleString('ar-EG')+' تحميلات خاصة بك.':'');
+  }).catch(function(){document.getElementById('gh').textContent='؟';});
 })();
 </script>
 </body>
