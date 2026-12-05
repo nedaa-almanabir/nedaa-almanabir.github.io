@@ -1,0 +1,20 @@
+name: zikr-release
+on:
+  push:
+    paths:
+      - '.github/workflows/3-zikr-release.yml'
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: publish 2.8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -fsSL -o zikr-wa-minbar-2.8.apk https://nedaa-almanabir.github.io/zikr/zikr-wa-minbar-2.8.apk
+          ls -l zikr-wa-minbar-2.8.apk
+          if gh release view v2.8 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo exists; exit 0; fi
+          gh release create v2.8 zikr-wa-minbar-2.8.apk --repo "$GITHUB_REPOSITORY" --title "ذكر ومنبر 2.8" --notes "ذكر ومنبر 2.8. تطبيق مجاني بلا إعلانات." --latest=false
