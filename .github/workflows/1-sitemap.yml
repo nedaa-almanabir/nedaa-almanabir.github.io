@@ -2,6 +2,9 @@ name: sitemap
 on: push
 permissions:
   contents: write
+concurrency:
+  group: sitemap-regen
+  cancel-in-progress: false
 jobs:
   regen:
     runs-on: ubuntu-latest
@@ -12,13 +15,14 @@ jobs:
       - name: regenerate
         run: |
           set -e
+          git config user.name "sitemap-bot"
+          git config user.email "sitemap-bot@users.noreply.github.com"
           if git log -1 --format=%s | grep -q '^Auto: sitemap'; then echo "skip: own commit"; exit 0; fi
           cat > /tmp/gen.py <<'PY'
           import os, re, subprocess, sys
           base = 'https://nedaa-almanabir.github.io/'
-          urls = []
-          if os.path.exists('sitemap.xml'):
-              urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          DROP = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html')
+          
           def front(path):
               try:
                   t = open(path, encoding='utf-8').read(4000)
@@ -35,70 +39,95 @@ jobs:
                       k, v = line.split(':', 1)
                       d[k.strip()] = v.strip()
               return d
-          def excluded(path):
+          
+          def opt_out(path):
               fm = front(path)
-              if fm is None:
-                  return True
-              if fm.get('sitemap', '').lower() == 'false':
-                  return True
-              return False
-          seen = set(urls)
-          add = []
-          for fn in sorted(os.listdir('.')):
-              if not fn.endswith('.html') or fn in ('404.html',):
+              return bool(fm) and str(fm.get('sitemap', '')).lower() == 'false'
+          
+          txt = open('sitemap.xml', encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          kept = {}
+          for m in re.finditer(r'<url>.*?</url>', txt, re.S):
+              b = m.group(0)
+              lm = re.search(r'<loc>([^<]+)</loc>', b)
+              if not lm:
                   continue
-              if excluded(fn):
+              u = lm.group(1).strip()
+              rel = u[len(base):] if u.startswith(base) else ''
+              rel = rel.split('#')[0].split('?')[0]
+              if any(x in u for x in DROP):
+                  continue
+              if rel.endswith('.html'):
+                  cands = [rel, rel[:-5] + '.md']
+                  mk = re.match(r'khutba-(.+)\.html$', rel)
+                  if mk:
+                      cands.append('_sermons/%s.md' % mk.group(1))
+                  src = next((c for c in cands if os.path.exists(c)), None)
+                  if src is None or opt_out(src):
+                      continue
+              kept[u] = b.strip()
+          
+          def date_for(path):
+              return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path],
+                                    capture_output=True, text=True).stdout.strip()
+          
+          def block(u, d):
+              return '<url><loc>%s</loc>%s</url>' % (u, '<lastmod>%s</lastmod>' % d if d else '')
+          
+          added = 0
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.html') or fn in DROP:
+                  continue
+              if opt_out(fn):
                   continue
               u = base + fn
-              if u not in seen:
-                  seen.add(u)
-                  add.append((u, fn))
-          for fn in sorted(os.listdir('_sermons')):
-              if not fn.endswith('.md'):
+              if u in kept:
                   continue
-              u = base + 'khutba-' + fn[:-3] + '.html'
-              if u not in seen:
-                  seen.add(u)
-                  add.append((u, '_sermons/' + fn))
-          def date_for(u, extra=None):
-              p = u[len(base):] if u.startswith(base) else u
-              p = p.split('#')[0].split('?')[0]
-              if p == '' or p.endswith('/'):
-                  p = p + 'index.html'
-              cands = [p]
-              m = re.match(r'khutba-(.+)\.html$', p)
-              if m:
-                  cands.append('_sermons/%s.md' % m.group(1))
-              if extra:
-                  cands.append(extra)
-              for c in cands:
-                  d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', c],
-                                     capture_output=True, text=True).stdout.strip()
-                  if d:
-                      return d
-              return ''
-          extra = dict(add)
-          drop = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html')
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.md') or fn.startswith('_') or fn.lower() == 'readme.md':
+                  continue
+              fm = front(fn)
+              if not fm:
+                  continue
+              if str(fm.get('sitemap', '')).lower() == 'false':
+                  continue
+              u = base if fn == 'index.md' else base + fn[:-3] + '.html'
+              if u in kept:
+                  continue
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          if os.path.isdir('_sermons'):
+              for fn in sorted(os.listdir('_sermons')):
+                  if not fn.endswith('.md') or opt_out('_sermons/' + fn):
+                      continue
+                  u = base + 'khutba-' + fn[:-3] + '.html'
+                  if u in kept:
+                      continue
+                  kept[u] = block(u, date_for('_sermons/' + fn))
+                  added += 1
+          
           out = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-          n = 0
-          for u in sorted(set(urls) | set(extra)):
-              if any(x in u for x in drop):
-                  continue
-              d = date_for(u, extra.get(u))
-              lm = '<lastmod>%s</lastmod>' % d if d else ''
-              out.append('  <url><loc>%s</loc>%s</url>' % (u, lm))
-              n += 1
+          for u in sorted(kept):
+              out.append('  ' + kept[u])
           out.append('</urlset>')
-          sys.stderr.write('URLS=%d NEW=%d\n' % (n, len(add)))
-          if n < 550:
+          sys.stderr.write('URLS=%d ADDED=%d\n' % (len(kept), added))
+          if len(kept) < 550:
               sys.exit('refusing: too few urls')
           print('\n'.join(out))
           PY
-          python3 /tmp/gen.py > /tmp/new.xml
-          cp /tmp/new.xml sitemap.xml
-          git add sitemap.xml
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Auto: sitemap"
-          git pull --rebase -q || true
-          git push
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/gen.py > /tmp/new.xml
+            if cmp -s /tmp/new.xml sitemap.xml; then echo "no change (attempt $attempt)"; exit 0; fi
+            cp /tmp/new.xml sitemap.xml
+            git add sitemap.xml
+            git commit -q -m "Auto: sitemap"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
