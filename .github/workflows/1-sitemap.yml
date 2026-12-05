@@ -42,7 +42,21 @@ jobs:
           
           def opt_out(path):
               fm = front(path)
-              return bool(fm) and str(fm.get('sitemap', '')).lower() == 'false'
+              if fm:
+                  if str(fm.get('sitemap', '')).lower() == 'false':
+                      return True
+                  if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                      return True
+              if path.endswith('.html'):
+                  try:
+                      body = open(path, encoding='utf-8', errors='ignore').read()
+                  except OSError:
+                      return False
+                  if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', body, re.I):
+                      return True
+                  if re.search(r'<meta[^>]+content=["\'][^"\']*noindex[^>]*name=["\']robots["\']', body, re.I):
+                      return True
+              return False
           
           txt = open('sitemap.xml', encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
           kept = {}
@@ -113,7 +127,7 @@ jobs:
               out.append('  ' + kept[u])
           out.append('</urlset>')
           sys.stderr.write('URLS=%d ADDED=%d\n' % (len(kept), added))
-          if len(kept) < 550:
+          if len(kept) < 300:
               sys.exit('refusing: too few urls')
           print('\n'.join(out))
           PY
