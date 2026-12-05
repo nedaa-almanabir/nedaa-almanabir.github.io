@@ -54,6 +54,20 @@
     list.setAttribute('aria-busy', 'false');
     list.innerHTML = '<p class="note">تعذّر تحميل القائمة. <a href="khutbati.html">فهرس كل الخطب على الموقع</a></p>';
   }
+  function leadOrder(rows) {
+    var best = '', i, m;
+    for (i = 0; i < rows.length; i++) {
+      m = /awqaf-(\d{4}-\d{2}-\d{2})/.exec(rows[i]);
+      if (m && m[1] > best) best = m[1];
+    }
+    if (!best) return rows;
+    var ours = [], min = [], rest = [], key = 'awqaf-' + best;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].indexOf(key) > -1) { (/ministry/.test(rows[i]) ? min : ours).push(rows[i]); }
+      else { rest.push(rows[i]); }
+    }
+    return ours.concat(min, rest);
+  }
   function load() {
     if (state) return;
     state = 1;
@@ -62,7 +76,7 @@
       if (!r.ok) throw new Error('bad status');
       return r.json();
     }).then(function (d) {
-      render(d.rows || d);
+      render(leadOrder(d.rows || d));
     }).catch(fail);
   }
   q.addEventListener('input', function () { if (state !== 2) load(); apply(); });
