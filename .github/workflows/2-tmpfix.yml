@@ -1,0 +1,32 @@
+name: tmpfix
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          git rm -q --ignore-unmatch books/nahhas.pdf books/nasiha.pdf books/nubata.pdf .github/workflows/1-tmp-dl.yml .github/workflows/tmpfix.yml
+          for f in khutba-awqaf-2026-12-04-yuhibb-liakhihi.html khutba-awqaf-2026-12-04-muzayyad.html; do
+            if [ -f "$f" ] && [ "$(head -1 "$f")" != "---" ]; then
+              printf -- '---\nsitemap: false\n---\n' | cat - "$f" > /tmp/x && mv /tmp/x "$f"
+            fi
+          done
+          cat > sitemap2.xml <<'X'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <sitemap>
+          <loc>https://nedaa-almanabir.github.io/sitemap.xml</loc>
+          </sitemap>
+          </sitemapindex>
+          X
+          grep -rl --include='*.html' --include='*.md' '^title: .*نداء المنابر' . | while read -r f; do
+            sed -i '/^title: /s/ *| *نداء المنابر"$/"/' "$f"
+          done
+          git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Fix sitemap stubs, dead book PDFs, doubled title suffix" || exit 0
+          git push
