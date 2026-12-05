@@ -1,0 +1,104 @@
+name: sitemap
+on: push
+permissions:
+  contents: write
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: regenerate
+        run: |
+          set -e
+          if git log -1 --format=%s | grep -q '^Auto: sitemap'; then echo "skip: own commit"; exit 0; fi
+          cat > /tmp/gen.py <<'PY'
+          import os, re, subprocess, sys
+          base = 'https://nedaa-almanabir.github.io/'
+          urls = []
+          if os.path.exists('sitemap.xml'):
+              urls = re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          def front(path):
+              try:
+                  t = open(path, encoding='utf-8').read(4000)
+              except OSError:
+                  return None
+              if not t.startswith('---'):
+                  return {}
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              if not m:
+                  return {}
+              d = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1)
+                      d[k.strip()] = v.strip()
+              return d
+          def excluded(path):
+              fm = front(path)
+              if fm is None:
+                  return True
+              if fm.get('sitemap', '').lower() == 'false':
+                  return True
+              return False
+          seen = set(urls)
+          add = []
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.html') or fn in ('404.html',):
+                  continue
+              if excluded(fn):
+                  continue
+              u = base + fn
+              if u not in seen:
+                  seen.add(u)
+                  add.append((u, fn))
+          for fn in sorted(os.listdir('_sermons')):
+              if not fn.endswith('.md'):
+                  continue
+              u = base + 'khutba-' + fn[:-3] + '.html'
+              if u not in seen:
+                  seen.add(u)
+                  add.append((u, '_sermons/' + fn))
+          def date_for(u, extra=None):
+              p = u[len(base):] if u.startswith(base) else u
+              p = p.split('#')[0].split('?')[0]
+              if p == '' or p.endswith('/'):
+                  p = p + 'index.html'
+              cands = [p]
+              m = re.match(r'khutba-(.+)\.html$', p)
+              if m:
+                  cands.append('_sermons/%s.md' % m.group(1))
+              if extra:
+                  cands.append(extra)
+              for c in cands:
+                  d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', c],
+                                     capture_output=True, text=True).stdout.strip()
+                  if d:
+                      return d
+              return ''
+          extra = dict(add)
+          drop = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html')
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          n = 0
+          for u in sorted(set(urls) | set(extra)):
+              if any(x in u for x in drop):
+                  continue
+              d = date_for(u, extra.get(u))
+              lm = '<lastmod>%s</lastmod>' % d if d else ''
+              out.append('  <url><loc>%s</loc>%s</url>' % (u, lm))
+              n += 1
+          out.append('</urlset>')
+          sys.stderr.write('URLS=%d NEW=%d\n' % (n, len(add)))
+          if n < 550:
+              sys.exit('refusing: too few urls')
+          print('\n'.join(out))
+          PY
+          python3 /tmp/gen.py > /tmp/new.xml
+          cp /tmp/new.xml sitemap.xml
+          git add sitemap.xml
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Auto: sitemap"
+          git pull --rebase -q || true
+          git push
