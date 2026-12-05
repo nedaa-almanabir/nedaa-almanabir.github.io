@@ -1,0 +1,81 @@
+name: tmpseo
+on: push
+permissions:
+  contents: write
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          cat > /tmp/seo.py <<'PY'
+          import re, sys
+
+          title_dup = """bahth-alsabr.html bahth-altawakkul.html dars-akhta-alminbar.html
+          dars-ashhur-hurum.html dars-idarat-waqt-alkhutba.html dars-khutat-ramadan.html
+          dars-qiraat-aljumhur.html khittat-i3dad-alkhatib.html miqyas-mustawa-alkhatib.html
+          tareeq-ila-alminbar.html""".split()
+          desc_fix = title_dup + """seerah-1.html seerah-2.html seerah-3.html seerah-4a.html
+          seerah-4b.html seerah-5.html seerah-6a.html seerah-6b.html ahadith-dayifa-lilkhateeb.html
+          diwan-alminbar.html tahmil-alkhutab.html zikr-app.html zikr-privacy.html""".split()
+
+          def clean(s):
+              s = re.sub(r'<[^>]+>', ' ', s)
+              s = s.replace('&nbsp;', ' ').replace('&amp;', '&').replace('&quot;', '"')
+              return re.sub(r'\s+', ' ', s).strip()
+
+          def truncate(s, n=158):
+              if len(s) <= n:
+                  return s
+              cut = s[:n].rsplit(' ', 1)[0].rstrip('،.,؛:')
+              return cut
+
+          def analyse(path):
+              h = open(path, encoding='utf-8').read()
+              body = h
+              h1s = [clean(x) for x in re.findall(r'<h1[^>]*>(.*?)</h1>', body, re.S)]
+              h1s = [x for x in h1s if x and 'نداء المنابر' != x]
+              paras = [clean(x) for x in re.findall(r'<p[^>]*>(.*?)</p>', body, re.S)]
+              paras = [p for p in paras if len(p) > 90 and not p.startswith('مكتبة خطب')]
+              return (h1s[0] if h1s else None), (truncate(paras[0]) if paras else None)
+
+          def set_field(h, field, value):
+              m = re.match(r'^---\n(.*?)\n---\n', h, re.S)
+              if not m:
+                  return h, False
+              fm = m.group(1)
+              line = '%s: "%s"' % (field, value.replace('"', "'"))
+              if re.search(r'^%s:.*$' % field, fm, re.M):
+                  fm2 = re.sub(r'^%s:.*$' % field, lambda _m: line, fm, count=1, flags=re.M)
+              else:
+                  fm2 = fm + '\n' + line
+              return '---\n' + fm2 + '\n---\n' + h[m.end():], True
+
+          changed = []
+          for f in sorted(set(desc_fix)):
+              try:
+                  t, d = analyse(f)
+              except OSError:
+                  print('missing', f)
+                  continue
+              h = open(f, encoding='utf-8').read()
+              if f in title_dup and t:
+                  h, ok = set_field(h, 'title', t)
+                  if ok:
+                      changed.append((f, 'title', t[:50]))
+              if d:
+                  h, ok = set_field(h, 'description', d)
+                  if ok:
+                      changed.append((f, 'desc', d[:50]))
+              open(f, 'w', encoding='utf-8').write(h)
+          for c in changed:
+              print('CHANGED', c)
+          PY
+          python3 /tmp/seo.py
+          sed -i "s/'404.html', 'github.io\/index.html'/'404.html', 'github.io\/index.html', 'google6e4013b10981dffe'/" .github/workflows/1-sitemap.yml
+          grep -c google6e4013b10981dffe .github/workflows/1-sitemap.yml
+          git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Unique titles and descriptions for duplicate pages; exclude verification file from sitemap" || exit 0
+          git push
