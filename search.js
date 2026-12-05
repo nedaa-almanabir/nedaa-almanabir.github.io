@@ -68,6 +68,10 @@
     }
     return ours.concat(min, rest);
   }
+  function setCount(rows) {
+    var sc = document.getElementById('sermon-count');
+    if (sc) sc.textContent = rows.length;
+  }
   function setNext(rows) {
     var el = document.getElementById('next-khutba');
     if (!el) return;
@@ -94,6 +98,7 @@
       return r.json();
     }).then(function (d) {
       setNext(d.rows || d);
+      setCount(d.rows || d);
       render(leadOrder(d.rows || d));
     }).catch(fail);
   }
