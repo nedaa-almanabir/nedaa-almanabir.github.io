@@ -25,11 +25,28 @@
     if (empty) empty.hidden = c > 0;
     if (count) count.textContent = rows.length ? ar(c) + ' من ' + ar(rows.length) + ' خطب' : '';
   }
+  /* topic card numbers come from the same rows the filter uses */
+  function syncCards() {
+    var cards = [].slice.call(document.querySelectorAll('.tcard'));
+    if (!cards.length) return;
+    var c = {};
+    rows.forEach(function (r) {
+      var k = r.dataset.topic;
+      c[k] = (c[k] || 0) + 1;
+    });
+    cards.forEach(function (card) {
+      var b = card.querySelector('b'), n = card.querySelector('.n');
+      if (!b || !n) return;
+      var k = b.textContent.trim();
+      if (c[k] != null) n.textContent = c[k] + ' خطبة';
+    });
+  }
   function render(data) {
     list.innerHTML = data.join('');
     rows = [].slice.call(list.querySelectorAll('.row'));
     list.setAttribute('aria-busy', 'false');
     state = 2;
+    syncCards();
     apply();
   }
   function fail() {
