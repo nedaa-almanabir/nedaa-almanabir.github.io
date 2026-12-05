@@ -1,1 +1,79 @@
+name: rights-notice
+on:
+  push:
+    paths:
+      - '.github/workflows/4-rights.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rights-notice
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          cat > /tmp/rights.py <<'PY'
+          import os, re, json, html, subprocess, sys
+          root = sys.argv[1] if len(sys.argv) > 1 else '.'
+          base = 'https://nedaa-almanabir.github.io/'
+          NOTE = ('<p class="rights-note" data-rights="1" style="max-width:860px;margin:18px auto;padding:10px 14px;'
+                  'border:1px solid #d9d2bd;border-radius:10px;background:#faf7ee;color:#3b3a33;font-size:.9em;line-height:1.9;text-align:center">'
+                  'هذا الموقع تعليمي. لا ينشر كتبًا دراسية ولا ينسخ نصوصها، والشروح المكتوبة فيه من إعدادنا. '
+                  'وما نقلناه من القرآن الكريم والحديث الشريف والمتون القديمة منسوب إلى مصدره. '
+                  'إن رأيت ما يمسّ حقًّا لأحد فراسلنا من صفحة <a href="contact.html">تواصل معنا</a> لنراجعه.</p>\n')
+          def sh(*a):
+              return subprocess.run(a, cwd=root, capture_output=True, text=True).stdout.strip()
+          stats = {'pages': 0, 'note': 0, 'schema': 0, 'skipped': 0}
+          for f in sorted(os.listdir(root)):
+              if not f.endswith('.html') or f == '404.html': continue
+              p = os.path.join(root, f)
+              s = open(p, encoding='utf-8').read()
+              if s.lstrip().startswith('---'): continue
+              if '</body>' not in s: stats['skipped'] += 1; continue
+              stats['pages'] += 1
+              new = s
+              if 'data-rights="1"' not in new:
+                  i = new.rindex('</body>')
+                  new = new[:i] + NOTE + new[i:]
+                  stats['note'] += 1
+              if ('noindex' not in new) and f != 'index.html' and '"@type":"Article"' not in new.replace(' ', '') :
+                  m = re.search(r'<h1[^>]*>(.*?)</h1>', new, re.S)
+                  t = re.search(r'<title>(.*?)</title>', new, re.S)
+                  tt = html.unescape(t.group(1)).split(' | ')[0].strip() if t else ''
+                  head = tt or html.unescape(re.sub(r'<[^>]+>', '', m.group(1)).strip() if m else '')
+                  d = re.search(r'<meta name="description" content="([^"]*)"', new)
+                  if head:
+                      first = sh('git', 'log', '--diff-filter=A', '--format=%cI', '--', f).splitlines()
+                      last = sh('git', 'log', '-1', '--format=%cI', '--', f)
+                      org = {'@type': 'Organization', 'name': 'نداء المنابر', 'url': base}
+                      a = {'@context': 'https://schema.org', '@type': 'Article', 'headline': head[:110], 'inLanguage': 'ar',
+                           'mainEntityOfPage': base + f, 'author': org, 'publisher': org,
+                           'image': base + 'og-image.png'}
+                      if d: a['description'] = html.unescape(d.group(1))
+                      if first: a['datePublished'] = first[-1]
+                      if last: a['dateModified'] = last
+                      blob = json.dumps(a, ensure_ascii=False).replace('</', '<\\/')
+                      tag = '<script type="application/ld+json">' + blob + '</script>\n'
+                      j = new.index('</head>')
+                      new = new[:j] + tag + new[j:]
+                      stats['schema'] += 1
+              if new != s:
+                  open(p, 'w', encoding='utf-8').write(new)
+          print(json.dumps(stats))
 
+          PY
+          python3 /tmp/rights.py .
+          git config user.name "rights-bot"
+          git config user.email "rights-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Auto: rights notice and Article schema on static pages"
+          git pull --rebase origin main
+          git push origin HEAD:main
