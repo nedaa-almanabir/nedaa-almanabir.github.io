@@ -1,0 +1,260 @@
+name: rafiq-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/2-rafiq-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: android sdk
+        run: |
+          set -e
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then SDK=/usr/local/lib/android/sdk; fi
+          echo "using sdk: $SDK"
+          ls "$SDK" || true
+          SM=$(find "$SDK" -maxdepth 3 -name sdkmanager -type f | head -1)
+          echo "sdkmanager: $SM"
+          if [ -n "$SM" ]; then
+            yes | "$SM" --licenses > /dev/null 2>&1 || true
+            "$SM" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          fi
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          ls "$SDK/build-tools" "$SDK/platforms" || true
+          java -version || true
+
+      - name: build offline web bundle
+        run: |
+          set -e
+          printf '%s' 'aW1wb3J0IG9zLCByZSwgc2h1dGlsLCBzeXMKClNSQyA9IHN5cy5hcmd2WzFdIGlmIGxlbihzeXMuYXJndikgPiAxIGVsc2UgJy4nCk9VVCA9IHN5cy5hcmd2WzJdIGlmIGxlbihzeXMuYXJndikgPiAyIGVsc2UgJ3JhZmlxL3dlYicKClBBR0VTID0gWwogICAgKCdyYWZpcS1hbGF6aGFyaS5odG1sJywgJ9ix2YHZitmCINin2YTYt9in2YTYqCcsICfYrti32KrZgyDZiNmF2KTZgtiq2YMg2YjYudiv2ZHZgyDYp9mE2KrZhtin2LLZhNmKJyksCiAgICAoJ2ZpcWgtbXVkYXJyaWIuaHRtbCcsICfZhdiv2LHYqCDYp9mE2YHZgtmHJywgJ9in2YTYt9mH2KfYsdipINmI2KfZhNi12YTYp9ipINmI2KfZhNiy2YPYp9ipINmI2KfZhNi12YrYp9mFINmI2KfZhNit2KwnKSwKICAgICgnaGFkaXRoLW11ZGFycmliLmh0bWwnLCAn2YXYr9ix2Kgg2KfZhNit2K/ZitirJywgJ9i02LHYrSDZiNij2LPYptmE2Kkg2LnZhNmJINmF2YLYsdixINin2YTYrdiv2YrYqycpLAogICAgKCduYWh3LW11ZGFycmliLmh0bWwnLCAn2YXYr9ix2Kgg2KfZhNmG2K3ZiCcsICfYtNix2K0g2KfYqNmGINi52YLZitmEINmI2KPYs9im2YTYqScpLAogICAgKCdzYXJmLW11ZGFycmliLmh0bWwnLCAn2YXYr9ix2Kgg2KfZhNi12LHZgScsICfYo9io2YbZitipINin2YTYtdix2YEg2YjYo9iz2KbZhNiq2YcnKSwKICAgICgnYmFsYWdoYS1tdWRhcnJpYi5odG1sJywgJ9mF2K/YsdioINin2YTYqNmE2KfYutipJywgJ9in2YTYqNmE2KfYutipINmI2KPYs9im2YTYqtmH2KcnKSwKXQoKQVNTRVRTID0gWydzdHlsZS5jc3MnLCAnYW1pcmktNDAwLndvZmYyJywgJ2FtaXJpLTcwMC53b2ZmMicsICdhbWlyaS00MDAtbGF0aW4ud29mZjInLAogICAgICAgICAgJ2FtaXJpLTcwMC1sYXRpbi53b2ZmMicsICdyZWVta3VmaS53b2ZmMicsICdyZWVta3VmaS1sYXRpbi53b2ZmMicsICdzdGFyLnN2ZyddCgoKZGVmIHN0cmlwX2ZtKHQpOgogICAgaWYgdC5zdGFydHN3aXRoKCctLS0nKToKICAgICAgICBtID0gcmUubWF0Y2gocictLS1ccypcbi4qP1xuLS0tXHMqXG4nLCB0LCByZS5TKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHJldHVybiB0W20uZW5kKCk6XQogICAgcmV0dXJuIHQKCgpkZWYgdGl0bGVfb2YodCk6CiAgICBtID0gcmUuc2VhcmNoKHInXnRpdGxlOlxzKiI/KFteIlxuXSspIj8nLCB0LCByZS5NKQogICAgcmV0dXJuIG0uZ3JvdXAoMSkuc3RyaXAoKSBpZiBtIGVsc2UgJycKCgpTSEVMTCA9ICIiIjwhZG9jdHlwZSBodG1sPgo8aHRtbCBsYW5nPSJhciIgZGlyPSJydGwiPgo8aGVhZD4KPG1ldGEgY2hhcnNldD0idXRmLTgiPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiPgo8dGl0bGU+e3RpdGxlfTwvdGl0bGU+CjxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0ic3R5bGUuY3NzIj4KPHN0eWxlPgogIGJvZHl7e3BhZGRpbmc6MDttYXJnaW46MH19CiAgLmFwcGJhcnt7cG9zaXRpb246c3RpY2t5O3RvcDowO3otaW5kZXg6NTA7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTBweDsKICAgIGJhY2tncm91bmQ6IzBmNGQzYTtjb2xvcjojZjllZGMwO3BhZGRpbmc6MTBweCAxMnB4fX0KICAuYXBwYmFyIGF7e2NvbG9yOiNmOWVkYzA7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Zm9udC13ZWlnaHQ6Ym9sZDtmb250LXNpemU6MS4wNWVtOwogICAgYmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LC4xMik7cGFkZGluZzo1cHggMTJweDtib3JkZXItcmFkaXVzOjE2cHh9fQogIC5hcHBiYXIgc3Bhbnt7Zm9udC1zaXplOi45NWVtO29wYWNpdHk6Ljk1fX0KICAud3JhcHt7cGFkZGluZzoxMnB4O21heC13aWR0aDo2MGVtO21hcmdpbjowIGF1dG99fQogICN0b2FzdHt7cG9zaXRpb246Zml4ZWQ7Ym90dG9tOjE4cHg7cmlnaHQ6NTAlO3RyYW5zZm9ybTp0cmFuc2xhdGVYKDUwJSk7YmFja2dyb3VuZDojMWI2YjUyOwogICAgY29sb3I6I2Y5ZWRjMDtwYWRkaW5nOjEwcHggMThweDtib3JkZXItcmFkaXVzOjIwcHg7Zm9udC1zaXplOi45NWVtO2Rpc3BsYXk6bm9uZTt6LWluZGV4Ojk5fX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGRpdiBjbGFzcz0iYXBwYmFyIj48YSBocmVmPSJpbmRleC5odG1sIj4mIzg1OTI7INin2YTYsdim2YrYs9mK2Kk8L2E+PHNwYW4+e3Nob3J0fTwvc3Bhbj48L2Rpdj4KPG1haW4gY2xhc3M9IndyYXAiPgp7Ym9keX0KPC9tYWluPgo8ZGl2IGlkPSJ0b2FzdCI+PC9kaXY+CjxzY3JpcHQ+CihmdW5jdGlvbigpe3sKICB2YXIgaGF2ZT17e319O3toYXZlX2pzfQogIHZhciB0PWRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd0b2FzdCcpOwogIGZ1bmN0aW9uIHRvYXN0KG0pe3t0LnRleHRDb250ZW50PW07dC5zdHlsZS5kaXNwbGF5PSdibG9jayc7Y2xlYXJUaW1lb3V0KHQuX2gpOwogICAgdC5faD1zZXRUaW1lb3V0KGZ1bmN0aW9uKCl7e3Quc3R5bGUuZGlzcGxheT0nbm9uZSd9fSwyNDAwKX19CiAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLGZ1bmN0aW9uKGUpe3sKICAgIHZhciBhPWUudGFyZ2V0LmNsb3Nlc3QmJmUudGFyZ2V0LmNsb3Nlc3QoJ2EnKTtpZighYSlyZXR1cm47CiAgICB2YXIgaD1hLmdldEF0dHJpYnV0ZSgnaHJlZicpfHwnJzsKICAgIGlmKGguY2hhckF0KDApPT09JyMnKXJldHVybjsKICAgIGlmKGguaW5kZXhPZignLmh0bWwnKT4tMSl7ewogICAgICB2YXIgZj1oLnNwbGl0KCcvJykucG9wKCkuc3BsaXQoJyMnKVswXTsKICAgICAgaWYoIWhhdmVbZl0pe3tlLnByZXZlbnREZWZhdWx0KCk7dG9hc3QoJ9mH2LDYpyDYp9mE2YLYs9mFINi62YrYsSDZhdiq2KfYrSDYr9in2K7ZhCDYp9mE2KrYt9io2YrZgtiMINiq2KzYr9mHINi52YTZiSDYp9mE2YXZiNmC2LknKTt9fQogICAgICByZXR1cm47CiAgICB9fQogICAgaWYoL14oaHR0cHM/Oik/XFwvXFwvLy50ZXN0KGgpfHxoLmluZGV4T2YoJ21haWx0bzonKT09PTApe3sKICAgICAgZS5wcmV2ZW50RGVmYXVsdCgpO3RvYXN0KCfZh9iw2Kcg2KfZhNix2KfYqNi3INmK2K3Yqtin2Kwg2KXZhtiq2LHZhtiq2Iwg2YjYp9mE2KrYt9io2YrZgiDZiti52YXZhCDYr9mI2YYg2KXZhtiq2LHZhtiqJyk7CiAgICB9fQogIH19LHRydWUpOwp9fSkoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgoiIiIKCklOREVYID0gIiIiPCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImFyIiBkaXI9InJ0bCI+CjxoZWFkPgo8bWV0YSBjaGFyc2V0PSJ1dGYtOCI+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSI+Cjx0aXRsZT7YsdmB2YrZgiDYp9mE2KPYstmH2LHZijwvdGl0bGU+CjxsaW5rIHJlbD0ic3R5bGVzaGVldCIgaHJlZj0ic3R5bGUuY3NzIj4KPHN0eWxlPgogIGJvZHl7e21hcmdpbjowO2JhY2tncm91bmQ6I2Y3ZjJlNH19CiAgLmhkcnt7YmFja2dyb3VuZDojMGY0ZDNhO2NvbG9yOiNmOWVkYzA7cGFkZGluZzoyMnB4IDE2cHggMThweDt0ZXh0LWFsaWduOmNlbnRlcn19CiAgLmhkciBoMXt7bWFyZ2luOjAgMCA2cHg7Zm9udC1zaXplOjEuNmVtfX0KICAuaGRyIHB7e21hcmdpbjowO29wYWNpdHk6LjkyO2ZvbnQtc2l6ZTouOTVlbX19CiAgLmNhcmRze3twYWRkaW5nOjE0cHg7ZGlzcGxheTpncmlkO2dhcDoxMnB4O21heC13aWR0aDo0NmVtO21hcmdpbjowIGF1dG99fQogIGEuY2FyZHt7ZGlzcGxheTpibG9jaztiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyOjFweCBzb2xpZCAjZTNkOWJkO2JvcmRlci1yYWRpdXM6MTRweDsKICAgIHBhZGRpbmc6MTRweCAxNnB4O3RleHQtZGVjb3JhdGlvbjpub25lO2NvbG9yOiMxNTM7Ym94LXNoYWRvdzowIDFweCAzcHggcmdiYSgwLDAsMCwuMDYpfX0KICBhLmNhcmQgYnt7ZGlzcGxheTpibG9jaztmb250LXNpemU6MS4xMmVtO21hcmdpbi1ib3R0b206NHB4O2NvbG9yOiMwZjRkM2F9fQogIGEuY2FyZCBzcGFue3tmb250LXNpemU6LjllbTtjb2xvcjojNTU2fX0KICAuZm9vdHt7dGV4dC1hbGlnbjpjZW50ZXI7cGFkZGluZzoxNnB4O2ZvbnQtc2l6ZTouODJlbTtjb2xvcjojNjY3fX0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGRpdiBjbGFzcz0iaGRyIj4KICA8aDE+2LHZgdmK2YIg2KfZhNij2LLZh9ix2Yo8L2gxPgogIDxwPtij2K/ZiNin2Kog2YjZhdix2KfYrNi52KfYqiDZhNi32KfZhNioINin2YTYo9iy2YfYsSDYp9mE2KvYp9mG2YjZiiDigJQg2KrYudmF2YQg2K/ZiNmGINil2YbYqtix2YbYqjwvcD4KPC9kaXY+CjxkaXYgY2xhc3M9ImNhcmRzIj4Ke2NhcmRzfQo8L2Rpdj4KPGRpdiBjbGFzcz0iZm9vdCI+2YXYrdiq2YjZiSDYqti52YTZitmF2Yog2YXZhiDYpdi52K/Yp9ivINin2YTZhdmI2YLYudiMINi02LHZiNitINij2LXZhNmK2KnYjCDZiNmE2Kcg2YbZhtiz2K4g2YbYtdmI2LUg2KfZhNmD2KrYqCDYp9mE2K/Ysdin2LPZitipLjwvZGl2Pgo8L2JvZHk+CjwvaHRtbD4KIiIiCgoKZGVmIG1haW4oKToKICAgIGlmIG9zLnBhdGguaXNkaXIoT1VUKToKICAgICAgICBzaHV0aWwucm10cmVlKE9VVCkKICAgIG9zLm1ha2VkaXJzKE9VVCkKICAgIGhhdmVfanMgPSAnJy5qb2luKCciJXMiOjEsJyAlIHBbMF0gZm9yIHAgaW4gUEFHRVMpCiAgICBjYXJkcyA9IFtdCiAgICBmb3IgZm4sIHNob3J0LCBkZXNjIGluIFBBR0VTOgogICAgICAgIHJhdyA9IG9wZW4ob3MucGF0aC5qb2luKFNSQywgZm4pLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgICAgICB0aXRsZSA9IHRpdGxlX29mKHJhdykgb3Igc2hvcnQKICAgICAgICBodG1sID0gU0hFTEwuZm9ybWF0KHRpdGxlPXRpdGxlLCBzaG9ydD1zaG9ydCwgYm9keT1zdHJpcF9mbShyYXcpLCBoYXZlX2pzPWhhdmVfanMpCiAgICAgICAgb3Blbihvcy5wYXRoLmpvaW4oT1VULCBmbiksICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoaHRtbCkKICAgICAgICBjYXJkcy5hcHBlbmQoJzxhIGNsYXNzPSJjYXJkIiBocmVmPSIlcyI+PGI+JXM8L2I+PHNwYW4+JXM8L3NwYW4+PC9hPicgJSAoZm4sIHNob3J0LCBkZXNjKSkKICAgIG9wZW4ob3MucGF0aC5qb2luKE9VVCwgJ2luZGV4Lmh0bWwnKSwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShJTkRFWC5mb3JtYXQoY2FyZHM9J1xuJy5qb2luKGNhcmRzKSkpCiAgICBmb3IgYSBpbiBBU1NFVFM6CiAgICAgICAgc3JjID0gb3MucGF0aC5qb2luKFNSQywgYSkKICAgICAgICBpZiBvcy5wYXRoLmV4aXN0cyhzcmMpOgogICAgICAgICAgICBzaHV0aWwuY29weTIoc3JjLCBvcy5wYXRoLmpvaW4oT1VULCBhKSkKICAgICAgICBlbHNlOgogICAgICAgICAgICBwcmludCgnbWlzc2luZyBhc3NldDonLCBhKQogICAgdG90YWwgPSBzdW0ob3MucGF0aC5nZXRzaXplKG9zLnBhdGguam9pbihPVVQsIGYpKSBmb3IgZiBpbiBvcy5saXN0ZGlyKE9VVCkpCiAgICBwcmludCgncGFnZXM9JWQgZmlsZXM9JWQgYnl0ZXM9JWQnICUgKGxlbihQQUdFUyksIGxlbihvcy5saXN0ZGlyKE9VVCkpLCB0b3RhbCkpCgoKbWFpbigpCg==' | base64 -d > /tmp/build_web.py
+          python3 /tmp/build_web.py
+          test -f rafiq/web/index.html
+          ls rafiq/web
+
+      - name: create android project
+        run: |
+          set -e
+          mkdir -p rafiq/app/src/main/java/io/github/nedaaalmanabir/rafiq
+          mkdir -p rafiq/app/src/main/res/values rafiq/app/src/main/res/drawable
+
+          cat > rafiq/settings.gradle <<'EOF'
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = 'rafiq'
+          include ':app'
+          EOF
+
+          cat > rafiq/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.1.4' apply false }
+          EOF
+
+          cat > rafiq/gradle.properties <<'EOF'
+          android.useAndroidX=false
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
+          cat > rafiq/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'io.github.nedaaalmanabir.rafiq'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'io.github.nedaaalmanabir.rafiq'
+                  minSdk 21
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              sourceSets { main { assets.srcDirs = ['../web'] } }
+              buildTypes { release { minifyEnabled false } }
+              lint { abortOnError false }
+          }
+          EOF
+
+          cat > rafiq/app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application
+                  android:label="@string/app_name"
+                  android:icon="@drawable/ic_launcher"
+                  android:allowBackup="true"
+                  android:supportsRtl="true"
+                  android:usesCleartextTraffic="false"
+                  android:theme="@style/AppTheme">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > rafiq/app/src/main/res/values/strings.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">رفيق الأزهري</string>
+          </resources>
+          EOF
+
+          cat > rafiq/app/src/main/res/values/styles.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+                  <item name="android:colorPrimary">#0f4d3a</item>
+                  <item name="android:colorAccent">#e3c878</item>
+              </style>
+          </resources>
+          EOF
+
+          cat > rafiq/app/src/main/res/drawable/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#0f4d3a" android:pathData="M0,0h108v108h-108z" />
+              <path android:fillColor="#f9edc0" android:pathData="M22,30h28c4,0 6,2 6,6v44c0,-3 -2,-5 -6,-5h-28z" />
+              <path android:fillColor="#f9edc0" android:pathData="M86,30h-28c-4,0 -6,2 -6,6v44c0,-3 2,-5 6,-5h28z" />
+              <path android:fillColor="#e3c878" android:pathData="M52,36h4v46h-4z" />
+          </vector>
+          EOF
+
+          cat > rafiq/app/src/main/java/io/github/nedaaalmanabir/rafiq/MainActivity.java <<'EOF'
+          package io.github.nedaaalmanabir.rafiq;
+
+          import android.annotation.SuppressLint;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.view.KeyEvent;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+
+              @SuppressLint("SetJavaScriptEnabled")
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  web = new WebView(this);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(false);
+                  s.setBlockNetworkLoads(true);
+                  s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                          return url == null || !url.startsWith("file://");
+                      }
+
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                          String u = r.getUrl() == null ? "" : r.getUrl().toString();
+                          return !u.startsWith("file://");
+                      }
+                  });
+                  web.loadUrl("file:///android_asset/index.html");
+                  setContentView(web);
+              }
+
+              @Override
+              public boolean onKeyDown(int code, KeyEvent e) {
+                  if (code == KeyEvent.KEYCODE_BACK && web != null && web.canGoBack()) {
+                      web.goBack();
+                      return true;
+                  }
+                  return super.onKeyDown(code, e);
+              }
+          }
+          EOF
+
+      - name: gradle build
+        run: |
+          set -e
+          cd rafiq
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.7/bin/gradle assembleRelease --no-daemon --stacktrace
+          ls -l app/build/outputs/apk/release/
+
+      - name: sign and verify
+        env:
+          KS_B64: ${{ secrets.RAFIQ_KS_B64 }}
+          KS_PASS: ${{ secrets.RAFIQ_KS_PASS }}
+        run: |
+          set -e
+          BT=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          cd rafiq/app/build/outputs/apk/release
+          UNSIGNED=$(ls *.apk | head -1)
+          echo "unsigned: $UNSIGNED"
+          "$BT/zipalign" -p -f 4 "$UNSIGNED" /tmp/aligned.apk
+          if [ -n "$KS_B64" ]; then
+            printf '%s' "$KS_B64" | base64 -d > /tmp/rafiq.jks
+            "$BT/apksigner" sign --ks /tmp/rafiq.jks --ks-key-alias rafiq \
+              --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
+              --out /tmp/rafiq-alazhari-1.0.apk /tmp/aligned.apk
+          else
+            echo "NO KEYSTORE SECRET: falling back to the unsigned apk"
+            cp "$UNSIGNED" /tmp/rafiq-alazhari-1.0.apk
+          fi
+          echo "== signature"
+          "$BT/apksigner" verify --print-certs /tmp/rafiq-alazhari-1.0.apk
+          echo "== badging"
+          "$BT/aapt2" dump badging /tmp/rafiq-alazhari-1.0.apk | head -25
+          echo "== permissions (expect none)"
+          "$BT/aapt2" dump permissions /tmp/rafiq-alazhari-1.0.apk || true
+          echo "== assets"
+          unzip -l /tmp/rafiq-alazhari-1.0.apk | grep 'assets/' | head -25
+          ls -l /tmp/rafiq-alazhari-1.0.apk
+          cp /tmp/rafiq-alazhari-1.0.apk "$GITHUB_WORKSPACE/rafiq-alazhari-1.0.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rafiq-alazhari-apk
+          path: rafiq-alazhari-1.0.apk
+
+      - name: publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rafiq-v1.0
+          name: رفيق الأزهري 1.0
+          body: |
+            تطبيق رفيق الأزهري — مجاني ويعمل دون إنترنت.
+
+            يحتوي: رفيق الطالب (خطة المذاكرة والمؤقت والعد التنازلي)، ومدربات الفقه والحديث والنحو والصرف والبلاغة.
+
+            شرح أصلي من إعداد الموقع، ولا ننسخ نصوص الكتب الدراسية.
+          files: rafiq-alazhari-1.0.apk
+          draft: false
+          prerelease: false
