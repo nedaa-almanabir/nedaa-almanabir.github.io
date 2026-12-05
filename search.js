@@ -68,6 +68,23 @@
     }
     return ours.concat(min, rest);
   }
+  function setNext(rows) {
+    var el = document.getElementById('next-khutba');
+    if (!el) return;
+    var best = '', i, m;
+    for (i = 0; i < rows.length; i++) {
+      m = /awqaf-(\d{4}-\d{2}-\d{2})/.exec(rows[i]);
+      if (m && m[1] > best) best = m[1];
+    }
+    if (!best) return;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].indexOf('awqaf-' + best) > -1 && !/ministry/.test(rows[i])) {
+        var href = (rows[i].match(/href="([^"]+)"/) || [])[1];
+        if (href) el.setAttribute('href', href);
+        return;
+      }
+    }
+  }
   function load() {
     if (state) return;
     state = 1;
@@ -76,6 +93,7 @@
       if (!r.ok) throw new Error('bad status');
       return r.json();
     }).then(function (d) {
+      setNext(d.rows || d);
       render(leadOrder(d.rows || d));
     }).catch(fail);
   }
