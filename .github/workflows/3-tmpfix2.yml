@@ -1,0 +1,65 @@
+name: tmpfix2
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          f=khutba-awqaf-2026-12-04-yuhibb-liakhihi-muzayyad.html
+          if [ -f "$f" ] && [ "$(head -1 "$f")" != "---" ]; then
+            printf -- '---\nsitemap: false\n---\n' | cat - "$f" > /tmp/x && mv /tmp/x "$f"
+          fi
+          curl -sS https://nedaa-almanabir.github.io/sitemap.xml -o /tmp/live.xml
+          cat > /tmp/mk.py <<'PY'
+          import re, subprocess, sys
+          base = 'https://nedaa-almanabir.github.io/'
+          xml = open('/tmp/live.xml', encoding='utf-8').read()
+          locs = re.findall(r'<loc>([^<]+)</loc>', xml)
+          def date_for(u):
+              p = u[len(base):] if u.startswith(base) else u
+              p = p.split('#')[0].split('?')[0]
+              if p == '' or p.endswith('/'):
+                  p = p + 'index.html'
+              cands = [p]
+              m = re.match(r'khutba-(.+)\.html$', p)
+              if m:
+                  cands.append('_sermons/%s.md' % m.group(1))
+              for c in cands:
+                  d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', c],
+                                     capture_output=True, text=True).stdout.strip()
+                  if d:
+                      return d
+              return ''
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          n = 0
+          for u in locs:
+              if 'yuhibb-liakhihi-muzayyad' in u or 'yuhibb-liakhihi.html' in u:
+                  continue
+              d = date_for(u)
+              lm = '<lastmod>%s</lastmod>' % d if d else ''
+              out.append('  <url><loc>%s</loc>%s</url>' % (u, lm))
+              n += 1
+          out.append('</urlset>')
+          sys.stderr.write('URLS=%d\n' % n)
+          if n < 550:
+              sys.exit('refusing: too few urls')
+          open('/tmp/new-sitemap.xml', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          PY
+          python3 /tmp/mk.py
+          cp /tmp/new-sitemap.xml sitemap.xml
+          grep -c '<loc>' sitemap.xml
+          sed -i '/^plugins:$/,+1d' _config.yml
+          grep -n 'plugins' -A2 _config.yml || true
+          git add -A
+          git rm -q --ignore-unmatch .github/workflows/*tmp*.yml
+          git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -q -m "Static sitemap with real lastmod dates; drop redirect stub; remove temp workflows" || exit 0
+          git push
