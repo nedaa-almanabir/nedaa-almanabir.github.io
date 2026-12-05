@@ -1,0 +1,183 @@
+name: sitemap
+on: push
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-regen
+  cancel-in-progress: false
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: regenerate
+        run: |
+          set -e
+          git config user.name "sitemap-bot"
+          git config user.email "sitemap-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: sitemap'; then echo "skip: own commit"; exit 0; fi
+          cat > /tmp/gen.py <<'PY'
+          import os, re, subprocess, sys
+          base = 'https://nedaa-almanabir.github.io/'
+          DROP = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html')
+          
+          def front(path):
+              try:
+                  t = open(path, encoding='utf-8').read(4000)
+              except OSError:
+                  return None
+              if not t.startswith('---'):
+                  return {}
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              if not m:
+                  return {}
+              d = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1)
+                      d[k.strip()] = v.strip()
+              return d
+          
+          def opt_out(path):
+              fm = front(path)
+              if fm:
+                  if str(fm.get('sitemap', '')).lower() == 'false':
+                      return True
+                  if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                      return True
+              if path.endswith('.html'):
+                  try:
+                      body = open(path, encoding='utf-8', errors='ignore').read()
+                  except OSError:
+                      return False
+                  if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', body, re.I):
+                      return True
+                  if re.search(r'<meta[^>]+content=["\'][^"\']*noindex[^>]*name=["\']robots["\']', body, re.I):
+                      return True
+              return False
+          
+          txt = open('sitemap.xml', encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          kept = {}
+          for m in re.finditer(r'<url>.*?</url>', txt, re.S):
+              b = m.group(0)
+              lm = re.search(r'<loc>([^<]+)</loc>', b)
+              if not lm:
+                  continue
+              u = lm.group(1).strip()
+              rel = u[len(base):] if u.startswith(base) else ''
+              rel = rel.split('#')[0].split('?')[0]
+              if any(x in u for x in DROP):
+                  continue
+              if rel.endswith('.html'):
+                  cands = [rel, rel[:-5] + '.md']
+                  mk = re.match(r'khutba-(.+)\.html$', rel)
+                  if mk:
+                      cands.append('_sermons/%s.md' % mk.group(1))
+                  src = next((c for c in cands if os.path.exists(c)), None)
+                  if src is None or opt_out(src):
+                      continue
+              kept[u] = b.strip()
+          
+          def date_for(path):
+              return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path],
+                                    capture_output=True, text=True).stdout.strip()
+          
+          def block(u, d):
+              return '<url><loc>%s</loc>%s</url>' % (u, '<lastmod>%s</lastmod>' % d if d else '')
+          
+          added = 0
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.html') or fn in DROP:
+                  continue
+              if opt_out(fn):
+                  continue
+              u = base + fn
+              if u in kept:
+                  continue
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.md') or fn.startswith('_') or fn.lower() == 'readme.md':
+                  continue
+              fm = front(fn)
+              if not fm:
+                  continue
+              if str(fm.get('sitemap', '')).lower() == 'false':
+                  continue
+              u = base if fn == 'index.md' else base + fn[:-3] + '.html'
+              if u in kept:
+                  continue
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          if os.path.isdir('_sermons'):
+              for fn in sorted(os.listdir('_sermons')):
+                  if not fn.endswith('.md') or opt_out('_sermons/' + fn):
+                      continue
+                  u = base + 'khutba-' + fn[:-3] + '.html'
+                  if u in kept:
+                      continue
+                  kept[u] = block(u, date_for('_sermons/' + fn))
+                  added += 1
+          
+          out = ['<?xml version="1.0" encoding="UTF-8"?>',
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          for u in sorted(kept):
+              out.append('  ' + kept[u])
+          out.append('</urlset>')
+          sys.stderr.write('URLS=%d ADDED=%d\n' % (len(kept), added))
+          if len(kept) < 300:
+              sys.exit('refusing: too few urls')
+          print('\n'.join(out))
+          PY
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/gen.py > /tmp/new.xml
+            grep -q 'sitemap-index.xml' robots.txt || printf 'Sitemap: https://nedaa-almanabir.github.io/sitemap-index.xml\n' >> robots.txt
+            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/new.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt; then echo "no change (attempt $attempt)"; exit 0; fi
+            cp /tmp/new.xml sitemap.xml
+            cp /tmp/new.xml sitemap-index.xml
+            git add sitemap.xml sitemap-index.xml robots.txt
+            git commit -q -m "Auto: sitemap"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
+      - name: check-tiles
+        run: |
+          cat > /tmp/checktiles.py <<'PY'
+          import json, os, re, sys, collections
+          
+          if not os.path.exists('khutba-list.json') or not os.path.exists('index.html'):
+              print('tiles check skipped: files missing')
+              sys.exit(0)
+          rows = json.load(open('khutba-list.json', encoding='utf-8'))['rows']
+          cnt = collections.Counter()
+          for r in rows:
+              m = re.search(r'data-topic="([^"]*)"', r)
+              if m:
+                  cnt[m.group(1)] += 1
+          html = open('index.html', encoding='utf-8').read()
+          bad = []
+          seen = []
+          for m in re.finditer(r'<a class="tcard"[^>]*><b>([^<]+)</b><span class="n">([^<]*)</span>', html):
+              topic = m.group(1).strip()
+              txt = m.group(2).strip()
+              want = '%d خطبة' % cnt.get(topic, 0)
+              seen.append('%s=%s' % (topic, txt))
+              if topic in cnt and txt != want:
+                  bad.append('%s: page says "%s", list says "%s"' % (topic, txt, want))
+          print('tiles:', ' | '.join(seen))
+          if bad:
+              print('TILE COUNT MISMATCH:')
+              for b in bad:
+                  print(' -', b)
+              sys.exit(1)
+          print('tiles ok: every card number matches the list')
+          PY
+          git fetch -q origin main && git reset -q --hard origin/main
+          python3 /tmp/checktiles.py
