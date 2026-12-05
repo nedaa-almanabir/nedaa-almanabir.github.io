@@ -6,7 +6,8 @@ description: "خطب جمعة مكتوبة للمناسبات: عيد الفطر
 <h2>خطب جمعة عن المناسبات</h2>
 <p>خطب جمعة مكتوبة لمواسم السنة ومناسباتها: العيدان، وعشر ذي الحجة، والحج، والمطر والاستسقاء. تُقرأ كل خطبة كاملة في صفحة مستقلة، ومعها المدة التقريبية لقراءتها.</p>
 {% assign rel = site.sermons | where: "topic", "المناسبات" %}
-<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endfor %}</div>
+{% assign awq = site.sermons | where_exp: "s", "s.slug contains 'awqaf-'" | sort: "slug" | reverse %}{% assign lead = awq[0].slug | slice: 0, 16 %}
+<div id="list">{% for s in awq %}{% assign sd = s.slug | slice: 0, 16 %}{% if sd == lead %}{% unless s.slug contains "ministry" %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endunless %}{% endif %}{% endfor %}{% for s in awq %}{% assign sd = s.slug | slice: 0, 16 %}{% if sd == lead %}{% if s.slug contains "ministry" %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endif %}{% endif %}{% endfor %}{% for s in rel %}{% assign sd = s.slug | slice: 0, 16 %}{% unless sd == lead %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endunless %}{% endfor %}</div>
 <h2>مواضيع أخرى</h2>
 <p><a href="topic-iman.html">خطب عن الإيمان</a> · <a href="topic-usra.html">خطب عن الأسرة</a> · <a href="topic-akhlaq.html">خطب عن الأخلاق</a></p>
 <p><a class="btn" href="index.html">كل الخطب</a></p>
