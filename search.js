@@ -1,5 +1,68 @@
-(function(){var q=document.getElementById('q'),rows=[].slice.call(document.querySelectorAll('.row')),chips=[].slice.call(document.querySelectorAll('.chip')),t='';
-function n(s){return s.replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
-function ar(x){return String(x).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
-function f(){var v=n(q.value.trim()),c=0;rows.forEach(function(r){var ok=(!t||r.dataset.topic===t)&&(!v||n(r.dataset.text).indexOf(v)>-1);r.hidden=!ok;if(ok)c++;});document.getElementById('empty').hidden=c>0;document.getElementById('count').textContent=ar(c)+' من '+ar(rows.length)+' خطب';}
-q.addEventListener('input',f);chips.forEach(function(b){b.addEventListener('click',function(){t=b.dataset.t;chips.forEach(function(x){x.classList.toggle('on',x===b);});f();});});f();})();
+/* Nidaa al-Manabir: home khutba list loads on demand, then filters as before. */
+(function () {
+  var list = document.getElementById('list'),
+      q = document.getElementById('q'),
+      count = document.getElementById('count'),
+      empty = document.getElementById('empty');
+  if (!list || !q) return;
+  var chips = [].slice.call(document.querySelectorAll('.chip')),
+      rows = [], topic = '', state = 0;
+
+  function norm(s) {
+    return String(s).replace(/[\u064B-\u065F\u0670]/g, '').replace(/[إأآ]/g, 'ا')
+      .replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+  }
+  function ar(x) {
+    return String(x).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+  }
+  function apply() {
+    var v = norm(q.value.trim()), c = 0;
+    rows.forEach(function (r) {
+      var ok = (!topic || r.dataset.topic === topic) && (!v || norm(r.dataset.text).indexOf(v) > -1);
+      r.hidden = !ok;
+      if (ok) c++;
+    });
+    if (empty) empty.hidden = c > 0;
+    if (count) count.textContent = rows.length ? ar(c) + ' من ' + ar(rows.length) + ' خطب' : '';
+  }
+  function render(data) {
+    list.innerHTML = data.join('');
+    rows = [].slice.call(list.querySelectorAll('.row'));
+    list.setAttribute('aria-busy', 'false');
+    state = 2;
+    apply();
+  }
+  function fail() {
+    state = 0;
+    list.setAttribute('aria-busy', 'false');
+    list.innerHTML = '<p class="note">تعذّر تحميل القائمة. <a href="khutbati.html">فهرس كل الخطب على الموقع</a></p>';
+  }
+  function load() {
+    if (state) return;
+    state = 1;
+    if (count) count.textContent = 'جارٍ تحميل القائمة…';
+    fetch('/khutba-list.json').then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      return r.json();
+    }).then(function (d) {
+      render(d.rows || d);
+    }).catch(fail);
+  }
+  q.addEventListener('input', function () { if (state !== 2) load(); apply(); });
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      topic = b.dataset.t;
+      chips.forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (state !== 2) load();
+      apply();
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, o) {
+      es.forEach(function (e) { if (e.isIntersecting) { o.disconnect(); load(); } });
+    }, { rootMargin: '600px' }).observe(list);
+  } else {
+    setTimeout(load, 400);
+  }
+  apply();
+})();
