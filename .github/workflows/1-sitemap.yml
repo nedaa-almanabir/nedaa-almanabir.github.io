@@ -78,6 +78,10 @@ jobs:
                   src = next((c for c in cands if os.path.exists(c)), None)
                   if src is None or opt_out(src):
                       continue
+              if rel.startswith('downloads/') and rel.lower().endswith('.pdf'):
+                  stem = rel[len('downloads/'):-4]
+                  if os.path.exists('_sermons/%s.md' % stem) and opt_out('_sermons/%s.md' % stem):
+                      continue
               kept[u] = b.strip()
           
           def date_for(path):
