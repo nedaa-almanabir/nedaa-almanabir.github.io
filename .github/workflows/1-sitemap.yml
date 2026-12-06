@@ -120,6 +120,22 @@ jobs:
                       continue
                   kept[u] = block(u, date_for('_sermons/' + fn))
                   added += 1
+          # sermon downloads: real files in downloads/ matched to indexable sermon slugs
+          allowed = set()
+          if os.path.isdir('_sermons'):
+              for fn in sorted(os.listdir('_sermons')):
+                  if fn.endswith('.md') and not opt_out('_sermons/' + fn):
+                      allowed.add(fn[:-3])
+          if os.path.isdir('downloads'):
+              for fn in sorted(os.listdir('downloads')):
+                  stem, ext = os.path.splitext(fn)
+                  if ext.lower() not in ('.pdf', '.docx') or stem not in allowed:
+                      continue
+                  u = base + 'downloads/' + fn
+                  if u in kept:
+                      continue
+                  kept[u] = block(u, date_for('downloads/' + fn))
+                  added += 1
           
           out = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
