@@ -177,17 +177,117 @@ jobs:
           else:
               print('index.html numbers already current')
           PY
+          cat > /tmp/sync_list.py <<'PY'
+          import os, re, json, html, sys, subprocess
+
+          LIST = 'khutba-list.json'
+          if not os.path.isdir('_sermons') or not os.path.exists(LIST):
+              print('khutba-list sync skipped: inputs missing')
+              sys.exit(0)
+          data = json.load(open(LIST, encoding='utf-8'))
+          rows = data.get('rows', [])
+          have = set()
+          for r in rows:
+              m = re.search(r'href="khutba-([^"]+)\.html"', r)
+              if m:
+                  have.add(m.group(1))
+
+
+          def front(path):
+              try:
+                  t = open(path, encoding='utf-8').read(4000)
+              except OSError:
+                  return {}
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              if not m:
+                  return {}
+              d = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1)
+                      v = v.strip()
+                      if len(v) > 1 and v[0] == v[-1] and v[0] in ('"', "'"):
+                          v = v[1:-1]
+                      d[k.strip()] = v
+              return d
+
+
+          def cdate(slug):
+              # publication date = commit that first added the file; fall back to last commit
+              path = '_sermons/%s.md' % slug
+              for args in (['git', 'log', '--diff-filter=A', '--format=%ct', '--', path],
+                           ['git', 'log', '-1', '--format=%ct', '--', path]):
+                  try:
+                      out = subprocess.check_output(args, stderr=subprocess.DEVNULL).decode('utf-8').strip()
+                  except Exception:
+                      out = ''
+                  vals = [int(x) for x in out.split() if x.strip().isdigit()]
+                  if vals:
+                      return min(vals)
+              return 0
+
+
+          def row(slug, title, topic, summary):
+              dt = html.escape(title + ' ' + topic + ' ' + summary, quote=True)
+              return ('<a class="row" href="khutba-%s.html" data-topic="%s" data-text="%s">'
+                      '<span class="rt"><b>%s</b><span>%s</span></span><span class="rtag">%s</span></a>'
+                      % (slug, topic, dt, title, summary, topic))
+
+
+          new = []
+          for fn in sorted(os.listdir('_sermons')):
+              if not fn.endswith('.md'):
+                  continue
+              slug = fn[:-3]
+              if slug in have:
+                  continue
+              fm = front('_sermons/' + fn)
+              if str(fm.get('layout', '')).strip() != 'sermon':
+                  continue
+              if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                  continue
+              if str(fm.get('sitemap', '')).lower() == 'false':
+                  continue
+              title = fm.get('title') or slug
+              topic = fm.get('topic') or 'المناسبات'
+              summary = fm.get('summary') or ''
+              new.append(row(slug, title, topic, summary))
+
+          if not new:
+              print('khutba-list.json already current (%d rows)' % len(rows))
+              sys.exit(0)
+
+          allrows = new + rows
+          dates = {}
+          order = []
+          for i, r in enumerate(allrows):
+              m = re.search(r'href="khutba-([^"]+)\.html"', r)
+              slug = m.group(1) if m else ''
+              if slug not in dates:
+                  dates[slug] = cdate(slug) if slug else 0
+              order.append((dates[slug], -i, r))
+          allrows = [t[2] for t in sorted(order, key=lambda t: (t[0], t[1]), reverse=True)]
+
+          data['rows'] = allrows
+          out = json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
+          if out != open(LIST, encoding='utf-8').read():
+              open(LIST, 'w', encoding='utf-8').write(out)
+              print('khutba-list.json: added %d sermon rows -> %d total' % (len(new), len(allrows)))
+          else:
+              print('khutba-list.json unchanged')
+          PY
           for attempt in 1 2 3 4; do
             git fetch -q origin main
             git reset -q --hard origin/main
+            python3 /tmp/sync_list.py
             python3 /tmp/gen.py > /tmp/new.xml
             python3 /tmp/patch_index.py
             grep -q 'sitemap-index.xml' robots.txt || printf 'Sitemap: https://nedaa-almanabir.github.io/sitemap-index.xml\n' >> robots.txt
             printf '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://nedaa-almanabir.github.io/sitemap.xml</loc></sitemap>\n</sitemapindex>\n' > /tmp/idx.xml
-            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt && git diff --quiet -- index.html; then echo "no change (attempt $attempt)"; exit 0; fi
+            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt && git diff --quiet -- index.html khutba-list.json; then echo "no change (attempt $attempt)"; exit 0; fi
             cp /tmp/new.xml sitemap.xml
             cp /tmp/idx.xml sitemap-index.xml
-            git add sitemap.xml sitemap-index.xml robots.txt index.html
+            git add sitemap.xml sitemap-index.xml robots.txt index.html khutba-list.json
             git commit -q -m "Auto: sitemap"
             if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
             echo "push rejected, retrying"
