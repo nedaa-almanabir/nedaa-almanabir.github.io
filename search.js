@@ -26,27 +26,33 @@
     if (count) count.textContent = rows.length ? ar(c) + ' من ' + ar(rows.length) + ' خطب' : '';
   }
   /* topic card numbers come from the same rows the filter uses */
-  function syncCards() {
+  function topicCounts(rr) {
+    var c = {}, i, m;
+    for (i = 0; i < rr.length; i++) {
+      m = /data-topic="([^"]*)"/.exec(rr[i]);
+      if (m) c[m[1]] = (c[m[1]] || 0) + 1;
+    }
+    return c;
+  }
+  function syncCards(rr) {
     var cards = [].slice.call(document.querySelectorAll('.tcard'));
     if (!cards.length) return;
-    var c = {};
-    rows.forEach(function (r) {
-      var k = r.dataset.topic;
-      c[k] = (c[k] || 0) + 1;
-    });
+    var c = topicCounts(rr);
     cards.forEach(function (card) {
       var b = card.querySelector('b'), n = card.querySelector('.n');
       if (!b || !n) return;
       var k = b.textContent.trim();
       if (c[k] != null) n.textContent = c[k] + ' خطبة';
     });
+    var tc = document.getElementById('topic-count');
+    if (tc) tc.textContent = Object.keys(c).length;
   }
   function render(data) {
     list.innerHTML = data.join('');
     rows = [].slice.call(list.querySelectorAll('.row'));
     list.setAttribute('aria-busy', 'false');
     state = 2;
-    syncCards();
+    syncCards(data);
     apply();
   }
   function fail() {
@@ -118,5 +124,16 @@
   } else {
     setTimeout(load, 400);
   }
+  function prime() {
+    fetch('/khutba-list.json').then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      return r.json();
+    }).then(function (d) {
+      var rr = d.rows || d;
+      syncCards(rr);
+      setCount(rr);
+    }).catch(function () {});
+  }
+  prime();
   apply();
 })();
