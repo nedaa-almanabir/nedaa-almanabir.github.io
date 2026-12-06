@@ -151,16 +151,43 @@ jobs:
               sys.exit('refusing: too few urls')
           print('\n'.join(out))
           PY
+          cat > /tmp/patch_index.py <<'PY'
+          import json, re, sys
+
+          rows = json.load(open('khutba-list.json', encoding='utf-8'))['rows']
+          cnt = {}
+          for r in rows:
+              m = re.search(r'data-topic="([^"]*)"', r)
+              if m:
+                  cnt[m.group(1)] = cnt.get(m.group(1), 0) + 1
+          html = open('index.html', encoding='utf-8').read()
+          orig = html
+          card = re.compile(r'(<a class="tcard"[^>]*><b>([^<]+)</b><span class="n">)([^<]*)(</span>)')
+
+          def card_value(m):
+              n = cnt.get(m.group(2).strip(), 0)
+              return m.group(1) + ('%d \u062e\u0637\u0628\u0629' % n if n else '') + m.group(4)
+
+          html = card.sub(card_value, html)
+          html = re.sub(r'(<b id="sermon-count">)[^<]*(</b>)', lambda m: m.group(1) + str(len(rows)) + m.group(2), html)
+          html = re.sub(r'(<b id="topic-count">)[^<]*(</b>)', lambda m: m.group(1) + str(len(cnt)) + m.group(2), html)
+          if html != orig:
+              open('index.html', 'w', encoding='utf-8').write(html)
+              print('index.html numbers updated')
+          else:
+              print('index.html numbers already current')
+          PY
           for attempt in 1 2 3 4; do
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 /tmp/gen.py > /tmp/new.xml
+            python3 /tmp/patch_index.py
             grep -q 'sitemap-index.xml' robots.txt || printf 'Sitemap: https://nedaa-almanabir.github.io/sitemap-index.xml\n' >> robots.txt
             printf '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://nedaa-almanabir.github.io/sitemap.xml</loc></sitemap>\n</sitemapindex>\n' > /tmp/idx.xml
-            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt; then echo "no change (attempt $attempt)"; exit 0; fi
+            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt && git diff --quiet -- index.html; then echo "no change (attempt $attempt)"; exit 0; fi
             cp /tmp/new.xml sitemap.xml
             cp /tmp/idx.xml sitemap-index.xml
-            git add sitemap.xml sitemap-index.xml robots.txt
+            git add sitemap.xml sitemap-index.xml robots.txt index.html
             git commit -q -m "Auto: sitemap"
             if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
             echo "push rejected, retrying"
@@ -190,26 +217,27 @@ jobs:
               bad.append('no topic cards found in index.html')
           for topic, shown in cards:
               topic = topic.strip()
-              want = cnt.get(topic, 0)
-              print('card %s -> %d' % (topic, want))
-              if want == 0:
+              want = '%d \u062e\u0637\u0628\u0629' % cnt.get(topic, 0)
+              print('card %s -> %s' % (topic, shown.strip()))
+              if cnt.get(topic, 0) == 0:
                   bad.append('%s: topic has no rows in khutba-list.json' % topic)
-              if re.search(r'\d', shown):
-                  bad.append('%s: card still shows a written number "%s"' % (topic, shown.strip()))
+              if shown.strip() != want:
+                  bad.append('%s: page shows "%s", khutba-list.json says "%s"' % (topic, shown.strip(), want))
           sc = re.search(r'id="sermon-count">([^<]*)<', html)
-          if not sc:
-              bad.append('sermon-count element missing')
-          elif re.search(r'\d', sc.group(1)):
-              bad.append('sermon-count still shows a written number "%s"' % sc.group(1).strip())
-          if 'syncCards' not in js or 'data-topic' not in js or 'topic-count' not in js:
-              bad.append('search.js no longer fills card and topic numbers from khutba-list.json')
+          if not sc or sc.group(1).strip() != str(len(rows)):
+              bad.append('sermon-count on the page does not match khutba-list.json (%d)' % len(rows))
+          tc = re.search(r'id="topic-count">([^<]*)<', html)
+          if not tc or tc.group(1).strip() != str(len(cnt)):
+              bad.append('topic-count on the page does not match khutba-list.json (%d)' % len(cnt))
+          if 'syncCards' not in js or 'topic-count' not in js:
+              bad.append('search.js no longer syncs the numbers at load')
           print('computed from khutba-list.json: %d sermons, %d topics' % (len(rows), len(cnt)))
           if bad:
               print('TILES CHECK FAILED:')
               for b in bad:
                   print(' -', b)
               sys.exit(1)
-          print('tiles ok: every card number is computed from khutba-list.json at load')
+          print('tiles ok: page numbers match khutba-list.json')
           PY
           git fetch -q origin main && git reset -q --hard origin/main
           python3 /tmp/checktiles.py
