@@ -129,7 +129,7 @@ jobs:
           if os.path.isdir('downloads'):
               for fn in sorted(os.listdir('downloads')):
                   stem, ext = os.path.splitext(fn)
-                  if ext.lower() not in ('.pdf', '.docx') or stem not in allowed:
+                  if ext.lower() != '.pdf' or stem not in allowed:
                       continue
                   u = base + 'downloads/' + fn
                   if u in kept:
