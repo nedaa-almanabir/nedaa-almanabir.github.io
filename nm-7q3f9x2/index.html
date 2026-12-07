@@ -219,40 +219,6 @@ function decodeTemplate(){
   return new TextDecoder("utf-8").decode(bytes);
 }
 
-function buildPage(sermon, allSlugs){
-  const topicSlug = TOPIC_SLUGS[sermon.topic];
-  const pageUrl = SITE + sermon.slug + ".html";
-  const related = allSlugs.filter(s => s !== sermon.slug).sort();
-  const links = related.map(s => '<li><a href="' + s + '.html">' + s.replace(/^khutba-/,"") + "</a></li>").join("");
-  const index = related.concat([sermon.slug]).sort().indexOf(sermon.slug);
-  const ordered = related.concat([sermon.slug]).sort();
-  const nextSlug = ordered[(index + 1) % ordered.length];
-  const bar = '<div class="bar"><a class="btn" href="index.html">كل الخطب</a><a class="btn" href="' + nextSlug + '.html">الخطبة التالية</a></div>';
-  const article = {"@context":"https://schema.org","@type":"Article","headline":sermon.title,"description":sermon.summary,
-    "inLanguage":"ar","url":pageUrl,"mainEntityOfPage":{"@type":"WebPage","@id":pageUrl},
-    "about":{"@type":"Thing","name":sermon.topic},"image":SITE + "og-image.png","articleSection":sermon.topic,
-    "isAccessibleForFree":true,"isPartOf":{"@id":SITE + "#website"},"publisher":{"@id":SITE + "#organization"}};
-  const crumb = [{"@type":"ListItem","position":1,"name":"نداء المنابر","item":SITE}];
-  if (topicSlug) crumb.push({"@type":"ListItem","position":2,"name":sermon.topic,"item":SITE + "topic-" + topicSlug + ".html"});
-  crumb.push({"@type":"ListItem","position":crumb.length + 1,"name":sermon.title,"item":pageUrl});
-  const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":crumb};
-  const relatedBlock = "<h2>خطب أخرى في " + sermon.topic + '</h2><ul class="links">' + links + "</ul>\n" + bar + "\n" +
-    '<script type="application/ld+json">\n' + JSON.stringify(article) + "\n<\/script>\n" +
-    '<script type="application/ld+json">\n' + JSON.stringify(breadcrumb) + "\n<\/script>";
-  let page = decodeTemplate();
-  page = page.split("{{PAGE_TITLE}}").join(escapeHtml(sermon.title));
-  page = page.split("{{TITLE}}").join(escapeHtml(sermon.title));
-  page = page.split("{{DESCRIPTION}}").join(escapeHtml(sermon.summary));
-  page = page.split("{{MINUTES}}").join(String(sermon.minutes));
-  page = page.split("{{TOPIC}}").join(escapeHtml(sermon.topic));
-  page = page.split("{{TOPIC_SLUG}}").join(topicSlug || "");
-  page = page.split("{{SLUG}}").join(sermon.slug);
-  page = page.split("{{BODY}}").join(markdownToHtml(sermon.body));
-  page = page.split("{{RELATED}}").join(relatedBlock);
-  page = page.split("{{PAGE_BAR}}").join("");
-  return page;
-}
-
 function escapeHtml(text){
   return String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
@@ -278,9 +244,6 @@ async function publish(){
     const slugBase = (sermon.date || new Date().toISOString().slice(0,10)) + "-" + Math.random().toString(36).slice(2,6);
     const id = slugBase;
     const slug = "khutba-" + id;
-    const listing = await gh("/repos/" + REPO + "/contents/_sermons?ref=main");
-    const allSlugs = listing.filter(f => f.name.endsWith(".md")).map(f => "khutba-" + f.name.slice(0, -3));
-    const pageHtml = buildPage(Object.assign({}, sermon, {slug, id}), allSlugs);
     const frontMatter = "---\nlayout: sermon\n" +
       'title: "' + sermon.title.replace(/"/g, '\\"') + '"\n' +
       'topic: "' + sermon.topic + '"\n' +
@@ -295,11 +258,9 @@ async function publish(){
     const mdBlob = await gh("/repos/" + REPO + "/git/blobs", {method:"POST", body: JSON.stringify({content: frontMatter, encoding:"utf-8"})});
     const today = new Date().toISOString().slice(0,10);
     const scheduled = (sermon.date || today) > today;
+    // Only the markdown is committed. The site builds /khutba-<slug>.html from it, so
+    // committing a page here as well would put two files at the same URL.
     const files = [{path: "_sermons/" + id + ".md", mode:"100644", type:"blob", sha: mdBlob.sha}];
-    if (!scheduled) {
-      const pageBlob = await gh("/repos/" + REPO + "/git/blobs", {method:"POST", body: JSON.stringify({content: pageHtml, encoding:"utf-8"})});
-      files.push({path: slug + ".html", mode:"100644", type:"blob", sha: pageBlob.sha});
-    }
     const tree = await gh("/repos/" + REPO + "/git/trees", {method:"POST", body: JSON.stringify({base_tree: baseCommit.tree.sha, tree: files})});
     const commit = await gh("/repos/" + REPO + "/git/commits", {method:"POST", body: JSON.stringify({
       message: "خطبة: " + sermon.title, tree: tree.sha, parents: [baseSha]})});
@@ -308,7 +269,7 @@ async function publish(){
     const link = SITE + slug + ".html";
     localStorage.setItem("nm_last_link", link);
     if (scheduled) {
-      state($("pubState"), "تم الحفظ للنشر يوم " + sermon.date + ". الخطبة محفوظة الآن، وصفحتها تُنشأ تلقائيًا في بداية ذلك اليوم، وتظهر في التطبيقين وفي الخريطة بعدها.", "ok");
+      state($("pubState"), "تم الحفظ ليوم " + sermon.date + ". الخطبة محفوظة الآن، وصفحتها تُبنى مع الموقع، وتظهر في التطبيق والخريطة في يومها.", "ok");
       $("lastPub").textContent = "مجدولة: " + sermon.title + " — " + sermon.date;
     } else {
       state($("pubState"), "تم النشر. الصفحة: " + link + " — والتطبيقان والخريطة يتحدثان خلال دقائق عبر جيت هب.", "ok");
