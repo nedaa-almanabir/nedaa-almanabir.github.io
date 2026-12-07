@@ -65,6 +65,14 @@ button:disabled{opacity:.55}
   <button class="ghost" id="statBtn">تحديث الأرقام</button>
 </section>
 
+<section class="card">
+  <h2>تحميلات التطبيقات</h2>
+  <p class="hint">كل رقم من صفحة تحميل التطبيق نفسه على الموقع، منفصل تمامًا عن زوار الموقع.</p>
+  <div id="downloads"></div>
+  <p class="hint" id="dlStamp"></p>
+  <button class="ghost" id="dlBtn">تحديث التحميلات</button>
+</section>
+
 
 
 <section class="card">
@@ -159,6 +167,7 @@ function openApp(){
   if (draft) { try { fill(JSON.parse(draft)); } catch (e) {} }
   if (!$("date").value) $("date").value = new Date().toISOString().slice(0,10);
   loadStats();
+  loadDownloads();
 }
 
 function fill(d){
@@ -301,8 +310,9 @@ async function handoff(){
 }
 
 /* ---------- visitor numbers ---------- */
-async function counter(query){
-  const response = await fetch("https://nedaa-almanabir.goatcounter.com/counter/TOTAL.json" + query, {cache:"no-store"});
+async function counter(query, path){
+  const target = "https://nedaa-almanabir.goatcounter.com/counter/" + (path || "TOTAL.json") + query;
+  const response = await fetch(target, {cache:"no-store"});
   if (!response.ok) throw new Error("counter");
   const data = await response.json();
   return data.count_unique || data.count || "0";
@@ -322,6 +332,48 @@ async function loadStats(){
   $("statStamp").textContent = (today === null && week === null && total === null)
     ? "تعذر الوصول إلى عدّاد الزوار الآن، والأرقام غير معروضة حتى لا يُعرض رقم قديم على أنه حديث."
     : "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"});
+}
+
+/* ---------- app download numbers ---------- */
+const APPS = [
+  {name:"نداء", path:"download-nidaa"},
+  {name:"ذكر ومنبر", path:"download-zikr"},
+  {name:"الخطيب", path:"download-khatib"}
+];
+
+async function loadDownloads(){
+  const host = $("downloads");
+  if (!host) return;
+  host.innerHTML = "";
+  $("dlStamp").textContent = "جارٍ القراءة من عدّاد الموقع…";
+  const day = new Date();
+  const iso = d => d.toISOString().slice(0,10);
+  const weekAgo = new Date(day.getTime() - 6 * 86400000);
+  const rows = [];
+  let any = false;
+  for (const app of APPS) {
+    const results = await Promise.allSettled([
+      counter("?start=" + iso(day), app.path + ".json"),
+      counter("?start=" + iso(weekAgo), app.path + ".json"),
+      counter("", app.path + ".json")
+    ]);
+    const value = r => r.status === "fulfilled" ? r.value : null;
+    const [today, week, total] = results.map(value);
+    if (today !== null || week !== null || total !== null) any = true;
+    const row = document.createElement("div");
+    row.className = "stat";
+    row.style.textAlign = "right";
+    row.style.flex = "1 1 100%";
+    row.innerHTML = "<b style=\"font-size:15px\">" + app.name + "</b>" +
+      "<span>اليوم: " + (today === null ? "غير متاح" : today) +
+      " · آخر ٧ أيام: " + (week === null ? "غير متاح" : week) +
+      " · الإجمالي: " + (total === null ? "غير متاح" : total) + "</span>";
+    host.appendChild(row);
+    rows.push(app.name);
+  }
+  $("dlStamp").textContent = any
+    ? "آخر تحديث: " + new Date().toLocaleTimeString("ar-EG", {hour:"2-digit", minute:"2-digit"})
+    : "تعذر الوصول إلى عدّاد التحميلات الآن، والأرقام غير معروضة حتى لا يُعرض رقم قديم على أنه حديث.";
 }
 
 /* ---------- wiring ---------- */
@@ -360,6 +412,7 @@ $("fbCopy").onclick = async () => {
   catch (e) { state($("fbState"), "لم يسمح المتصفح بالنسخ. حدّد النص وانسخه يدويًا.", "bad"); }
 };
 $("statBtn").onclick = loadStats;
+$("dlBtn").onclick = loadDownloads;
 $("lockBtn").onclick = () => { $("app").classList.add("hidden"); $("gate").classList.remove("hidden"); $("pass").value = ""; };
 
 setupGate();
