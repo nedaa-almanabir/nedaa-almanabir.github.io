@@ -1,0 +1,43 @@
+name: sermon-pages
+on:
+  # Manual only for now. Jekyll already builds a page for every _sermons/*.md at the same
+  # /khutba-<slug>.html URL, so an automatic --all run here would commit a static copy of
+  # pages that already exist. Re-enable the push and schedule triggers once that overlap
+  # is settled; nothing else in this file needs to change.
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sermon-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: generate-missing-pages
+        run: |
+          set -e
+          git config user.name "pages-bot"
+          git config user.email "pages-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: sermon pages'; then echo "skip: own commit"; exit 0; fi
+          # This job commits and pushes to main. On any other branch it does nothing.
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "not main (${GITHUB_REF}): sermon pages are generated and committed on main only"
+            exit 0
+          fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 .github/build_sermon_pages.py --all
+            if git diff --quiet; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A '*.html'
+            git commit -q -m "Auto: sermon pages"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
