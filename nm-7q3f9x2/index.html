@@ -355,7 +355,7 @@ async function loadDownloads(){
     const results = await Promise.allSettled([
       counter("?start=" + iso(day), app.path + ".json"),
       counter("?start=" + iso(weekAgo), app.path + ".json"),
-      counter("", app.path + ".json")
+      counter("?start=2020-01-01", app.path + ".json")
     ]);
     const value = r => r.status === "fulfilled" ? r.value : null;
     const [today, week, total] = results.map(value);
