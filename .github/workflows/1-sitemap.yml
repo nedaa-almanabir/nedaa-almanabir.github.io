@@ -18,6 +18,12 @@ jobs:
           git config user.name "sitemap-bot"
           git config user.email "sitemap-bot@users.noreply.github.com"
           if git log -1 --format=%s | grep -q '^Auto: sitemap'; then echo "skip: own commit"; exit 0; fi
+          # This job commits and pushes to main. On any other branch it does nothing, so a
+          # branch push can never rewrite main's sitemap.
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "not main (${GITHUB_REF}): sitemap is generated and committed on main only"
+            exit 0
+          fi
           cat > /tmp/gen.py <<'PY'
           import os, re, subprocess, sys
           base = 'https://nedaa-almanabir.github.io/'

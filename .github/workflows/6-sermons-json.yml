@@ -1,0 +1,58 @@
+name: sermons-json
+on:
+  push:
+    paths:
+      - '_sermons/**'
+      - '.github/build_sermons_json.py'
+      - '.github/workflows/6-sermons-json.yml'
+  schedule:
+    # GitHub's scheduler is best effort and can run late; every 30 minutes means a sermon
+    # dated today appears within half an hour of midnight Cairo time even with no push.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sermons-json
+  cancel-in-progress: false
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: regenerate
+        run: |
+          set -e
+          git config user.name "sermons-bot"
+          git config user.email "sermons-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: sermons'; then echo "skip: own commit"; exit 0; fi
+          # This job writes to main. On any other branch it builds and checks only, so a
+          # branch push can never land a commit on main.
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "not main (${GITHUB_REF}): building and checking only, no commit, no push"
+            python3 .github/build_sermons_json.py
+            python3 .github/check_sermons_feed.py
+            exit 0
+          fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 .github/build_sermons_json.py
+            if git diff --quiet -- zikr/sermons.json zikr/sermons.js && git ls-files --error-unmatch zikr/sermons.js >/dev/null 2>&1; then
+              echo "no change (attempt $attempt)"; exit 0
+            fi
+            git add zikr/sermons.json zikr/sermons.js
+            git commit -q -m "Auto: sermons"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
+      - name: check-feed
+        run: |
+          set -e
+          git fetch -q origin main && git reset -q --hard origin/main
+          python3 .github/check_sermons_feed.py

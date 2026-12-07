@@ -10,6 +10,7 @@ version: "خطبة نداء المنابر على عناصر الوزارة"
 related: "khutba-awqaf-2026-12-04-ministry-khutba.html"
 related_label: "نص خطبة وزارة الأوقاف الرسمي لنفس الجمعة"
 needs_review: true
+source: "وزارة الأوقاف المصرية"
 ---
 
 ### الخطبة الأولى

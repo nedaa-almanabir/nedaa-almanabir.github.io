@@ -1,4 +1,5 @@
 ---
+app: false
 layout: sermon
 noindex: true
 sitemap: false
