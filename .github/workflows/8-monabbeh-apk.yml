@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/8-monabbeh-apk.yml'
+  release:
+    types: [published]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,21 +18,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          mkdir -p sakina/apps/monabbeh dl
-          gh release download monabbeh-v1.0.1 --repo "$GITHUB_REPOSITORY" --pattern 'monabbeh-1.0.1.apk' --dir sakina/apps/monabbeh --clobber
-          cp sakina/apps/monabbeh/monabbeh-1.0.1.apk dl/monabbeh-1.0.1.apk
-          for v in 1.0.2 1.0.3 1.0.4; do
+          mkdir -p dl sakina/apps/monabbeh
+          tags=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName --jq '.[].tagName' | grep '^monabbeh-v' || true)
+          for t in $tags; do
+            v=${t#monabbeh-v}
             rm -rf "/tmp/m$v"
             mkdir -p "/tmp/m$v"
-            gh release download "monabbeh-v$v" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir "/tmp/m$v" --clobber
+            gh release download "$t" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir "/tmp/m$v" --clobber
             f=$(ls "/tmp/m$v"/*.apk | head -1)
             cp "$f" "dl/monabbeh-$v.apk"
           done
-          ls -l dl/monabbeh-1.0.1.apk dl/monabbeh-1.0.2.apk dl/monabbeh-1.0.3.apk dl/monabbeh-1.0.4.apk
+          ls -l dl/monabbeh-*.apk
           git config user.name "apk-bot"
           git config user.email "apk-bot@users.noreply.github.com"
-          git add dl/monabbeh-1.0.1.apk dl/monabbeh-1.0.2.apk dl/monabbeh-1.0.3.apk dl/monabbeh-1.0.4.apk
+          git add dl/
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Auto: host monabbeh apks 1.0.2-1.0.4 under dl"
+          git commit -m "Auto: host monabbeh apks under dl"
           git pull --rebase origin main
           git push origin HEAD:main
