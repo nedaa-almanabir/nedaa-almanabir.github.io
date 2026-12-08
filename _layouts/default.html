@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.layout == "sermon" %}{% assign st = page.title | remove_first: "خطبة الجمعة عن " | remove_first: "خطبة جمعة عن " | remove_first: "خطبة الجمعة" | remove_first: "خطبة " %}{% assign st = st | remove_first: ": " | remove_first: "؛ " | strip %}{% assign t = "خطبة جمعة عن " | append: st %}{% else %}{% assign t = page.title | default: site.title %}{% endif %}
-{% if page.summary %}{% assign d = page.summary %}{% elsif page.title %}{% assign d = page.title | append: " — " | append: site.description %}{% else %}{% assign d = site.description %}{% endif %}
+{% if page.description %}{% assign d = page.description %}{% elsif page.summary %}{% assign d = page.summary %}{% elsif page.title %}{% assign d = page.title | append: " — " | append: site.description %}{% else %}{% assign d = site.description %}{% endif %}
 <title>{% if page.seo_title %}{{ page.seo_title }} | {{ site.title }}{% elsif page.layout == "sermon" %}{{ t }}: نص مكتوب | {{ site.title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}نداء المنابر: مكتبة خطب الجمعة وكتب الخطب{% endif %}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow{% endif %}">
