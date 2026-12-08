@@ -331,9 +331,8 @@ jobs:
             python3 /tmp/sync_list.py
             python3 /tmp/gen.py > /tmp/new.xml
             python3 /tmp/patch_index.py
-            grep -q 'sitemap-index.xml' robots.txt || printf 'Sitemap: https://nedaa-almanabir.github.io/sitemap-index.xml\n' >> robots.txt
             printf '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://nedaa-almanabir.github.io/sitemap.xml</loc></sitemap>\n</sitemapindex>\n' > /tmp/idx.xml
-            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && grep -q 'sitemap-index.xml' robots.txt && git diff --quiet -- index.html khutba-list.json search.html; then echo "no change (attempt $attempt)"; exit 0; fi
+            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && git diff --quiet -- index.html khutba-list.json search.html; then echo "no change (attempt $attempt)"; exit 0; fi
             cp /tmp/new.xml sitemap.xml
             cp /tmp/idx.xml sitemap-index.xml
             git add sitemap.xml sitemap-index.xml robots.txt index.html khutba-list.json search.html
