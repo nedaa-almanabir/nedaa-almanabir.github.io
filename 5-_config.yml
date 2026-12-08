@@ -1,0 +1,21 @@
+title: نداء المنابر — الزقازيق
+description: نداء المنابر — مكتبة لخطب الجمعة مكتوبة ومرتبة حسب الموضوع مع بحث، وكتب خطب من الملك العام تُقرأ على الموقع.
+url: https://nedaa-almanabir.github.io
+lang: ar
+collections:
+  sermons:
+    output: true
+    permalink: /khutba-:name.html
+exclude:
+  - README.md
+include:
+  - .well-known
+defaults:
+  - scope:
+      path: "goals"
+    values:
+      sitemap: false
+  - scope:
+      path: "nedaa"
+    values:
+      sitemap: false
