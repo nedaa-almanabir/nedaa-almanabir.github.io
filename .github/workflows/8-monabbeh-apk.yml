@@ -1,0 +1,28 @@
+name: monabbeh-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/8-monabbeh-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: copy monabbeh 1.0.1 apk to the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p sakina/apps/monabbeh
+          gh release download monabbeh-v1.0.1 --repo "$GITHUB_REPOSITORY" --pattern 'monabbeh-1.0.1.apk' --dir sakina/apps/monabbeh --clobber
+          ls -l sakina/apps/monabbeh/monabbeh-1.0.1.apk
+          git config user.name "apk-bot"
+          git config user.email "apk-bot@users.noreply.github.com"
+          git add sakina/apps/monabbeh/monabbeh-1.0.1.apk
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Auto: host monabbeh 1.0.1 apk on the site"
+          git pull --rebase origin main
+          git push origin HEAD:main
