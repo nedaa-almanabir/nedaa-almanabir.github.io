@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: copy monabbeh 1.0.1 apk to the site
+      - name: copy monabbeh apks to the site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -19,11 +19,18 @@ jobs:
           mkdir -p sakina/apps/monabbeh dl
           gh release download monabbeh-v1.0.1 --repo "$GITHUB_REPOSITORY" --pattern 'monabbeh-1.0.1.apk' --dir sakina/apps/monabbeh --clobber
           cp sakina/apps/monabbeh/monabbeh-1.0.1.apk dl/monabbeh-1.0.1.apk
-          ls -l dl/monabbeh-1.0.1.apk
+          for v in 1.0.2 1.0.3 1.0.4; do
+            rm -rf "/tmp/m$v"
+            mkdir -p "/tmp/m$v"
+            gh release download "monabbeh-v$v" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir "/tmp/m$v" --clobber
+            f=$(ls "/tmp/m$v"/*.apk | head -1)
+            cp "$f" "dl/monabbeh-$v.apk"
+          done
+          ls -l dl/monabbeh-1.0.1.apk dl/monabbeh-1.0.2.apk dl/monabbeh-1.0.3.apk dl/monabbeh-1.0.4.apk
           git config user.name "apk-bot"
           git config user.email "apk-bot@users.noreply.github.com"
-          git add sakina/apps/monabbeh/monabbeh-1.0.1.apk dl/monabbeh-1.0.1.apk
+          git add dl/monabbeh-1.0.1.apk dl/monabbeh-1.0.2.apk dl/monabbeh-1.0.3.apk dl/monabbeh-1.0.4.apk
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Auto: host monabbeh 1.0.1 apk under dl too"
+          git commit -m "Auto: host monabbeh apks 1.0.2-1.0.4 under dl"
           git pull --rebase origin main
           git push origin HEAD:main
