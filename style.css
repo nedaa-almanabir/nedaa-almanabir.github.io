@@ -236,3 +236,12 @@ h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margi
 #nm-notice a{color:#1b6b52;font-weight:700}
 #nm-notice button{font:inherit;min-height:44px;padding:6px 26px;border-radius:12px;border:2px solid #e3c878;background:#1b6b52;color:#f9edc0;font-weight:700;cursor:pointer}
 @media print{#nm-notice{display:none}}
+
+/* mobile: compact, swipeable nav strip so page content starts right away */
+@media(max-width:600px){
+  .nav{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px 4px;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a,.nav .more summary{flex:0 0 auto;flex-direction:row;gap:6px;padding:8px 12px;min-height:44px;font-size:.95rem;white-space:nowrap;text-align:center;justify-content:center;border-radius:12px;background:rgba(15,77,58,.06)}
+  .nav a .ic,.nav a .ic-tw{width:1.25em;height:1.25em;margin:0}
+  .nav a[aria-current=page]{background:var(--g);color:#f6e3a1}
+}
