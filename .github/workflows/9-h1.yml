@@ -1,0 +1,77 @@
+name: h1-fix
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h1-fix
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "h1-bot"
+          git config user.email "h1-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: h1'; then echo "skip: own commit"; exit 0; fi
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          cat > /tmp/h1fix.py <<'PY'
+          import os, re
+
+          SITE_H1 = '<h1 class="title"><a href="index.html">نداء المنابر</a></h1>'
+          SITE_P = '<p class="title"><a href="index.html">نداء المنابر</a></p>'
+          CSS_MARK = '/* h1 page heading */'
+          CSS = (
+              '/* h1 page heading */\n'
+              'main>h1{font-family:"NM Amiri",serif;font-weight:700;color:var(--g);font-size:1.8rem;'
+              'line-height:1.5;margin:26px 0 8px;position:relative;padding-bottom:6px}\n'
+              'main>h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;'
+              'margin-top:6px;background:linear-gradient(90deg,var(--gold2),var(--gold))}\n'
+              '@media print{main>h1{font-size:1.35rem}}\n'
+          )
+
+          changed = 0
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.html'):
+                  continue
+              s = open(fn, encoding='utf-8').read()
+              if s.startswith('---'):
+                  continue
+              if SITE_H1 not in s:
+                  continue
+              orig = s
+              own_h1 = len(re.findall(r'<h1[ >]', s)) > 1
+              s = s.replace(SITE_H1, SITE_P, 1)
+              if not own_h1:
+                  m = re.search(r'<h2(\s[^>]*)?>(.*?)</h2>', s, re.S)
+                  if m:
+                      s = s[:m.start()] + '<h1' + (m.group(1) or '') + '>' + m.group(2) + '</h1>' + s[m.end():]
+              if s != orig:
+                  open(fn, 'w', encoding='utf-8').write(s)
+                  changed += 1
+
+          if changed and os.path.exists('style.css'):
+              css = open('style.css', encoding='utf-8').read()
+              if CSS_MARK not in css:
+                  open('style.css', 'w', encoding='utf-8').write(css + '\n' + CSS)
+          print('h1 fix: %d pages changed' % changed)
+          PY
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/h1fix.py
+            if git diff --quiet; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: h1 one per page"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
