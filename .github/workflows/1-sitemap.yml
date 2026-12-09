@@ -78,6 +78,8 @@ jobs:
               rel = rel.split('#')[0].split('?')[0]
               if any(x in u for x in DROP):
                   continue
+              if rel.lower().endswith('.pdf'):
+                  continue
               if rel.endswith('.html'):
                   cands = [rel, rel[:-5] + '.md']
                   mk = re.match(r'khutba-(.+)\.html$', rel)
@@ -138,16 +140,8 @@ jobs:
               for fn in sorted(os.listdir('_sermons')):
                   if fn.endswith('.md') and not opt_out('_sermons/' + fn):
                       allowed.add(fn[:-3])
-          if os.path.isdir('downloads'):
-              for fn in sorted(os.listdir('downloads')):
-                  stem, ext = os.path.splitext(fn)
-                  if ext.lower() != '.pdf' or stem not in allowed:
-                      continue
-                  u = base + 'downloads/' + fn
-                  if u in kept:
-                      continue
-                  kept[u] = block(u, date_for('downloads/' + fn))
-                  added += 1
+          # sermon PDFs under downloads/ are deliberately NOT advertised in the sitemap:
+          # they stay reachable and linked from their khutba pages, they are just not listed for Google.
           
           out = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -155,7 +149,7 @@ jobs:
               out.append('  ' + kept[u])
           out.append('</urlset>')
           sys.stderr.write('URLS=%d ADDED=%d\n' % (len(kept), added))
-          if len(kept) < 300:
+          if len(kept) < 250:
               sys.exit('refusing: too few urls')
           print('\n'.join(out))
           PY
