@@ -1,6 +1,5 @@
 name: h1-fix
 on:
-  push:
   workflow_dispatch:
 permissions:
   contents: write
