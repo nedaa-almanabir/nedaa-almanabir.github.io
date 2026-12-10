@@ -10,6 +10,8 @@ related: "khutba-awqaf-2026-12-11-alihmal-wattahawwur.html"
 related_label: "خطبة نداء المنابر على الموضوع نفسه"
 source: "وزارة الأوقاف المصرية - https://awkafonline.gov.eg/friday-sermon"
 builder: false
+noindex: true
+sitemap: false
 ---
 
 > نص منقول من موقع وزارة الأوقاف المصرية دون تعديل، وهو النص الرسمي لخطبة الجمعة ١١ ديسمبر ٢٠٢٦م (٢ رجب ١٤٤٨هـ). المصدر: [النص الرسمي على منصة وزارة الأوقاف المصرية](https://awkafonline.gov.eg/friday-sermon). «نداء المنابر» موقع مستقل غير تابع للوزارة.
