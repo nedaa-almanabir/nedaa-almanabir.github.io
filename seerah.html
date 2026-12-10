@@ -95,6 +95,8 @@
 <li><strong>اترك ما لم يثبت:</strong> لا تُدخل في السيرة ما مصدره الإسرائيليات أو الحكايات المتداولة.</li>
 </ul>
 <p>وابدأ بغزوة أو موقف واحد من القائمة، ثم اقرأ الحديث في أصله قبل أن تكتب.</p>
+{% assign rel = site.sermons | where: "topic", "السيرة" %}
+<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endfor %}</div>
 </main>
 
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
