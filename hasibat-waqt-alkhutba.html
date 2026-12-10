@@ -1,0 +1,138 @@
+---
+layout: default
+title: "حاسبة وقت الخطبة: كم دقيقة يأخذ نصك على المنبر؟"
+description: "أداة أصلية من نداء المنابر: تحسب زمن قراءة نص الخطبة بالكلمات ومعدل الإلقاء، وتخبرك كم كلمة تحذف أو تضيف لتصل إلى الوقت المطلوب للخطبة الأولى والثانية."
+permalink: /hasibat-waqt-alkhutba.html
+---
+<style>
+.wq{border:1px solid #c9a24b;border-radius:12px;background:#fff;padding:14px;margin:14px 0}
+.wq textarea{width:100%;min-height:190px;font:inherit;line-height:1.9;padding:10px;border:1px solid #c9a24b;border-radius:10px;box-sizing:border-box}
+.wq input[type=number]{width:90px;font:inherit;padding:6px 8px;border:1px solid #c9a24b;border-radius:8px;text-align:center}
+.wq input[type=range]{width:100%}
+.wq button{background:#1b6b52;color:#fff;border:none;font:inherit;font-weight:bold;padding:9px 22px;border-radius:22px;cursor:pointer;margin:8px 6px 0 0}
+.wq button.alt{background:#8a5a00}
+.wq .grid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.wq .box{flex:1 1 140px;border:1px solid #e2d6b8;border-radius:10px;padding:10px;text-align:center;background:#fffdf6}
+.wq .box b{display:block;font-size:1.5em;color:#1b6b52}
+.wq .box span{font-size:.85em;color:#666}
+.wq .res{margin-top:12px;padding-top:10px;border-top:1px dashed #c9a24b}
+.wq .ok{color:#1b6b52;font-weight:bold}
+.wq .warn{color:#8a1c1c;font-weight:bold}
+.wq ul{margin:6px 0 0}
+.wq .lab{display:flex;justify-content:space-between;font-size:.95em}
+@media print{.wq button,nav,footer,.btn{display:none!important}}
+</style>
+<div class="page-card">
+<h1>حاسبة وقت الخطبة</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">حصري</span></p>
+<p>أكثر ما يُفسد خطبةً جيدة أن يتجاوز صاحبها الوقت فيُقطع، أو يقصر فيُترك المنبر قبل أن يتمّ. والوقت ليس تقديرًا بالحس، بل يُقاس: عدد كلمات النص ومعدل إلقائك. هذه الحاسبة تعطيك الزمن بالدقيقة، وتخبرك كم كلمة تحذف أو تضيف لتصل إلى وقتك المحدد.</p>
+
+<div class="wq">
+<label for="wqt"><strong>١. ألصق نص الخطبة</strong></label>
+<textarea id="wqt" placeholder="ألصق النص كاملًا كما ستقوله..."></textarea>
+
+<div class="grid">
+  <div style="flex:1 1 220px">
+    <label for="wqr"><strong>معدل الإلقاء:</strong> <span id="wqrv">130</span> كلمة/دقيقة</label>
+    <input type="range" id="wqr" min="90" max="180" step="5" value="130">
+    <div class="lab"><span>متمهّل ٩٠</span><span>سريع ١٨٠</span></div>
+  </div>
+  <div style="flex:0 1 170px">
+    <label for="wqm"><strong>الوقت المتاح (دقيقة)</strong></label><br>
+    <input type="number" id="wqm" min="1" max="120" value="20">
+  </div>
+</div>
+
+<button type="button" id="wqgo">احسب الزمن</button>
+<button type="button" class="alt" id="wqrev">اعكس: كم كلمة تكفي؟</button>
+
+<div class="res" id="wqout" aria-live="polite"></div>
+</div>
+
+<h2>كيف تستخدمها قبل الجمعة</h2>
+<ul>
+  <li>احسب الزمن على النص الكامل، لا على الخطبة الأولى وحدها؛ فالخطبتان تُسمعان في مجلس واحد.</li>
+  <li>احسب مرة ثانية بعد كل حذف، حتى يصل النص إلى الوقت بلا رتوش.</li>
+  <li>زد على الزمن المحسوب دقيقة تقريبًا لكل خمس دقائق: وقفات الآية، وردّ السلام، وتنفس الإلقاء.</li>
+  <li>إن كان النص أطول من الوقت بعشر دقائق، فالمشكلة في بنية الخطبة لا في سرعة الإلقاء؛ احذف محورًا كاملًا ولا تسرّع الكلام.</li>
+</ul>
+
+<div class="note">
+<strong>ملاحظة في المعدل:</strong> معدل ١٢٠–١٤٠ كلمة في الدقيقة هو المعتاد في الخطبة العربية المرتّلة، وأقل من ذلك في مقام الوعظ والتذكير. لا تجعل الحاسبة بديلًا عن قراءة النص بصوتك مرة واحدة؛ فهي تقدير، والتجربة حكم.
+</div>
+
+<h2>أخطاء الوقت الشائعة</h2>
+<ul>
+  <li><strong>حساب الكلمات على الصفحة:</strong> النص المكتوب أطول من المسموع؛ فالقراءة الصامتة أسرع من الإلقاء بثلث تقريبًا.</li>
+  <li><strong>إسقاط المقدمة والختام من الحساب:</strong> الخطبة والدعاء والجلوس بين الخطبتين كلها من الوقت.</li>
+  <li><strong>تطويل الخطبة الثانية:</strong> جمهورها أقل استعدادًا؛ اجعلها أقصر من الأولى إلا إن كان موضوعها هو المقصود.</li>
+</ul>
+
+<p>لمزيد: <a href="alkitaba-liludhun.html">الكتابة للأذن</a> · <a href="mizan-altawazun.html">ميزان التوازن</a> · <a href="warqat-tahdir.html">ورقة التحضير</a> · <a href="mukhtabar-alkhatib.html">مختبر الخطيب</a>.</p>
+</div>
+
+<script>
+(function(){
+  var ta=document.getElementById('wqt'), rng=document.getElementById('wqr'), rv=document.getElementById('wqrv'),
+      mins=document.getElementById('wqm'), out=document.getElementById('wqout');
+
+  function words(s){
+    s=s.replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'');
+    var m=s.match(/[^\s\u060C\u061B\u061F.,!?؛:()«»"'\-–—]+/g);
+    return m?m.length:0;
+  }
+  function fmt(sec){
+    sec=Math.max(0,Math.round(sec));
+    var m=Math.floor(sec/60), s=sec%60;
+    return m+' د '+(s<10?'0':'')+s+' ث';
+  }
+  function render(html){ out.innerHTML=html; }
+
+  rng.addEventListener('input',function(){ rv.textContent=rng.value; if(ta.value.trim()) go(); });
+
+  function go(){
+    var t=ta.value.trim();
+    if(!t){ render('<p class="warn">ألصق نص الخطبة أولًا.</p>'); return; }
+    var w=words(t), rate=parseInt(rng.value,10);
+    var sec=w/rate*60;
+    var sent=(t.match(/[.!؟?؛]/g)||[]).length+1;
+    var pauses=sent*1.4;
+    var total=sec+pauses;
+    var target=parseFloat(mins.value||'0');
+    var h='<div class="grid">'+
+      '<div class="box"><b>'+w+'</b><span>كلمة</span></div>'+
+      '<div class="box"><b>'+fmt(sec)+'</b><span>زمن القراءة المتصل</span></div>'+
+      '<div class="box"><b>'+fmt(total)+'</b><span>مع وقفات الجُمل</span></div>'+
+      '<div class="box"><b>'+Math.round(total/60*10)/10+'</b><span>دقيقة تقريبًا</span></div>'+
+      '</div>';
+    if(target>0){
+      var need=Math.round(target*60*(rate/60));
+      var diff=w-need;
+      if(Math.abs(diff)<=need*0.07){
+        h+='<p class="ok">النص مناسب للوقت المتاح ('+target+' دقيقة). لا تحتاج حذفًا ولا إضافة.</p>';
+      }else if(diff>0){
+        h+='<p class="warn">أطول من الوقت المتاح بنحو '+Math.round(diff/rate*60/60*10)/10+' دقيقة. احذف ما يقارب <strong>'+diff+'</strong> كلمة، أو '+Math.round(diff/(rate)*10)/10+' دقيقة من الإلقاء.</p>';
+        h+='<ul><li>ابدأ بحذف الجملة المكررة في المعنى، ثم القصة الثانية، ثم الشواهد الزائدة على محور واحد.</li><li>لا تسرّع الإلقاء لتعويض الطول؛ السامع يسمع الاستعجال قبل أن يسمع المعنى.</li></ul>';
+      }else{
+        h+='<p class="warn">أقصر من الوقت المتاح بنحو <strong>'+Math.abs(diff)+'</strong> كلمة. أضف محورًا واحدًا بتطبيق عملي، لا حشوًا.</p>';
+      }
+    }
+    render(h);
+  }
+
+  function rev(){
+    var rate=parseInt(rng.value,10), target=parseFloat(mins.value||'0');
+    if(!(target>0)){ render('<p class="warn">أدخل الوقت المتاح بالدقائق أولًا.</p>'); return; }
+    var w=Math.round(target*60*(rate/60));
+    var first=Math.round(w*0.6), second=w-first;
+    render('<div class="grid">'+
+      '<div class="box"><b>'+w+'</b><span>كلمة لكل الخطبة</span></div>'+
+      '<div class="box"><b>'+first+'</b><span>الخطبة الأولى (٦٠٪)</span></div>'+
+      '<div class="box"><b>'+second+'</b><span>الخطبة الثانية (٤٠٪)</span></div>'+
+      '</div><p>على معدل '+rate+' كلمة في الدقيقة، وهذا يشمل وقفات الجُمل. اترك هامشًا دقيقة واحدة احتياطًا.</p>');
+  }
+
+  document.getElementById('wqgo').addEventListener('click',go);
+  document.getElementById('wqrev').addEventListener('click',rev);
+})();
+</script>
