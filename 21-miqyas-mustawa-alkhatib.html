@@ -1,0 +1,76 @@
+---
+layout: default
+title: "مقياس مستوى الخطيب"
+description: "مقياس مستوى الخطيب: ثمانية عشر سؤالًا في خمس دقائق تقيس إعدادك وخطبتك وإلقاءك، وتقترح الدروس المناسبة لمستواك. من إعداد نداء المنابر."
+permalink: /miqyas-mustawa-alkhatib.html
+---
+
+<div class="page-card">
+<h1>مقياس مستوى الخطيب</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">حصري</span></p>
+<p>ثمانية عشر سؤالا تقيس نفسك في ست مهارات: النية والعلم، الإعداد، الإلقاء، إدارة الوقت، قراءة الجمهور، والمواسم. أجب بصدق، وستحصل على مستواك وخطة ما تبدأ به من دروس الموقع وأبحاثه. التقييم ذاتي للتدريب، وليس حكما شرعيا ولا اختبارا رسميا.</p>
+<style>
+.mq{border:1px solid #c9a24b;border-radius:10px;padding:10px 12px;margin:10px 0;background:#fff}
+.mq p{margin:0 0 6px;font-weight:bold}
+.mq label{display:block;padding:5px 8px;margin:3px 0;border:1px solid #ddd;border-radius:8px;cursor:pointer;background:#fff}
+.mq input{margin-left:6px}
+.mbtn{display:inline-block;background:#8a5a00;color:#fff;border:none;font:inherit;font-weight:bold;padding:10px 28px;border-radius:24px;cursor:pointer;margin:8px 0}
+.mbar{height:10px;border-radius:6px;background:#e6e6e6;overflow:hidden;margin:4px 0 10px}
+.mbar i{display:block;height:100%;background:#8a5a00}
+.mres{border:1px solid #c9a24b;background:#fffaf0;border-radius:10px;padding:12px;margin-top:10px}
+</style>
+<div id="m-start">
+<p><strong>طريقة الإجابة:</strong> لكل سؤال اختر ما يصفك فعلا: (لا أعرفه = ٠، أعرفه نظريا = ١، أطبقه أحيانا = ٢، أطبقه دائما = ٣).</p>
+<button class="mbtn" onclick="mBegin()">ابدأ المقياس</button>
+</div>
+<div id="m-quiz" hidden></div>
+<div id="m-result" hidden></div>
+<script>
+var DOMS=["النية والعلم","إعداد الخطبة","الإلقاء والحضور","إدارة الوقت","قراءة الجمهور","المواسم والنوازل"];
+var QS=[
+["أراجع نيتي قبل كل خطبة: هل أريد نفع الناس حقا؟","أعرف أركان الخطبة وشروط صحتها المجمع عليها","لا أنقل حديثا للمنبر إلا بعد التحقق من صحته ورقمه"],
+["أختار موضوعا واحدا واضحا يناسب جمهوري ووقتي","أكتب خطبتي بهيكل كامل: افتتاحية وتمهيد وموضوع وخاتمة","أحسب كلمات مسودتي وأعرف كم دقيقة تحتاج قبل الصعود"],
+["أقرأ الخطبة بصوت مسموع قبل يوم الجمعة","أوزع صوتي: بداية هادئة ورفع تدريجي عند الفكرة المهمة","أنظر إلى المصلين ولا ألزم الورقة طوال الوقت"],
+["ألتزم بالوقت المتفق عليه مع إمام المسجد أو المأمومين","أعرف أي فقرة أحذفها إذا ضاق الوقت فجأة","أجعل الخطبة الثانية أقصر من الأولى دائما"],
+["ألاحظ انتباه الناس أثناء الخطبة وأغير إيقاعي عند الملل","أستخدم سؤالا خطابيا أو وقفة لإعادة الانتباه","أطلب رأيا صريحا بعد الخطبة وأتقبل النقد"],
+["أخطط خطب المواسم الكبرى (رمضان والعيدين والحج) قبل دخولها","أعرف صفة خطبتي العيد وخطب الاستسقاء والكسوف","أغير موضوعي بثبات وحكمة عند نازلة تمس الناس"]];
+var REC=[
+[["bahth-fadl-alilm.html","بحث فضل طلب العلم"],["dars-makanat-alkhutba.html","الدرس ١: مكانة الخطبة وشروطها"],["kayfa-takun-khatiban.html","كيف تكون خطيبًا"]],
+[["dars-ikhtiyar-almawdu.html","الدرس ٢: اختيار الموضوع وجمع المادة"],["dars-bina-alkhutba.html","الدرس ٣: بناء الخطبة"],["mukhattit-alkhutba.html","أداة مخطط الخطبة"]],
+[["dars-fann-alilqa.html","الدرس ٤: فن الإلقاء"],["kayfa-tulqi-alkhutba.html","كيف تُلقي الخطبة"],["bank-alkhawatim.html","بنك الخواتيم"]],
+[["dars-idarat-waqt-alkhutba.html","الدرس ٦: إدارة وقت الخطبة"],["mouaqqit-alminbar.html","مؤقت المنبر"],["jahhiz-khutbatak.html","جهّز خطبتك بتوزيع الوقت"]],
+[["dars-qiraat-aljumhur.html","الدرس ٧: قراءة الجمهور"],["dars-akhta-alminbar.html","الدرس ٥: أخطاء المنبر"],["atfal-fi-almasjid.html","الخطيب والأطفال في المسجد"]],
+[["dars-khutab-almawasim.html","خطب المواسم"],["dars-khutat-ramadan.html","خطة خطب رمضان"],["dars-ashhur-hurum.html","خطب الأشهر الحرم"]]];
+var answers=[];
+function mBegin(){document.getElementById("m-start").hidden=true;var h="";
+for(var d=0;d<6;d++){h+="<h2 style='margin-top:18px'>"+(d+1)+". "+DOMS[d]+"</h2>";
+for(var q=0;q<3;q++){var i=d*3+q;h+='<div class="mq"><p>'+(i+1)+") "+QS[d][q]+'</p><label><input type="radio" name="q'+i+'" value="0">لا أعرفه</label><label><input type="radio" name="q'+i+'" value="1">أعرفه نظريا</label><label><input type="radio" name="q'+i+'" value="2">أطبقه أحيانا</label><label><input type="radio" name="q'+i+'" value="3">أطبقه دائما</label></div>'}}
+h+='<button class="mbtn" onclick="mScore()">أظهر نتيجتي</button>';
+var el=document.getElementById("m-quiz");el.innerHTML=h;el.hidden=false;window.scrollTo(0,0)}
+function mScore(){answers=[];for(var i=0;i<18;i++){var r=document.querySelector("input[name=q"+i+"]:checked");if(!r){alert("أجب عن السؤال "+(i+1)+" أولا");return}answers.push(+r.value)}
+var ds=[];var tot=0;for(var d2=0;d2<6;d2++){var s=answers[d2*3]+answers[d2*3+1]+answers[d2*3+2];ds.push(s);tot+=s}
+var lvl,plan;
+if(tot<22){lvl="مبتدئ على أول الطريق";plan="ابدأ من قسم <a href='tareeq-ila-alminbar.html'>كيف تكون خطيبًا</a> واتبع <a href='khittat-i3dad-alkhatib.html'>خطة الستة أشهر</a> من الشهر الأول، وركّز على مهارتيك الأضعف أدناه."}
+else if(tot<40){lvl="ممارس يبني أدواته";plan="أنت تخطب أو تستعد بجدية. عالج مهاراتك الأضعف بالدروس المقترحة أدناه، وأكمل <a href='dawrat-alkhatib.html'>دورات الخطيب</a>."}
+else{lvl="متمكن بإذن الله";plan="أدواتك مكتملة تقريبا. اتجه للعمق: <a href='dawrat-alkhatib.html'>الدورة الثانية للمواسم</a>، ثم <a href='dars-sinaat-alkhutba.html'>الدورة الثالثة: الخطيب المحترف</a> و<a href='abahath-namuzaj.html'>نماذج الأبحاث</a>، وأعد المقياس كل شهرين."}
+var h='<div class="mres"><h2 style="margin-top:0">نتيجتك: '+tot+" من ٥٤ — "+lvl+"</h2><p>"+plan+"</p>";
+var order=ds.map(function(s,i){return[s,i]}).sort(function(a,b){return a[0]-b[0]});
+h+="<h3>تفصيل المهارات</h3>";
+for(var k=0;k<6;k++){var di=order[k][1],sv=order[k][0];h+="<p style='margin:6px 0 2px'><strong>"+DOMS[di]+":</strong> "+sv+' من ٩</p><div class="mbar"><i style="width:'+Math.round(sv/9*100)+'%"></i></div>';
+if(sv<=5){h+="<p>ابدأ هنا: ";for(var j=0;j<REC[di].length;j++){h+=(j?" · ":"")+"<a href='"+REC[di][j][0]+"'>"+REC[di][j][1]+"</a>"}h+="</p>"}}
+h+='<p style="margin-top:12px"><a href="tareeq-ila-alminbar.html">قسم كيف تكون خطيبًا</a> · <a href="dawrat-alkhatib.html">دورات الخطيب</a> · <a href="khateeb.html">دليل الخطيب</a></p></div>';
+var el2=document.getElementById("m-result");el2.innerHTML=h;el2.hidden=false;el2.scrollIntoView({behavior:"smooth"})}
+</script>
+
+<div style="background:#f3f8f4;border:1px solid #c9a24b;border-radius:10px;padding:12px;margin-top:14px"><strong>اقرأ أيضًا:</strong> <a href="tareeq-ila-alminbar.html">قسم كيف تكون خطيبًا</a> · <a href="khittat-i3dad-alkhatib.html">خطة الستة أشهر</a> · <a href="ikhtabir-maelumatak.html">اختبر معلوماتك</a> · <a href="dawrat-alkhatib.html">دورات الخطيب</a></div>
+<p style="text-align:center;opacity:.85;font-size:.95em;margin-top:24px;border-top:1px dashed #c9a227;padding-top:12px">جميع الحقوق محفوظة لموقع <strong>نداء المنابر</strong> © — محتوى حصري من إعداد فريق الموقع: متاح للقراءة والتعلم والدراسة والاستشهاد مع ذكر المصدر، ولا يجوز نسخه أو إعادة نشره في مواقع أو منصات أخرى دون إذن.</p>
+<h2>كيف تستخدم المقياس</h2>
+<p>المقياس لا يحكم على خطيب، بل يرسم له خريطة: أين هو قوي وأين ينقصه عمل. أجب على البنود بصدق على خطبة ألقيتها فعلًا لا على خطبة تتمنى إلقاءها، فالغرض تشخيص لا تقييم.</p>
+<p>بعد النتيجة، لا تُصلح كل شيء في وقت واحد: اختر أضعف بندين فقط، واعمل عليهما في الخطبة القادمة. من يحاول إصلاح عشرة عيوب في خطبة واحدة ينتهي إلى خطبة متكلفة لا عيب فيها ولا روح.</p>
+<p>وأعد القياس كل شهر أو كل خطبتين، وسجّل النتيجة عندك، فالتقدم يُرى في المقارنة لا في الدرجة. المقياس أداة صاحبها وحده، ولا يصح أن يُستخدم للحكم على خطيب آخر أو لمقارنة الناس بعضهم ببعض.</p>
+</div>
+<h2>كيف تقرأ نتيجتك؟</h2>
+<p>النتيجة ليست شهادة ولا حكمًا على خطابتك، بل خريطة تبدأ منها. فإن كان ضعفك في الإعداد، فابدأ بورقة تحضير الخطبة قبل أن تقرأ درسًا في الإلقاء. وإن كان في إدارة الوقت، فقِس خطبتك بمؤقت المنبر مرتين. فالإصلاح يبدأ من أضعف مهارة لا من أقواها.</p>
+<h2>لماذا ست مهارات؟</h2>
+<p>لأن الخطبة عمل مركّب: نية وعلم، ثم إعداد، ثم إلقاء، ثم وقت، ثم معرفة بالجمهور، ثم مواسم. والخطيب الذي يجيد الإلقاء ويُهمل الإعداد يُسمع صوته ولا يُفهم كلامه. والذي يُحسن الإعداد ولا يعرف جمهوره يخطب في الناس الذين في ذهنه لا الذين أمامه.</p>
+<p>وأعد المقياس بعد شهرين، فالمقارنة بين نتيجتين أنفع من رقم واحد.</p>

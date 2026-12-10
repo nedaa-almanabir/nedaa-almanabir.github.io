@@ -1,0 +1,110 @@
+---
+layout: default
+title: "رادار التكرار: افحص خطبتك قبل المنبر"
+description: "أداة أصلية من نداء المنابر: ألصق نص خطبتك فيكشف لك الكلمات المكررة والجمل المتشابهة والجمل الطويلة وكلمات الحشو وزمن الإلقاء، ويقترح إصلاحًا محددًا لكل مشكلة قبل أن تصعد المنبر."
+permalink: /radar-alkhutba.html
+---
+<style>
+.rd{border:1px solid #c9a24b;border-radius:12px;background:#fff;padding:14px;margin:14px 0}
+.rd textarea{width:100%;min-height:220px;font:inherit;line-height:1.9;padding:10px;border:1px solid #c9a24b;border-radius:10px;box-sizing:border-box}
+.rd button{background:#1b6b52;color:#fff;border:none;font:inherit;font-weight:bold;padding:9px 24px;border-radius:22px;cursor:pointer;margin:8px 6px 0 0}
+.rd button.g{background:#fff;color:#1b6b52;border:2px solid #1b6b52}
+.rd .num{display:inline-block;min-width:110px;background:#f9edc0;border:1px solid #c9a24b;border-radius:8px;padding:4px 10px;margin:3px 4px 3px 0}
+.rd table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95em}
+.rd th,.rd td{border-bottom:1px solid #e3dcc3;padding:6px 8px;text-align:right;vertical-align:top}
+.rd th{background:#f7f3e6}
+.rd .bad{color:#8a1c1c;font-weight:bold}
+.rd .ok{color:#1b6b52;font-weight:bold}
+.rd h3{margin:14px 0 6px}
+.rd .hint{font-size:.92em;color:#5a5344}
+@media print{.rd button,nav,footer,.btn{display:none!important}}
+</style>
+<div class="page-card">
+<h1>رادار التكرار</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">حصري</span></p>
+<p>أغلب ما يُضعف الخطبة ليس ضعف العلم، بل تكرار لا يشعر به الخطيب: كلمة تعود كل سطرين، جملة تعيد نفسها بصياغة قريبة، فقرة طويلة لا يعرف السامع أين تنتهي، وحشو يملأ الفراغ. هذه الأداة تقرأ نصك كما يسمعه المصلون لا كما تكتبه أنت، وتضع يدك على موضع الخلل بالضبط.</p>
+<p class="note">كل شيء يجري داخل متصفحك: لا يُرسل نصك إلى أي خادم، ولا يُحفظ عندنا. إن أغلقت الصفحة انتهى كل شيء.</p>
+
+<div class="rd">
+<label for="rt"><strong>ألصق نص الخطبة هنا</strong></label>
+<textarea id="rt" placeholder="اكتب أو ألصق نص الخطبة كاملًا..."></textarea>
+<div>
+<button onclick="rdRun()">افحص النص</button>
+<button class="g" onclick="document.getElementById('rt').value='';document.getElementById('rdout').innerHTML=''">مسح</button>
+<button class="g" onclick="window.print()">طباعة التقرير</button>
+</div>
+<p class="hint">نصيحة: ألصق المسودة كما كتبتها، من غير تنقيح، حتى يكشف الرادار عاداتك الحقيقية.</p>
+</div>
+
+<div id="rdout"></div>
+
+<h2>لماذا هذه الأرقام؟</h2>
+<ul>
+<li><strong>سرعة الإلقاء:</strong> الخطيب المنبري يمشي عادة بين ١٢٠ و١٤٠ كلمة في الدقيقة. الحساب هنا على ١٣٥ كلمة، ويقل الرقم إذا كانت الجمل قصيرة وكثيرة الوقفات.</li>
+<li><strong>التكرار الطبيعي:</strong> بعض التكرار مقصود للتوكيد، وحدّه المقبول أن تتكرر الكلمة المفتاحية ثلاث أو أربع مرات في خطبة كاملة. ما زاد على ذلك صار حشوًا إلا إذا كان لفظًا جامعًا مثل «الله».</li>
+<li><strong>الجمل المتشابهة:</strong> تُقاس بمقارنة كلمات الجملتين بعد حذف أدوات الربط؛ التشابه فوق ٦٠٪ يعني أن السامع يظن أنه سمع الجملة نفسها مرتين.</li>
+<li><strong>الاستشهاد:</strong> الرادار لا يتحقق من صحة النص، لكنه ينبهك إلى اقتباس بلا مصدر مكتوب بجانبه، وهذا أول أسباب الخطأ في النقل.</li>
+</ul>
+<p>للتحقق من الحديث قبل المنبر: <a href="hadith-search.html">البحث في الحديث</a> · <a href="manhaj-almawqi.html">منهجنا في التحقق</a>. ولمعرفة سرعتك الحقيقية بصوتك: <a href="mizan-aliqa.html">ميزان الإلقاء</a>.</p>
+</div>
+<script>
+var STOP="من في على إلى عن أن إن كان كانت هذا هذه ذلك تلك ما لا لم لن قد ثم أو و ف ب ل ك هو هي هم نحن أنت أنا الذي التي الذين لكن بل حتى بين بعد قبل كل بعض غير سوى عند مع كما إذا إذ لو لولا كيف أين متى لماذا هل نعم يا أيها أي كذلك أيضا هناك هنا عليه عليها منه منها فيه فيها به بها له لها ولا وما ومن وأن فإن وإن وقد وكان ولم فلن سوف الآن جدا فقط أيضا أنّه إنّه وهو وهي ومنه منها التي الذي ذلك هؤلاء أولئك عليه إليك إلينا بها بهم لك لكم لنا";
+var FILL=["كما تعلمون","كما نعلم جميعا","كما تعلمون جميعا","في الحقيقة","في الواقع","بطبيعة الحال","لا شك ولا ريب","مما لا شك فيه","ولا يخفى على أحد","ولا يخفى عليكم","بلا شك","بالطبع","طبعا","إن صح التعبير","على ما أظن","في اعتقادي","وهكذا دواليك","إلى آخره","وغير ذلك","وما إلى ذلك","نقول وبالله التوفيق","وبعد فهذا"];
+function rdNorm(s){return s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^\u0621-\u064Aa-zA-Z0-9\s]/g," ").replace(/\s+/g," ").trim().toLowerCase();}
+function rdSentences(t){
+  return t.split(/(?<=[.؟!؛:])\s+|\n+/).map(function(x){return x.trim();}).filter(function(x){return x.replace(/\s/g,"").length>15;});
+}
+function rdRun(){
+  var raw=document.getElementById('rt').value||"";
+  var out=document.getElementById('rdout');
+  if(rdNorm(raw).length<120){out.innerHTML='<div class="rd"><p class="bad">النص قصير جدًا للتحليل. ألصق خطبة كاملة أو مسودة كبيرة (١٢٠ كلمة على الأقل).</p></div>';return;}
+  var norm=rdNorm(raw);
+  var words=norm.split(" ").filter(function(w){return w.length>1;});
+  var total=words.length;
+  var stop=STOP.split(" "), fs={};
+  words.forEach(function(w){if(stop.indexOf(w)<0&&w.length>2)fs[w]=(fs[w]||0)+1;});
+  var rep=Object.keys(fs).map(function(k){return [k,fs[k]];}).filter(function(p){return p[1]>=4;}).sort(function(a,b){return b[1]-a[1];}).slice(0,12);
+  // sentences
+  var sents=rdSentences(raw);
+  var seen={},dupS=[];
+  sents.forEach(function(s){var n=rdNorm(s);if(seen[n]){dupS.push(s);}else{seen[n]=1;}});
+  var normSets=sents.map(function(s){var n=rdNorm(s);return {s:s,w:n.split(" ").filter(function(x){return stop.indexOf(x)<0&&x.length>1;})};});
+  var near=[];
+  for(var i=0;i<normSets.length;i++){for(var j=i+1;j<normSets.length;j++){var A=normSets[i].w,B=normSets[j].w;if(A.length<4||B.length<4)continue;var sb={},inter=0;A.forEach(function(w){sb[w]=1;});B.forEach(function(w){if(sb[w])inter++;});var uni=A.length+B.length-inter;var jac=uni?inter/uni:0;if(jac>=0.6)near.push([jac,normSets[i].s,normSets[j].s]);}}
+  near.sort(function(a,b){return b[0]-a[0];});
+  var longS=sents.filter(function(s){return s.split(/\s+/).length>28;});
+  var fillHits=[];
+  FILL.forEach(function(f){var c=(raw.split(f).length-1);if(c>0)fillHits.push([f,c]);});
+  var quotes=(raw.match(/[«"]([^»"]{8,})[»"]/g)||[]);
+  var citeWords=["سورة","رواه","البخاري","مسلم","أبو داود","الترمذي","النسائي","ابن ماجه","أحمد","صحيح","سنن","تخريج","رقم"];
+  var unsourced=quotes.filter(function(q){var idx=raw.indexOf(q);var win=raw.slice(Math.max(0,idx-120),idx+q.length+120);return !citeWords.some(function(c){return win.indexOf(c)>=0;});});
+  var mins=Math.round(total/135*10)/10;
+  var score=Math.min(100,Math.round(rep.length*4+dupS.length*10+near.length*7+longS.length*4+fillHits.length*5+unsourced.length*8));
+  var grade=score<15?'نص نظيف: لا مشاكل تكرار تُذكر':score<35?'مقبول: فيه نقاط تحتاج مراجعة سريعة':score<60?'متوسط: التكرار سيُشعر السامع بالإعادة':'مرتفع: النص يحتاج إعادة صياغة قبل المنبر';
+  var html='<div class="rd"><h2>النتيجة</h2>';
+  html+='<p><span class="num">كلمات النص: '+total+'</span><span class="num">جُمل: '+sents.length+'</span><span class="num">زمن الإلقاء: '+mins+' دقيقة</span><span class="num">درجة التكرار: '+score+'/100</span></p>';
+  html+='<p><strong>الحكم:</strong> '+grade+'</p>';
+  if(rep.length){html+='<h3>كلمات تعود كثيرًا</h3><table><tr><th>الكلمة</th><th>مرات</th><th>ما تفعله بالسامع</th></tr>';rep.forEach(function(p){var advice=p[1]>=8?'تكرار عالٍ: احذف بعضها أو استبدلها بضمير أو مرادف':p[1]>=6?'ملحوظ: راجع مواضعها وابقِ أقواها':'طبيعي إن كانت كلمة مفتاحية';html+='<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+advice+'</td></tr>';});html+='</table>';}else{html+='<p class="ok">لا كلمات مكررة بشكل ملفت.</p>';}
+  if(dupS.length){html+='<h3>جمل مكررة حرفيًا ('+dupS.length+')</h3><ul>';dupS.slice(0,8).forEach(function(s){html+='<li>'+s+'</li>';});html+='</ul><p class="hint">احذف الثانية أو أعد صياغتها لتضيف معنى جديدًا.</p>';}
+  if(near.length){html+='<h3>جمل متشابهة ('+near.length+')</h3><table><tr><th>التشابه</th><th>الجملة الأولى</th><th>الجملة الثانية</th></tr>';near.slice(0,6).forEach(function(n){html+='<tr><td>'+Math.round(n[0]*100)+'٪</td><td>'+n[1]+'</td><td>'+n[2]+'</td></tr>';});html+='</table>';}
+  if(longS.length){html+='<h3>جمل طويلة تحتاج وقفة ('+longS.length+')</h3><ul>';longS.slice(0,6).forEach(function(s){html+='<li>'+s.slice(0,220)+' <span class="hint">('+s.split(/\s+/).length+' كلمة)</span></li>';});html+='</ul><p class="hint">اقطع الجملة الطويلة عند المعنى الأول، واجعل بعدها وقفة.</p>';}
+  if(fillHits.length){html+='<h3>كلمات حشو</h3><ul>';fillHits.forEach(function(f){html+='<li>«'+f[0]+'» ×'+f[1]+'</li>';});html+='</ul><p class="hint">كل حشو محذوف يعطيك ثواني تنفعك في فكرة حقيقية.</p>';}
+  if(quotes.length){html+='<h3>الاقتباسات</h3><p>وجدت '+quotes.length+' اقتباسًا بين علامتي تنصيص، منها '+unsourced.length+' بلا إشارة مصدر قريبة.</p>';if(unsourced.length){html+='<ul>';unsourced.slice(0,6).forEach(function(q){html+='<li>'+q.slice(0,160)+'</li>';});html+='</ul>';}}
+  html+='<h3>خطة إصلاح في ثلاث خطوات</h3><ol>';
+  if(rep.length||fillHits.length)html+='<li>احذف نصف الحشو، وابدأ بالكلمات الأعلى تكرارًا: '+(rep[0]?('«'+rep[0][0]+'»'):'—')+'.</li>';else html+='<li>لا حشو ظاهر، انتقل للنقطة التالية.</li>';
+  if(near.length||dupS.length)html+='<li>اعد كتابة الجمل المتشابهة: احتفظ بأقواها واحذف الباقي.</li>';else html+='<li>لا تكرار جُملي، جيد.</li>';
+  if(longS.length)html+='<li>اقطع '+(longS.length)+' جملة طويلة إلى جملتين، وضع وقفة بعد كل قطعة.</li>';else html+='<li>طول الجمل مناسب.</li>';
+  html+='</ol></div>';
+  out.innerHTML=html;
+  out.scrollIntoView({behavior:'smooth'});
+}
+</script>
+<h2>ماذا يفعل الرادار بنصك؟</h2>
+<p>يكشف الكلمات المكررة، والجمل المتشابهة، والجمل الطويلة، وكلمات الحشو، ثم يقدّر زمن الإلقاء. والهدف ليس أن يكون النص بلا تكرار، فالتكرار أحيانًا مقصود لتثبيت فكرة، بل أن تعرف أنك تكرر. فالتكرار الذي لا تشعر به هو الذي يُتعب السامع.</p>
+<h2>كيف تُصلح ما يجده؟</h2>
+<ul>
+<li><strong>كلمة تعود كل سطرين:</strong> استبدلها بمرادف مرة، واحذفها مرة، ولا تكررها في الجملة الواحدة.</li>
+<li><strong>جملتان متشابهتان:</strong> احتفظ بالأقوى واحذف الأخرى، فالسامع لا يحتمل الفكرة مرتين.</li>
+<li><strong>جملة طويلة:</strong> اقطعها عند المعنى، فالنفس يحتاج موضعًا يقف فيه.</li>
+<li><strong>حشو:</strong> كل كلمة لا تضيف معنًى تحذفها، فيقصر الوقت ويصفو المعنى.</li>
+</ul>

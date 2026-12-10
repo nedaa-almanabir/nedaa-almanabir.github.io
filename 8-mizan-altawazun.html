@@ -1,0 +1,99 @@
+---
+layout: default
+title: "ميزان التوازن: هل خطبتك كلها وعظ بلا تطبيق؟"
+description: "أداة أصلية من نداء المنابر: تحلل نص خطبتك إلى نسب — شاهد قرآني، حديث، قصة، تطبيق، ووعظ مباشر — وتريك أين اختل التوازن قبل أن يصعد النص المنبر."
+permalink: /mizan-altawazun.html
+---
+<style>
+.mz{border:1px solid #c9a24b;border-radius:12px;background:#fff;padding:14px;margin:14px 0}
+.mz textarea{width:100%;min-height:200px;font:inherit;line-height:1.9;padding:10px;border:1px solid #c9a24b;border-radius:10px;box-sizing:border-box}
+.mz button{background:#1b6b52;color:#fff;border:none;font:inherit;font-weight:bold;padding:9px 24px;border-radius:22px;cursor:pointer;margin:8px 6px 0 0}
+.mz .row{margin:10px 0}
+.mz .lab{display:flex;justify-content:space-between;font-size:.95em;margin-bottom:4px}
+.mz .bar{height:14px;background:#eee;border-radius:7px;overflow:hidden}
+.mz .bar i{display:block;height:100%}
+.mz .ok{color:#1b6b52;font-weight:bold}
+.mz .warn{color:#8a1c1c;font-weight:bold}
+.mz ul{margin:6px 0 0}
+@media print{.mz button,nav,footer,.btn{display:none!important}}
+</style>
+<div class="page-card">
+<h1>ميزان التوازن</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">حصري</span></p>
+<p>خطبة تُسمع ولا تُعمل غالبًا ليست ضعيفة العلم، بل مختلة التوازن: وعظ متصل بلا شاهد، أو شواهد بلا تطبيق، أو قصص تملأ الوقت ولا تترك أثرًا. هذه الأداة تقرأ نصك وتقسمه على خمسة مكوّنات، وترسم لك نسبها، وتخبرك أين الخلل.</p>
+<div class="mz">
+<label for="mzt"><strong>ألصق نص الخطبة</strong></label>
+<textarea id="mzt" placeholder="ألصق النص كاملًا..."></textarea>
+<div><button onclick="mzRun()">زن النص</button><button onclick="document.getElementById('mzt').value='';document.getElementById('mzo').innerHTML=''">مسح</button><button onclick="window.print()">طباعة</button></div>
+<p class="hint">التحليل داخل متصفحك، ولا يُرسل النص لأي مكان.</p>
+</div>
+<div id="mzo"></div>
+<h2>المدد التي يعمل بها الخطيب</h2>
+<ul>
+<li><strong>شاهد واحد لكل فكرة:</strong> آية أو حديث، لا أكثر؛ وتكرار الشاهد يُضعف الأول.</li>
+<li><strong>التطبيق لا يقل عن سُدس الخطبة:</strong> خطبة بلا تطبيق رسالة بلا عنوان.</li>
+<li><strong>الوعظ المباشر لا يزيد على ثلث النص:</strong> إن زاد صار خطبة توبيخ، فيُغلق السامع.</li>
+<li><strong>القصة بقدر ما تُفهم:</strong> مشهد واحد وحوار واحد، لا سرد تاريخي.</li>
+</ul>
+<h2>مثال عملي: كيف تقرأ النتيجة؟</h2>
+<p>الصق نص خطبتك في المربع، ثم اقرأ النسب. فإن غلب الوعظ بلا شاهد، فأنت تُطالب الناس بما لم تُقِم عليه دليلًا، فزد آية أو حديثًا واحدًا لكل فكرة. وإن غلب الشاهد بلا تطبيق، فخطبتك درس تفسير لا خطبة جمعة، فاختم كل محور بسطرين: ما يفعله السامع غدًا.</p>
+<p>ولا تُصلح الخلل بزيادة كلام. لو كان التطبيق يستحق سُدس الخطبة، فاحذف من الوعظ ما لا يخدم الفكرة، ولا تُطِل الخطبة لتحقيق النسبة.</p>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li><strong>تعديل النص ليرضي الأداة:</strong> الأداة تنبّه، وأنت تحكم.</li>
+<li><strong>اعتبار النسبة حكمًا شرعيًا:</strong> هي مقياس بلاغي لا فتوى.</li>
+<li><strong>قياس خطبة قديمة لا تعرف نصها:</strong> ابدأ بالنص الذي ستلقيه فعلًا.</li>
+</ul>
+<p>وإن جاءت النتيجة متوازنة، فاقرأ النص مرة أخيرة بعين السامع: أين تملّ؟ وأين تحتاج مثالًا؟ الأداة لا تسمع، وأنت تسمع.</p>
+<h2>ماذا تفعل بعد القراءة؟</h2>
+<p>اختر موضعًا واحدًا للإصلاح في كل مرة: إن كان التطبيق ضعيفًا فلا تُصلح الشواهد، وإن كان الشاهد قليلًا فلا تُطِل المقدمة. فالإصلاح المتفرق يُتعبك ولا يُرى، والإصلاح الواحد يُرى في الخطبة القادمة. واحفظ نتيجة كل خطبة في ورقة، فتعرف بعد شهرين هل تحسن نصك أم عاد إلى ما كان عليه. وأدوات الموقع مكمّلة لبعضها: الوزن هنا، والاستشهاد في مقياس آخر، والتكرار في رادار الخطبة.</p>
+<p class="note">الأداة تصنّف الجمل بمؤشرات لفظية، فهي تقدير لا حكم؛ اقرأ النتيجة كإشارة تنبيه ثم احكم بنفسك.</p>
+<p>أدوات مكمّلة: <a href="radar-alkhutba.html">رادار التكرار</a> · <a href="miqyas-alistishhad.html">مقياس الاستشهاد</a> · <a href="warqat-tahdir.html">ورقة التحضير</a> · <a href="mukhtabar-alkhatib.html">مختبر الخطيب</a>.</p>
+</div>
+<script>
+var CUES={
+ quran:["سورة","قال تعالى","قال الله","كتاب الله","الآية"],
+ hadith:["قال رسول","رسول الله","النبي","صلى الله عليه وسلم","رواه","أخرجه","البخاري","مسلم","صحيح","الترمذي"],
+ story:["كان","ذات يوم","يحكى","حكى","قصة","موقف","خرج","جاء رجل","دخل","رأى"],
+ apply:["افعل","اجتنب","احرص","ابدأ","اجعل","احذر","حاسب","احفظ","اترك","التزم","جرّب","ابدأ اليوم"],
+ warn:["اتقوا","اعلموا","أيها","يا معشر","إن الله","فاعلم","فاتقوا","عباد الله","انتبهوا"]
+};
+var LABEL={quran:"شاهد قرآني",hadith:"حديث",story:"قصة أو موقف",apply:"تطبيق عملي",warn:"وعظ مباشر",other:"شرح وتحليل"};
+var COLOR={quran:"#1b6b52",hadith:"#8a5a00",story:"#3a6ea5",apply:"#7a1f5c",warn:"#8a1c1c",other:"#8f8f8f"};
+function mzRun(){
+  var raw=document.getElementById('mzt').value||'';
+  var out=document.getElementById('mzo');
+  if(raw.replace(/\s/g,'').length<150){out.innerHTML='<div class="mz"><p class="warn">النص قصير جدًا. ألصق خطبة كاملة.</p></div>';return;}
+  var sents=raw.split(/(?<=[.؟!؛:])\s+|\n+/).map(function(s){return s.trim();}).filter(function(s){return s.length>10;});
+  var counts={quran:0,hadith:0,story:0,apply:0,warn:0,other:0};
+  sents.forEach(function(s){
+    var hit=null;
+    ["hadith","quran","story","apply","warn"].some(function(k){
+      if(CUES[k].some(function(c){return s.indexOf(c)>=0;})){hit=k;return true;}
+      return false;
+    });
+    counts[hit||'other']++;
+  });
+  var tot=sents.length;
+  var h='<div class="mz"><h2>النتيجة</h2><p>عدد الجمل: '+tot+'</p>';
+  ["quran","hadith","story","apply","warn","other"].forEach(function(k){
+    var pct=Math.round(counts[k]/tot*100);
+    h+='<div class="row"><div class="lab"><span>'+LABEL[k]+'</span><span>'+counts[k]+' جملة · '+pct+'٪</span></div><div class="bar"><i style="width:'+pct+'%;background:'+COLOR[k]+'"></i></div></div>';
+  });
+  var notes=[];
+  if(counts.quran===0&&counts.hadith===0)notes.push(['warn','لا شاهد قرآني ولا حديث: الخطبة بلا دليل مكتوب.']);
+  else if(counts.quran===0||counts.hadith===0)notes.push(['warn','شاهد واحد من النوعين غائب: احرص على آية وحديث صحيح لكل محور.']);
+  else notes.push(['ok','فيها شاهد قرآني وحديث، وهذا أصل جيد.']);
+  var ap=counts.apply/tot*100;
+  if(ap<10)notes.push(['warn','التطبيق '+Math.round(ap)+'٪ فقط: أضف خطوات عملية محددة يبدأ بها السامع.']);
+  else notes.push(['ok','نسبة التطبيق مقبولة ('+Math.round(ap)+'٪).']);
+  var wn=counts.warn/tot*100;
+  if(wn>35)notes.push(['warn','الوعظ المباشر '+Math.round(wn)+'٪: خفّف التوجيه المباشر واستبدله بالمعنى والقصة.']);
+  if(counts.story/tot*100>30)notes.push(['warn','القصص أكثر من ثلث النص: اختر قصة واحدة واحذف الباقي.']);
+  if(counts.other/tot*100<10)notes.push(['warn','لا يوجد شرح وتحليل تقريبًا: الخطبة كلها نقل وتوجيه بلا تفسير.']);
+  h+='<h3>ما يُصلح</h3><ul>';
+  notes.forEach(function(n){h+='<li class="'+n[0]+'">'+n[1]+'</li>';});
+  h+='</ul></div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth'});
+}
+</script>
