@@ -1,0 +1,74 @@
+---
+layout: default
+title: "مقياس الاستشهاد: هل كل اقتباس في خطبتك له مصدر؟"
+description: "أداة أصلية من نداء المنابر: تفحص نص خطبتك وتضع علامة على كل اقتباس بلا مصدر مكتوب بجانبه، وتذكّرك بقواعد التخريج قبل المنبر، حتى لا تنقل حديثًا أو آية على غير بيّنة."
+permalink: /miqyas-alistishhad.html
+---
+<style>
+.ic{border:1px solid #c9a24b;border-radius:12px;background:#fff;padding:14px;margin:14px 0}
+.ic textarea{width:100%;min-height:200px;font:inherit;line-height:1.9;padding:10px;border:1px solid #c9a24b;border-radius:10px;box-sizing:border-box}
+.ic button{background:#1b6b52;color:#fff;border:none;font:inherit;font-weight:bold;padding:9px 24px;border-radius:22px;cursor:pointer;margin:8px 6px 0 0}
+.ic button.g{background:#fff;color:#1b6b52;border:2px solid #1b6b52}
+.ic table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95em}
+.ic th,.ic td{border-bottom:1px solid #e3dcc3;padding:6px 8px;text-align:right;vertical-align:top}
+.ic th{background:#f7f3e6}
+.ic .bad{color:#8a1c1c;font-weight:bold}
+.ic .ok{color:#1b6b52;font-weight:bold}
+.ic label.ck{display:block;padding:6px 0;cursor:pointer}
+@media print{.ic button,nav,footer,.btn{display:none!important}}
+</style>
+<div class="page-card">
+<h1>مقياس الاستشهاد</h1>
+<p><span style="background:#8a5a00;color:#fff;padding:4px 14px;border-radius:20px;font-weight:bold">حصري</span></p>
+<p>الخطيب يُسأل عن كل كلمة يقولها، وأشدّ ما يُسأل عنه نصٌّ ينسبه إلى الله أو إلى رسوله ﷺ بلا مصدر. هذه الأداة لا تحكم على صحة النص، لكنها تكشف لك شيئًا واحدًا مهمًا: أي اقتباس في خطبتك لم تكتب بجانبه مصدره. ما لا تجد له مصدرًا وأنت وحدك في بيتك، لن تجده وأنت على المنبر.</p>
+<div class="ic">
+<label for="ict"><strong>ألصق نص الخطبة</strong></label>
+<textarea id="ict" placeholder="اكتب أو ألصق النص..."></textarea>
+<div><button onclick="icRun()">افحص الاقتباسات</button><button class="g" onclick="document.getElementById('ict').value='';document.getElementById('icout').innerHTML=''">مسح</button><button class="g" onclick="window.print()">طباعة</button></div>
+<p class="hint">الأداة تفحص النص كله داخل متصفحك، ولا يُرسل شيء إلى أي مكان.</p>
+</div>
+<div id="icout"></div>
+
+<h2>خمس قواعد قبل أن تنسب شيئًا</h2>
+<ol>
+<li><strong>الآية:</strong> تُكتب بنص المصحف، ويُذكر اسم السورة ورقم الآية عند أول ذكر لها في الخطبة.</li>
+<li><strong>الحديث:</strong> لا يُنسب إلى النبي ﷺ إلا بعد معرفة من أخرجه وحكم المحدثين عليه، ويُذكر الكتاب ورقم الحديث في مسودتك وإن لم تُسمعه للناس.</li>
+<li><strong>الحديث المشهور على الألسنة:</strong> كونه مشهورًا لا يعني صحته. ابحث عنه قبل أن تبنيه على المنبر.</li>
+<li><strong>الأثر عن الصحابة:</strong> يُنسب لقائله لا للنبي ﷺ، ويُذكر من خرّجه إن أمكن.</li>
+<li><strong>الكلام في العلم:</strong> إذا لم تجد مصدرًا لمسألة، فإما تحذفها، أو تقولها بصيغة التمريض: «ويُذكر عن أهل العلم» دون جزم.</li>
+</ol>
+<p>أدوات تعينك: <a href="hadith-search.html">البحث في الحديث</a> · <a href="fihris-ayat-ahadith.html">فهرس الآيات والأحاديث</a> · <a href="manhaj-almawqi.html">منهج الموقع في التحقق</a> · <a href="ahadith-dayifa-lilkhateeb.html">أحاديث مشهورة لا تصح</a>.</p>
+</div>
+<script>
+var MARK=["سورة","آية","رواه","أخرجه","البخاري","مسلم","أبو داود","الترمذي","النسائي","ابن ماجه","أحمد","مالك","صحيح","سنن","مسند","تخريج","رقم","متفق عليه","القرطبي","ابن كثير","الطبري"];
+function icRun(){
+  var raw=document.getElementById('ict').value||'';
+  var out=document.getElementById('icout');
+  if(raw.replace(/\s/g,'').length<80){out.innerHTML='<div class="ic"><p class="bad">النص قصير جدًا. ألصق خطبة أو مقطعًا فيه اقتباسات.</p></div>';return;}
+  var quotes=[];var re=/[«"]([^»"]{8,300})[»"]/g,m;
+  while((m=re.exec(raw))!==null){quotes.push({q:m[1].trim(),i:m.index});}
+  var rows=quotes.map(function(o){
+    var win=raw.slice(Math.max(0,o.i-180),o.i+o.q.length+180);
+    var found=MARK.filter(function(k){return win.indexOf(k)>=0;});
+    return {q:o.q,src:found.length?found.slice(0,3).join('، '):'',ok:found.length>0};
+  });
+  // verses quoted without guillemets: lines starting with و or إن and containing typical quranic rhythm are not detectable reliably; skip and say so.
+  var okN=rows.filter(function(r){return r.ok;}).length;
+  var badN=rows.length-okN;
+  var h='<div class="ic"><h2>النتيجة</h2>';
+  h+='<p><span style="display:inline-block;background:#f9edc0;border:1px solid #c9a24b;border-radius:8px;padding:4px 10px;margin:3px">اقتباسات: '+rows.length+'</span><span style="display:inline-block;background:#f9edc0;border:1px solid #c9a24b;border-radius:8px;padding:4px 10px;margin:3px">بمصدر قريب: '+okN+'</span><span style="display:inline-block;background:#f9edc0;border:1px solid #c9a24b;border-radius:8px;padding:4px 10px;margin:3px">بلا مصدر: '+badN+'</span></p>';
+  if(!rows.length){h+='<p class="ok">لم أجد اقتباسًا بين علامتي تنصيص. تأكد أنك وضعت النصوص المنقولة بين «» حتى يفحصها الرادار.</p>';}
+  else{
+    h+='<table><tr><th>الاقتباس</th><th>الحالة</th><th>ما تفعله</th></tr>';
+    rows.forEach(function(r){
+      h+='<tr><td>'+r.q.slice(0,180)+(r.q.length>180?'…':'')+'</td><td>'+(r.ok?'<span class="ok">مصدر قريب: '+r.src+'</span>':'<span class="bad">بلا مصدر</span>')+'</td><td>'+(r.ok?'راجع رقم الحديث أو الآية قبل الطباعة':'اكتب بجانبه: من أخرجه ورقمه، أو احذفه')+'</td></tr>';
+    });
+    h+='</table>';
+  }
+  var hedge=(raw.match(/يُذكر|يذكر عن|يروى|يُروى/g)||[]).length;
+  if(hedge)h+='<p class="hint">فيه '+hedge+' موضعًا بصيغة «يُذكر/يُروى»، وهي صيغة حسنة عند عدم الجزم، لكنها لا تُغني عن المصدر إن كان النص منسوبًا للنبي ﷺ.</p>';
+  h+='<h3>قبل أن تصعد</h3><ul><li>افتح <a href="hadith-search.html">البحث في الحديث</a> واكتب أول أربع كلمات من كل حديث، ثم اقرأ حكم المحدثين.</li><li>اكتب في مسودتك: الكتاب، الرقم، والحكم. هذا سطر واحد يحميك من خطأ كبير.</li><li>إن لم تجد مصدرًا موثوقًا في دقيقتين، احذف النص واستبدله بمعنى عام لا ينسب لمعين.</li></ul>';
+  h+='<p class="hint">تنبيه: الأداة تفحص وجود إشارة مصدر قريبة من الاقتباس، لا صحة النص نفسه. الحكم النهائي للبحث والتخريج.</p></div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth'});
+}
+</script>
