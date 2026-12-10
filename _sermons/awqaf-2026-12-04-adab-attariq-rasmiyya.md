@@ -10,7 +10,7 @@ version: "خطبة نداء المنابر على عناصر الوزارة"
 related: "khutba-awqaf-2026-12-04-adab-attariq.html"
 related_label: "الرواية الأولى من الخطبة"
 needs_review: true
-source: "وزارة الأوقاف المصرية"
+topic_source: "وزارة الأوقاف المصرية (موضوع الجمعة)"
 ---
 
 ### الخطبة الأولى
