@@ -125,7 +125,8 @@ box.appendChild(a);rows.push(a);}
 playList=OFF.slice();ui();
 fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
 box.innerHTML='';
-var live=(d.radios||[]).filter(function(x){return !DEAD[x.id];});
+var HIDE={109082:1};
+var live=(d.radios||[]).filter(function(x){return !DEAD[x.id]&&!HIDE[x.id];});
 var REN={113:'الفتاوى العامة',21114:'في ظلال السيرة النبوية',21115:'المختصر في السيرة',109069:'قصص الأنبياء'},TOP=[21114,21115,109069,113];
 live.forEach(function(x){if(REN[x.id])x.name=REN[x.id];});
 live=live.filter(function(x){return TOP.indexOf(x.id)>=0;}).sort(function(p,q){return TOP.indexOf(p.id)-TOP.indexOf(q.id);}).concat(live.filter(function(x){return TOP.indexOf(x.id)<0;}));
