@@ -1,0 +1,23 @@
+name: cleanup-junk
+on: push
+permissions:
+  contents: write
+jobs:
+  rm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove mistakenly uploaded duplicates
+        run: |
+          set -e
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          removed=0
+          for f in 1-search 2-bank-as2ila 3-shabakat-almaani 4-mukhattit-alsanawi 5-mufakkirat-alkhatib 6-mukhtabar-alunwan 7-silsila-arbaa 8-mizan-altawazun 9-taqwim-alminbar 10-afkar-khutab 11-khutab-nabi 12-mouaqqit-alminbar 13-mukhattit-alkhutba 14-sahabi-abu-ubayda 15-topic-quran 16-warqat-tahdir 17-khutba-biayah-wahida 18-khutba-5-daqaiq 19-hadith-alyawm 20-imkaniyat-alwusul 21-miqyas-mustawa-alkhatib 22-radar-alkhutba 23-as2ila-khateeb 24-book-abushuja; do
+            if [ -f "$f.html" ]; then git rm -f "$f.html"; removed=$((removed+1)); fi
+          done
+          echo "removed=$removed"
+          if [ "$removed" -gt 0 ]; then
+            git commit -m "حذف ملفات مكررة أُنشئت بالخطأ عند الرفع"
+            git push
+          fi
