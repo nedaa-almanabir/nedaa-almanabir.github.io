@@ -14,6 +14,8 @@ layout: default
 .print-card h3{font-size:.98rem;margin:12px 0 4px}
 .print-card ul,.print-card ol{margin:4px 0 8px;padding-inline-start:20px}
 .print-card li{margin:2px 0}
+.print-card #wajib{margin:8px 0 12px}
+.print-card #wajib a{display:inline-block;margin-inline-start:6px;font-weight:600}
 @media print{
   nav,.crumbs,.bar,.tools,.share,footer,.sermon-card,.noprint{display:none!important}
   .print-card{border:1px solid #000;background:#fff;padding:0;margin:0;break-inside:avoid}
@@ -32,9 +34,9 @@ layout: default
 <h3>المحاور</h3>
 <ol>{% for p in parts offset:1 %}<li>{{ p | split: "</h3>" | first | split: ">" | last | strip }}</li>{% endfor %}</ol>
 <h3>الآيات</h3>
-<ul>{% assign pc_ayat = content | split: "﴿" %}{% for a in pc_ayat offset:1 %}{% assign pc_v = a | split: "﴾" | first | strip %}{% if pc_v != "" %}<li>﴿{{ pc_v }}﴾</li>{% endif %}{% endfor %}</ul>
+<ul>{% assign pc_seen = "~" %}{% assign pc_ayat = content | split: "﴿" %}{% for a in pc_ayat offset:1 %}{% assign pc_v = a | split: "﴾" | first | strip %}{% if pc_v != "" %}{% assign pc_key = "~" | append: pc_v | append: "~" %}{% unless pc_seen contains pc_key %}<li>﴿{{ pc_v }}﴾</li>{% assign pc_seen = pc_seen | append: pc_v | append: "~" %}{% endunless %}{% endif %}{% endfor %}</ul>
 <h3>الأحاديث</h3>
-<ul>{% assign pc_qs = content | split: "«" %}{% for q in pc_qs offset:1 %}{% assign pc_t = q | split: "»" | first | strip %}{% if pc_t != "" %}<li>{{ pc_t | truncate: 150 }}</li>{% endif %}{% endfor %}</ul>
+<ul>{% assign pc_seen2 = "~" %}{% assign pc_qs = content | split: "«" %}{% for q in pc_qs offset:1 %}{% assign pc_t = q | split: "»" | first | strip %}{% if pc_t != "" %}{% assign pc_key2 = "~" | append: pc_t | append: "~" %}{% unless pc_seen2 contains pc_key2 %}<li>{{ pc_t | truncate: 150 }}</li>{% assign pc_seen2 = pc_seen2 | append: pc_t | append: "~" %}{% endunless %}{% endif %}{% endfor %}</ul>
 {% assign pc_mk = content | split: "المخارج</h2>" %}{% if pc_mk.size > 1 %}<h3>المخارج</h3>{{ pc_mk[1] | split: "<h2" | first }}{% endif %}
 <p class="pc-m">المصدر: نداء المنابر — {{ page.url | absolute_url }}</p>
 </section>
