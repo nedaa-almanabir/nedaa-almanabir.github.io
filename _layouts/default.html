@@ -15,7 +15,7 @@
 {% if d.size > 160 %}{% assign ws = d | split: " " %}{% assign acc = "" %}{% for w in ws %}{% assign cand = acc | append: " " | append: w %}{% if cand.size > 157 %}{% break %}{% endif %}{% assign acc = cand %}{% endfor %}{% assign d = acc | strip | append: "…" %}{% endif %}
 <title>{{ ttl }}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
-<meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow{% endif %}">
+{% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
 <link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html', '' }}">
 <link rel="alternate" type="application/rss+xml" title="نداء المنابر — RSS" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'sermon' %}article{% else %}website{% endif %}">
@@ -59,7 +59,7 @@
   ]
 }
 </script>
-{% unless page.noindex or page.no_ads %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4056190640878444" crossorigin="anonymous"></script>{% endunless %}
+{% unless isNoIdx or page.no_ads %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4056190640878444" crossorigin="anonymous"></script>{% endunless %}
 <script src="/ticker.js" defer></script>
 </head>
 <body>
