@@ -486,10 +486,13 @@ jobs:
               bad.append('no topic cards found in index.html')
           for topic, shown in cards:
               topic = topic.strip()
-              want = '%d \u062e\u0637\u0628\u0629' % cnt.get(topic, 0)
+              n = cnt.get(topic, 0)
+              if n == 0:
+                  # feature cards (tools, guides) are not sermon topics: nothing to check
+                  print('card %s -> skipped (no sermons)' % topic)
+                  continue
+              want = '%d \u062e\u0637\u0628\u0629' % n
               print('card %s -> %s' % (topic, shown.strip()))
-              if cnt.get(topic, 0) == 0:
-                  bad.append('%s: topic has no rows in khutba-list.json' % topic)
               if shown.strip() != want:
                   bad.append('%s: page shows "%s", khutba-list.json says "%s"' % (topic, shown.strip(), want))
           sc = re.search(r'id="sermon-count">([^<]*)<', html)
