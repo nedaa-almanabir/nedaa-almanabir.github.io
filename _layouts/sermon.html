@@ -6,6 +6,38 @@ layout: default
 {% if page.intro %}<p class="callout sermon-intro">{{ page.intro }}</p>{% endif %}{% assign ei = page.editor_intro %}{% assign edata = site.data.sermon_intros[page.slug] %}{% if ei == nil and edata %}{% assign ei = edata.intro %}{% endif %}{% if ei %}<div class="callout editor-intro"><h2>مقدمة تحريرية</h2><p>{{ ei }}</p>{% if edata.points %}<p><strong>نقاط استخدام للخطيب:</strong></p><ul class="links">{% for pt in edata.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
 {% assign sdata = site.data.series_alsadiq[page.slug] %}{% if sdata %}<div class="callout series-box"><p><strong>من سلسلة «خُطَب الصادق»</strong> — الخطبة {{ sdata.n }} من السلسلة · <a href="khutab-alsadiq.html">فهرس السلسلة</a></p><p class="note">{% if sdata.prev != "" %}<a class="btn" href="khutba-{{ sdata.prev }}.html">الخطبة السابقة</a> {% endif %}{% if sdata.next != "" %}<a class="btn" href="khutba-{{ sdata.next }}.html">الخطبة التالية</a>{% endif %}</p></div>{% endif %}
 {% assign wc = content | strip_html | number_of_words %}{% assign rt = wc | divided_by: 130 | plus: 1 %}{% assign ayat = content | split: "﴿" | size | minus: 1 %}{% assign ahadith = content | split: "رواه" | size | minus: 1 %}{% assign parts = content | split: "<h3" %}{% assign hubs = parts | size | minus: 1 %}<section class="callout sermon-card"><h2>بطاقة الخطبة</h2><ul class="links"><li>حجم النص: {{ wc }} كلمة، أي قرابة {{ rt }} دقيقة إلقاء</li><li>عدد المحاور: {{ hubs }}</li><li>آيات القرآن المذكورة: {{ ayat }}</li><li>إشارات إلى تخريج الأحاديث: {{ ahadith }}</li><li>المدة المقدّرة للخطبة: {{ page.minutes }} دقيقة</li></ul>{% if hubs > 0 %}<p><strong>محاور الخطبة:</strong></p><ol>{% for p in parts offset:1 %}<li>{{ p | split: "</h3>" | first | split: ">" | last | strip }}</li>{% endfor %}</ol>{% endif %}<p><strong>خطة إلقاء مقترحة:</strong> افتتح بالحمد والصلاة على النبي ﷺ في دقيقتين إلى ثلاث، ثم وزّع المحاور على {{ hubs | default: 1 }} أقسام بحيث لا يتجاوز مجموعها {{ rt }} دقيقة، واختم بالدعاء في دقيقتين. ومنهجنا في المحتوى والمصادر موضّح في <a href="manhaj-almawqi.html">صفحة المنهج</a>.</p></section>
+<style>
+.print-card{border:1px solid #cfc7b4;border-radius:8px;padding:14px 16px;margin:20px 0;background:#fbf8ef}
+.print-card h2{margin:0 0 8px}
+.print-card .pc-h{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.print-card .pc-m{color:#5b5344;margin:0 0 10px;font-size:.92rem}
+.print-card h3{font-size:.98rem;margin:12px 0 4px}
+.print-card ul,.print-card ol{margin:4px 0 8px;padding-inline-start:20px}
+.print-card li{margin:2px 0}
+@media print{
+  nav,.crumbs,.bar,.tools,.share,footer,.sermon-card,.noprint{display:none!important}
+  .print-card{border:1px solid #000;background:#fff;padding:0;margin:0;break-inside:avoid}
+  .print-card h2{font-size:16pt}
+  .print-card .pc-m{color:#000}
+  a{color:#000;text-decoration:none}
+  main{padding:0}
+}
+</style>
+{% assign pc_intro = ei %}{% if pc_intro == nil %}{% assign pc_intro = page.intro %}{% endif %}
+<section class="print-card" id="print-card">
+<h2>بطاقة الخطبة للطباعة</h2>
+<p class="pc-h">{{ page.title }}</p>
+<p class="pc-m">الموضوع: {{ page.topic }} · المدة التقديرية: {{ page.minutes }} دقيقة · حجم النص: {{ wc }} كلمة</p>
+{% if pc_intro %}<h3>المقدمة</h3><p>{{ pc_intro }}</p>{% endif %}
+<h3>المحاور</h3>
+<ol>{% for p in parts offset:1 %}<li>{{ p | split: "</h3>" | first | split: ">" | last | strip }}</li>{% endfor %}</ol>
+<h3>الآيات</h3>
+<ul>{% assign pc_ayat = content | split: "﴿" %}{% for a in pc_ayat offset:1 %}{% assign pc_v = a | split: "﴾" | first | strip %}{% if pc_v != "" %}<li>﴿{{ pc_v }}﴾</li>{% endif %}{% endfor %}</ul>
+<h3>الأحاديث</h3>
+<ul>{% assign pc_qs = content | split: "«" %}{% for q in pc_qs offset:1 %}{% assign pc_t = q | split: "»" | first | strip %}{% if pc_t != "" %}<li>{{ pc_t | truncate: 150 }}</li>{% endif %}{% endfor %}</ul>
+{% assign pc_mk = content | split: "المخارج</h2>" %}{% if pc_mk.size > 1 %}<h3>المخارج</h3>{{ pc_mk[1] | split: "<h2" | first }}{% endif %}
+<p class="pc-m">المصدر: نداء المنابر — {{ page.url | absolute_url }}</p>
+</section>
 <div class="bar tools"><button type="button" class="btn" id="fs-minus">تصغير الخط</button><button type="button" class="btn" id="fs-plus">تكبير الخط</button><button type="button" class="btn" id="print-sermon">طباعة الخطبة</button><button type="button" class="btn dark" id="dl-sermon">تحميل الخطبة (ملف نصي)</button><button type="button" class="btn" id="share-sermon">مشاركة</button><button type="button" class="btn" id="card-sermon">حمّل كصورة</button><button type="button" class="btn" id="card-lines">بطاقة بجملة من الخطبة</button></div>
 <p class="note share">شارك الخطبة: <a href="https://wa.me/?text={{ page.title | url_encode }}%20{{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">واتساب</a> · <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">X</a></p>
 {% assign dl_pdf = "/downloads/" | append: page.slug | append: ".pdf" %}{% assign has_pdf = site.static_files | where_exp: "f", "f.path == dl_pdf" %}{% if has_pdf.size > 0 %}<div class="bar dl"><a class="btn" href="downloads/{{ page.slug }}.pdf" download>تحميل PDF</a> <a class="btn" href="downloads/{{ page.slug }}.docx" download>تحميل Word</a> <a class="btn" href="tahmil-alkhutab.html">كل الملفات</a></div>{% else %}<div class="bar dl"><a class="btn" href="tahmil-alkhutab.html">كل الملفات</a></div>{% endif %}
