@@ -1,11 +1,11 @@
 ---
 layout: default
 title: "صوت المنابر"
-description: "استمع إلى إذاعات القرآن الكريم بث مباشر بأصوات أشهر القراء، ومنها إذاعة القرآن الكريم من القاهرة، دون تحميل ودون تسجيل."
+description: "استمع إلى إذاعة القرآن الكريم من القاهرة ببث رسمي مباشر داخل الصفحة، وإلى إذاعة القرآن الكريم من السعودية من موقعها الرسمي، وإلى تلاوات أشهر القراء."
 noindex: true
 ---
 <h2>صوت المنابر: راديو القرآن الكريم</h2>
-<p>بث مباشر لإذاعات التلاوة بأصوات أشهر القراء، ومنها إذاعة القرآن الكريم من القاهرة. اختر الإذاعة واضغط تشغيل؛ لا يبدأ الصوت إلا بطلب منك.</p>
+<p>إذاعة القرآن الكريم من القاهرة ببث رسمي مباشر داخل الصفحة، وإذاعة القرآن الكريم من السعودية من موقعها الرسمي، وأسفل الصفحة قائمة تلاوات لأشهر القراء. لا يبدأ الصوت إلا بطلب منك، ولا نستضيف أي ملف صوتي على موقعنا.</p>
 <div class="rcard">
 <p class="rlive" id="rlive" style="display:none"><span class="rdot"></span> بث مباشر</p>
 <p class="rnow" id="now">لم يبدأ التشغيل بعد.</p>
@@ -22,6 +22,25 @@ noindex: true
 <audio id="radio" preload="none"></audio>
 <video id="rhls" playsinline style="display:none"></video>
 </div>
+
+<h3>الإذاعات الرسمية</h3>
+<div class="rlist" id="official">
+<div class="row st" id="eg" role="button" tabindex="0">
+<span class="rt"><b>إذاعة القرآن الكريم من القاهرة</b><small>بث مباشر رسمي داخل الصفحة</small></span>
+<span class="rtag">تشغيل</span>
+</div>
+<a class="row" id="sa" href="https://aloula.sba.sa/live/quranradio" target="_blank" rel="noopener">
+<span class="rt"><b>إذاعة القرآن الكريم من السعودية</b><small>لا يوجد بث مضمّن؛ الاستماع من الموقع الرسمي</small></span>
+<span class="rtag">الموقع الرسمي</span>
+</a>
+</div>
+<p class="callout">البث الرسمي لإذاعة القرآن الكريم من القاهرة — الهيئة الوطنية للإعلام. <a class="btn" href="https://misrquran.gov.eg/home" target="_blank" rel="noopener">افتح البث الرسمي</a></p>
+<p class="callout">إذاعة القرآن الكريم من السعودية ليس لها بث مضمّن على موقعنا، والاستماع متاح من موقعها الرسمي فقط. <a class="btn" href="https://aloula.sba.sa/live/quranradio" target="_blank" rel="noopener">اسمع من الموقع الرسمي</a></p>
+
+<h3>تلاوات القراء</h3>
+<p>قائمة إذاعات التلاوة تُحمَّل من واجهة mp3quran.net الرسمية، وأصوات القراء لأصحابها.</p>
+<button type="button" class="rchoose" id="ropen2" aria-haspopup="dialog">اختر إذاعة من القراء</button>
+
 <div class="rsheet" id="rsheet" hidden>
 <div class="rback" id="rback"></div>
 <div class="rpanel" role="dialog" aria-label="قائمة الإذاعات">
@@ -37,11 +56,14 @@ noindex: true
 (function(){
 var audio=document.getElementById('radio'),hlsV=document.getElementById('rhls'),now=document.getElementById('now'),box=document.getElementById('stations'),q=document.getElementById('rq');
 var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),rprev=document.getElementById('rprev'),rnext=document.getElementById('rnext'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
+var egRow=document.getElementById('eg');
+var OFF=[{id:'eg-quran',name:'إذاعة القرآن الكريم من القاهرة',official:true,hls:true,url:'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'}];
 var DEAD={1:1,6:1,9:1,15:1,16:1,23:1,25:1,37:1,40:1,43:1,44:1,47:1,50:1,55:1,57:1,67:1,68:1,77:1,93:1,94:1,97:1,98:1,139:1,274:1,307:1,109039:1,109043:1,109051:1,109057:1,109084:1};
 var rows=[],playList=[],cur=null,playing=false,failN=0,tok=0,hlsLib=null,lastRetried=null;
 function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
 function ui(){rplay.disabled=!playList.length;rprev.disabled=!playList.length;rnext.disabled=!playList.length;
 icp.style.display=playing?'none':'';ics.style.display=playing?'':'none';rlive.style.display=playing?'inline-flex':'none';
+egRow.classList.toggle('on',!!cur&&cur.official===true);
 rhint.textContent=playing?'':(cur?'اضغط تشغيل للاستماع':'اختر إذاعة للبدء');}
 function stopAll(){tok++;audio.pause();audio.removeAttribute('src');audio.load();hlsV.pause();hlsV.removeAttribute('src');hlsV.load();
 if(hlsLib){try{hlsLib.destroy();}catch(e){}hlsLib=null;}
@@ -49,6 +71,7 @@ playing=false;rows.forEach(function(r){r.classList.remove('on');});ui();}
 function onPlay(){playing=true;failN=0;lastRetried=null;ui();}
 function onErr(){if(!cur)return;
 if(lastRetried!==cur.id){lastRetried=cur.id;setTimeout(function(){if(cur&&lastRetried===cur.id)start(cur);},900);return;}
+if(cur.official){playing=false;now.textContent='تعذر تشغيل البث الرسمي الآن. جرّب زر «افتح البث الرسمي».';ui();return;}
 failN++;
 if(failN<3&&playList.length>1){var i=playList.indexOf(cur);var nx=playList[(i+1)%playList.length];if(nx&&nx!==cur){start(nx);return;}}
 now.textContent='تعذر التشغيل الآن. جرّب محطة أخرى.';playing=false;ui();}
@@ -57,7 +80,8 @@ rows.forEach(function(r){r.classList.toggle('on',r._s===x);});
 now.textContent='يعمل الآن: '+x.name;
 audio.pause();audio.removeAttribute('src');hlsV.pause();hlsV.removeAttribute('src');
 if(hlsLib){try{hlsLib.destroy();}catch(e){}hlsLib=null;}
-if(x.hls){playHls(x.url,t);}else{audio.src=x.url;audio.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});}}
+if(x.hls){playHls(x.url,t);}else{audio.src=x.url;audio.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});}
+ui();}
 function playHls(url,t){
 if(hlsV.canPlayType('application/vnd.apple.mpegurl')){hlsV.src=url;hlsV.play().then(function(){if(t===tok)onPlay();},function(){if(t===tok)onErr();});return;}
 var go=function(){if(t!==tok)return;
@@ -76,11 +100,15 @@ if(!cur){start(playList[0]);return;}
 start(cur);});
 rprev.addEventListener('click',function(){step(-1);});
 rnext.addEventListener('click',function(){step(1);});
+function pickEg(){start(OFF[0]);}
+egRow.addEventListener('click',pickEg);
+egRow.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickEg();}});
 audio.addEventListener('error',function(){if(audio.getAttribute('src')&&cur&&!cur.hls)onErr();});
 hlsV.addEventListener('error',function(){if(cur&&cur.hls&&hlsV.getAttribute('src')&&!hlsLib)onErr();});
 function openSheet(){sheet.hidden=false;document.body.style.overflow='hidden';q.focus();}
 function closeSheet(){sheet.hidden=true;document.body.style.overflow='';}
 document.getElementById('ropen').addEventListener('click',openSheet);
+document.getElementById('ropen2').addEventListener('click',openSheet);
 document.getElementById('rclose').addEventListener('click',closeSheet);
 document.getElementById('rback').addEventListener('click',closeSheet);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
@@ -94,6 +122,7 @@ function pick(){closeSheet();start(x);}
 a.addEventListener('click',pick);
 a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
 box.appendChild(a);rows.push(a);}
+playList=OFF.slice();ui();
 fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
 box.innerHTML='';
 var live=(d.radios||[]).filter(function(x){return !DEAD[x.id];});
@@ -101,7 +130,7 @@ var REN={113:'الفتاوى العامة',21114:'في ظلال السيرة ا�
 live.forEach(function(x){if(REN[x.id])x.name=REN[x.id];});
 live=live.filter(function(x){return TOP.indexOf(x.id)>=0;}).sort(function(p,q){return TOP.indexOf(p.id)-TOP.indexOf(q.id);}).concat(live.filter(function(x){return TOP.indexOf(x.id)<0;}));
 var dead=(d.radios||[]).filter(function(x){return DEAD[x.id];});
-playList=live.slice();
+playList=OFF.concat(live);
 
 live.forEach(function(x){makeRow(x,false);});
 dead.forEach(function(x){makeRow(x,true);});
