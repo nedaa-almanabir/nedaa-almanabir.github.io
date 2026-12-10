@@ -32,12 +32,11 @@ noindex: true
 <p id="rfail" hidden>تعذر تحميل قائمة الإذاعات الآن. أغلق القائمة وحاول مرة أخرى.</p>
 </div>
 </div>
-<p class="callout">المصدر: <a href="https://mp3quran.net" rel="noopener" target="_blank">موقع mp3quran.net</a>. التلاوات لأصحابها من القراء، والبث مقدم من خدمة mp3quran.net التي تصرح بإتاحة موادها للجميع. وبث إذاعة القرآن الكريم من القاهرة من موقعها الرسمي <a href="https://misrquran.gov.eg" rel="noopener" target="_blank">misrquran.gov.eg</a>. الاستماع يتم عبر اتصال مباشر من متصفحك بخوادمهم، ولا نستضيف أي ملف صوتي على موقعنا.</p>
+<p class="callout">المصدر: <a href="https://mp3quran.net" rel="noopener" target="_blank">موقع mp3quran.net</a>. قائمة الإذاعات تُحمَّل من واجهتهم الرسمية، والتلاوات لأصحابها من القراء. الاستماع يتم عبر اتصال مباشر من متصفحك بخوادمهم، ولا نستضيف أي ملف صوتي على موقعنا.</p>
 <script>
 (function(){
 var audio=document.getElementById('radio'),hlsV=document.getElementById('rhls'),now=document.getElementById('now'),box=document.getElementById('stations'),q=document.getElementById('rq');
 var sheet=document.getElementById('rsheet'),rplay=document.getElementById('rplay'),rprev=document.getElementById('rprev'),rnext=document.getElementById('rnext'),icp=document.getElementById('ic-play'),ics=document.getElementById('ic-stop'),rlive=document.getElementById('rlive'),rhint=document.getElementById('rhint');
-var CAIRO={id:'eg-cairo',hls:true,name:'إذاعة القرآن الكريم من القاهرة',note:'البث الرسمي من القاهرة',url:'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'};
 var DEAD={1:1,6:1,9:1,15:1,16:1,23:1,25:1,37:1,40:1,43:1,44:1,47:1,50:1,55:1,57:1,67:1,68:1,77:1,93:1,94:1,97:1,98:1,139:1,274:1,307:1,109039:1,109043:1,109051:1,109057:1,109084:1};
 var rows=[],playList=[],cur=null,playing=false,failN=0,tok=0,hlsLib=null,lastRetried=null;
 function n(s){return (s||'').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();}
@@ -102,8 +101,8 @@ var REN={113:'الفتاوى العامة',21114:'في ظلال السيرة ا�
 live.forEach(function(x){if(REN[x.id])x.name=REN[x.id];});
 live=live.filter(function(x){return TOP.indexOf(x.id)>=0;}).sort(function(p,q){return TOP.indexOf(p.id)-TOP.indexOf(q.id);}).concat(live.filter(function(x){return TOP.indexOf(x.id)<0;}));
 var dead=(d.radios||[]).filter(function(x){return DEAD[x.id];});
-playList=[CAIRO].concat(live);
-makeRow(CAIRO,false);
+playList=live.slice();
+
 live.forEach(function(x){makeRow(x,false);});
 dead.forEach(function(x){makeRow(x,true);});
 q.addEventListener('input',function(){var v=n(q.value.trim());rows.forEach(function(r){r.hidden=!!v&&n(r.textContent).indexOf(v)<0;});});
