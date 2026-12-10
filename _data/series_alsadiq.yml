@@ -1,0 +1,73 @@
+# سلسلة خُطَب الصادق: ترتيب الخطب في الكتاب، والسابق والتالي لكل خطبة مكتوبة على الموقع.
+amana:
+  n: 8
+  next: occasion-hijra
+  prev: assidq
+ashhur-hurum-dhul-hijjah:
+  n: 17
+  next: occasion-hajj
+  prev: occasion-fitr
+assidq:
+  n: 7
+  next: amana
+  prev: talab-alilm
+awqaf-2026-11-27-altakatuf:
+  n: 1
+  next: tasamuh
+  prev: ''
+birr:
+  n: 4
+  next: talab-alilm
+  prev: tasamuh
+occasion-adha:
+  n: 19
+  next: occasion-matar
+  prev: occasion-hajj
+occasion-ashura:
+  n: 10
+  next: occasion-mawlid
+  prev: occasion-hijra
+occasion-badr:
+  n: 14
+  next: occasion-qadr
+  prev: occasion-ramadan
+occasion-fitr:
+  n: 16
+  next: ashhur-hurum-dhul-hijjah
+  prev: occasion-qadr
+occasion-hajj:
+  n: 18
+  next: occasion-adha
+  prev: ashhur-hurum-dhul-hijjah
+occasion-hijra:
+  n: 9
+  next: occasion-ashura
+  prev: amana
+occasion-isra:
+  n: 12
+  next: occasion-ramadan
+  prev: occasion-mawlid
+occasion-matar:
+  n: 20
+  next: ''
+  prev: occasion-adha
+occasion-mawlid:
+  n: 11
+  next: occasion-isra
+  prev: occasion-ashura
+occasion-qadr:
+  n: 15
+  next: occasion-fitr
+  prev: occasion-badr
+occasion-ramadan:
+  n: 13
+  next: occasion-badr
+  prev: occasion-isra
+talab-alilm:
+  n: 6
+  next: assidq
+  prev: birr
+tasamuh:
+  n: 2
+  next: birr
+  prev: awqaf-2026-11-27-altakatuf
