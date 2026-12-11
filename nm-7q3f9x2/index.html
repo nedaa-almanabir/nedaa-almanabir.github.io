@@ -317,6 +317,7 @@ async function handoff(){
 async function counter(query, path){
   const target = "https://nedaa-almanabir.goatcounter.com/counter/" + (path || "TOTAL.json") + query;
   const response = await fetch(target, {cache:"no-store"});
+  if (response.status === 404) return "0"; // مسار لسه من غير أي ضغطة
   if (!response.ok) throw new Error("counter");
   const data = await response.json();
   return data.count_unique || data.count || "0";
