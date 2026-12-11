@@ -44,9 +44,16 @@ sitemap: false
 (function(){
   var B='https://nedaa-almanabir.goatcounter.com/counter/TOTAL.json';
   function ds(off){var d=new Date(Date.now()-off*864e5);return new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(d);}
+  // GoatCounter بيرجّع الرقم كنص فيه فاصل آلاف (مثال: "1 025")، وNumber() عليه بترجّع NaN.
+  function fmt(v){
+    var s=String(v==null?'':v).replace(/[^0-9]/g,'');
+    if(!s)return '—';
+    var n=Number(s);
+    return isFinite(n)?n.toLocaleString('ar-EG'):'—';
+  }
   function get(id,q){
     fetch(B+q,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-      document.getElementById(id).textContent=Number(j.count).toLocaleString('ar-EG');
+      document.getElementById(id).textContent=fmt(j.count);
     }).catch(function(){document.getElementById(id).textContent='؟';document.getElementById('msg').textContent='تعذّر تحميل الأرقام الآن. جرّب بعد قليل.';});
   }
   get('d0','?start='+ds(0));
@@ -54,9 +61,9 @@ sitemap: false
   get('d7','?start='+ds(6));
   get('d30','?start='+ds(29));
   get('dt','');
-  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dl').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dl').textContent='؟';});
-  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk-release.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dr').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dr').textContent='؟';});
-  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-page.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dp').textContent=Number(j.count).toLocaleString('ar-EG');}).catch(function(){document.getElementById('dp').textContent='؟';});
+  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dl').textContent=fmt(j.count);}).catch(function(){document.getElementById('dl').textContent='؟';});
+  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-apk-release.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dr').textContent=fmt(j.count);}).catch(function(){document.getElementById('dr').textContent='؟';});
+  fetch('https://nedaa-almanabir.goatcounter.com/counter/download-page.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dp').textContent=fmt(j.count);}).catch(function(){document.getElementById('dp').textContent='؟';});
   var OWN={'khatib-1.2.apk':0,'khatib-1.1.apk':0,'khatib-1.0.apk':0,'zikr-wa-minbar-2.2.apk':0,'zikr-wa-minbar-2.1.apk':0};
   fetch('https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.github.io/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){
     var apps={'مساعد الخطيب':{},'ذكر ومنبر':{}},tot=0,ownTot=0;
@@ -69,10 +76,10 @@ sitemap: false
         apps[app][v]=(apps[app][v]||0)+net;
       });
     });
-    document.getElementById('gh').textContent=tot.toLocaleString('ar-EG');
+    document.getElementById('gh').textContent=fmt(tot);
     var parts=[];
-    for(var app in apps){var vs=[],s=0;for(var v in apps[app]){vs.push(v+': '+apps[app][v].toLocaleString('ar-EG'));s+=apps[app][v];}parts.push(app+' ('+s.toLocaleString('ar-EG')+') — '+vs.join('، '));}
-    document.getElementById('ghb').textContent='التفصيل لكل تطبيق وإصدار: '+parts.join(' • ')+(ownTot?' — استُبعدت '+ownTot.toLocaleString('ar-EG')+' تحميلات خاصة بك.':'');
+    for(var app in apps){var vs=[],s=0;for(var v in apps[app]){vs.push(v+': '+fmt(apps[app][v]));s+=apps[app][v];}parts.push(app+' ('+fmt(s)+') — '+vs.join('، '));}
+    document.getElementById('ghb').textContent='التفصيل لكل تطبيق وإصدار: '+parts.join(' • ')+(ownTot?' — استُبعدت '+fmt(ownTot)+' تحميلات خاصة بك.':'');
   }).catch(function(){document.getElementById('gh').textContent='؟';});
 })();
 </script>
