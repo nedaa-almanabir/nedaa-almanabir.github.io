@@ -135,7 +135,7 @@ textarea.mj-tall{min-height:260px}
     ['length','الطول']
   ];
   var SLOW_HINT = 'الخدمة بتصحى، أول طلب بياخد ثواني…';
-  var state = { token: '', member: null, view: 'list', current: null, lastAction: null, lastPayload: null };
+  var state = { token: '', member: null, view: 'list', current: null, lastAction: null, lastPayload: null, ownerKey: '' };
   var seq = 0, waits = {};
 
   function $(id){ return document.getElementById(id); }
@@ -193,6 +193,7 @@ textarea.mj-tall{min-height:260px}
       data.action = action;
       data.id = id;
       data.token = state.token || '';
+      data.ownerKey = state.ownerKey || '';
       f.action = API;
       f.elements.action.value = action;
       f.elements.payload.value = JSON.stringify(data);
@@ -215,6 +216,62 @@ textarea.mj-tall{min-height:260px}
   function retryLast(){
     if (state.lastAction) go(state.view === 'detail' ? 'detail' : state.view, state.current);
     else boot();
+  }
+
+  /* --------------------------- عرض المالك --------------------------- */
+
+  function renderOwner(){
+    $('mj-tabs').hidden = true;
+    $('mj-top').hidden = true;
+    loading('بيتم تحميل الخطب');
+    call('owner', { ownerKey: state.ownerKey }).then(function(res){
+      var list = res.list || [];
+      var h = '<div class="mj-card"><h3>عرض المالك — للقراءة فقط</h3>';
+      h += '<p class="mj-hint">كل الخطب المقدمة بحالتها. الرابط ده خاص، متتشاركش على الملأ.</p>';
+      h += '<p class="mj-hint">عدد الخطب: ' + list.length + '</p></div>';
+      if (!list.length) h += '<div class="mj-card"><div class="mj-empty">مفيش خطب مقدمة لحد الآن.</div></div>';
+      list.forEach(function(k){
+        var st = k.status === 'approved' ? 'متقبولة' : (k.status === 'rejected' ? 'مرفوضة' : 'تحت التقييم');
+        h += '<div class="mj-card">';
+        h += '<h3>' + esc(k.title) + '</h3>';
+        h += '<div class="mj-meta">';
+        h += '<span class="mj-badge ' + esc(k.status) + '">' + st + '</span>';
+        h += '<span class="mj-chip">' + esc(k.topic) + '</span>';
+        h += '<span>صاحبها: ' + esc(k.author) + (k.anon ? ' (بدون اسم للخطباء)' : '') + '</span>';
+        h += '<span>' + shortDate(k.created) + '</span>';
+        h += '<span>' + k.words + ' كلمة</span>';
+        h += '<span>' + (k.avg.count ? 'المتوسط ' + k.avg.total + ' من ٥ (' + k.avg.count + ' مقيّم)' : 'مفيش تقييمات') + '</span>';
+        h += '</div>';
+        if (k.reviewNote) h += '<p class="mj-note">ملاحظة المراجعة: ' + esc(k.reviewNote) + '</p>';
+        if (k.avg.count) h += avgBar(k.avg);
+        h += '<div class="mj-row" style="margin-top:8px"><button class="mj-btn ghost small" type="button" data-owner-open="' + k.id + '">اقرأ النص والتقييمات</button></div>';
+        h += '<div id="mj-own-' + k.id + '"></div>';
+        h += '</div>';
+      });
+      $('mj-body').innerHTML = h;
+      var btns = document.querySelectorAll('[data-owner-open]');
+      for (var i = 0; i < btns.length; i++) btns[i].onclick = function(){
+        var id = this.getAttribute('data-owner-open');
+        var box = $('mj-own-' + id);
+        if (box.innerHTML) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div class="mj-load">بيتم التحميل…</div>';
+        call('ownerRead', { ownerKey: state.ownerKey, khutbaId: id }).then(function(r){
+          var k = r.khutba;
+          var x = '<div class="mj-text">' + esc(k.text) + '</div>';
+          if (k.evaluations.length) {
+            x += '<div class="mj-sep"></div>' + avgBar(k.avg);
+            k.evaluations.forEach(function(e){
+              x += '<div class="mj-note"><span class="who">' + esc(e.author) + ' · ' + shortDate(e.created) + '</span>';
+              x += 'المقدمة ' + e.intro + ' · الأحاديث ' + e.hadith + ' · الترابط ' + e.cohesion + ' · الإلقاء ' + e.delivery + ' · الطول ' + e.length;
+              x += '<div style="margin-top:6px;font-family:NM Amiri,serif;font-size:1.02rem">' + esc(e.note) + '</div></div>';
+            });
+          }
+          box.innerHTML = x;
+        }).catch(function(err){ box.innerHTML = '<div class="mj-err">' + esc(err.message) + '</div>'; });
+      };
+    }).catch(function(){
+      showError('الرابط غير صالح أو حصلت مشكلة في التحميل.', function(){ renderOwner(); });
+    });
   }
 
   /* ------------------------------ الدخول ------------------------------ */
@@ -295,6 +352,8 @@ textarea.mj-tall{min-height:260px}
   }
 
   function boot(){
+    var om = (location.hash || '').match(/owner=([A-Za-z0-9_-]{8,})/) || (location.search || '').match(/[?&]owner=([A-Za-z0-9_-]{8,})/);
+    if (om) { state.ownerKey = om[1]; renderOwner(); return; }
     try { state.token = localStorage.getItem('mj_token') || ''; } catch(e){ state.token = ''; }
     if (!state.token) { renderAuth('register'); return; }
     loading('بنتأكد من حسابك');
