@@ -66,9 +66,12 @@ sitemap: false
   fetch('https://nedaa-almanabir.goatcounter.com/counter/download-page.json',{cache:'no-store'}).then(function(r){if(r.status==404)return {count:'0'};if(!r.ok)throw 0;return r.json()}).then(function(j){document.getElementById('dp').textContent=fmt(j.count);}).catch(function(){document.getElementById('dp').textContent='؟';});
   var OWN={'khatib-1.2.apk':0,'khatib-1.1.apk':0,'khatib-1.0.apk':0,'zikr-wa-minbar-2.2.apk':0,'zikr-wa-minbar-2.1.apk':0};
   fetch('https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.github.io/releases').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rs){
-    var apps={'مساعد الخطيب':{},'ذكر ومنبر':{}},tot=0,ownTot=0;
+    var NAMES=[['monabbeh-','منبه نداء'],['qurani-','قرآني'],['rafiq-','رفيق الأزهري'],['zikr-','ذكر ومنبر'],['khatib-','مساعد الخطيب']];
+    function appName(tag){for(var i=0;i<NAMES.length;i++){if(String(tag).indexOf(NAMES[i][0])===0)return NAMES[i][1];}return 'إصدارات تانية';}
+    var apps={},tot=0,ownTot=0;
     rs.forEach(function(r){
-      var app=r.tag_name.indexOf('khatib')===0?'مساعد الخطيب':'ذكر ومنبر';
+      var app=appName(r.tag_name||'');
+      if(!apps[app])apps[app]={};
       (r.assets||[]).forEach(function(a){
         var own=OWN[a.name]||0,net=Math.max(0,(a.download_count||0)-own);
         tot+=net;ownTot+=Math.min(own,a.download_count||0);
