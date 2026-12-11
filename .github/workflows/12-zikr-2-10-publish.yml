@@ -1,0 +1,53 @@
+name: zikr-2-10-publish
+on:
+  push:
+    paths:
+      - '.github/workflows/12-zikr-2-10-publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zikr-2-10-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          git config user.name "zikr-bot"
+          git config user.email "zikr-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main (${GITHUB_REF})"; exit 0; fi
+          TARGET=zikr/zikr-wa-minbar-2.10.apk
+          if [ ! -f "$TARGET" ]; then
+            SRC=$(ls zikr/*zikr-wa-minbar-2.10.apk 2>/dev/null | head -1 || true)
+            if [ -z "$SRC" ]; then echo "no 2.10 apk in zikr/"; exit 1; fi
+            git mv "$SRC" "$TARGET"
+          fi
+          ls -l "$TARGET"
+          SHA=$(sha256sum "$TARGET" | cut -d' ' -f1)
+          SIZE=$(stat -c %s "$TARGET")
+          printf '{"versionName":"2.10","versionCode":22,"url":"https://nedaa-almanabir.github.io/zikr/zikr-wa-minbar-2.10.apk","sha256":"%s","size":%s,"notes":"تحديث يضيف إشعار التحديث داخل التطبيق: نافذة عربية عند فتح التطبيق مع زر تنزيل وتثبيت مباشر، وزر «لاحقًا» يبقي التحديث في الإعدادات."}\n' "$SHA" "$SIZE" > zikr/version.json
+          cat zikr/version.json
+          sed -i 's/zikr-wa-minbar-2\.9\.1\.apk/zikr-wa-minbar-2.10.apk/g' zikr/dl.html
+          test "$(grep -c 'zikr-wa-minbar-2.10.apk' zikr/dl.html)" = "3"
+          sed -i 's/الإصدار 2\.9\.1/الإصدار 2.10/g' zikr-app.html
+          test "$(grep -c 'الإصدار 2.10' zikr-app.html)" = "2"
+          sed -i 's|"v":"2\.9\.1","url":"https://nedaa-almanabir.github.io/zikr/zikr-wa-minbar-2.9.1.apk"|"v":"2.10","url":"https://nedaa-almanabir.github.io/zikr/zikr-wa-minbar-2.10.apk"|' zikr/content.json
+          sed -i 's/الإصدار 2\.9\.1 من تطبيق ذكر ومنبر متاح الآن/الإصدار 2.10 من تطبيق ذكر ومنبر متاح الآن/' zikr/content.json
+          grep -o '"v":"2.10"' zikr/content.json
+          sed -i 's/2026-12-11T16:45:00Z/2026-12-11T18:10:00Z/g' zikr-app.html
+          git rm -q .github/workflows/12-zikr-2-10-publish.yml
+          git add -A
+          git diff --cached --stat
+          git commit -q -m "zikr: publish 2.10 with in-app update check, version.json, download page"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 6
+          done
+          exit 1
