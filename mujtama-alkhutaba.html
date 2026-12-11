@@ -12,7 +12,9 @@
 <link rel="preload" href="/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <style>
-.mj-wrap{max-width:780px;margin:0 auto;padding:12px 12px 70px}
+:root{--g:#0f4d3a;--g2:#1b6b52;--gold:#b8913a;--gold2:#e3c878;--cream:#f8f2e2;--ink:#20302a}
+html,body{background:#f8f2e2;color:#20302a;overflow-x:hidden}
+.mj-wrap{width:100%;max-width:780px;margin:0 auto;padding:12px 12px 70px;box-sizing:border-box;overflow-x:hidden}
 .mj-head{position:relative;text-align:center;padding:20px 16px 18px;color:var(--cream);border-radius:16px;border:2px solid var(--gold);background:radial-gradient(ellipse at 50% -30%,rgba(46,138,104,.85) 0,rgba(46,138,104,0) 60%),linear-gradient(180deg,#135c47 0,#0f4d3a 100%);box-shadow:inset 0 0 0 4px var(--g),inset 0 0 0 5px var(--gold2)}
 .mj-head .bism{font-size:.95rem;color:var(--gold2);margin:0 0 6px}
 .mj-head .ttl{font-family:"NM Kufi","NM Amiri",serif;font-weight:700;font-size:1.7rem;margin:0;color:#f6e3a1}
@@ -20,12 +22,15 @@
 .mj-head .sub{margin:6px 0 0;font-size:.95rem;color:#e9efe6}
 .mj-head .lead{margin:8px auto 0;max-width:34em;font-size:1rem;line-height:1.7;color:#f7f0d8}
 .mj-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 0;font:600 14px/1.4 system-ui,sans-serif;color:#4a5a52}
+.mj-top[hidden]{display:none}
 .mj-top .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mj-tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+.mj-tabs[hidden]{display:none}
 .mj-tabs::-webkit-scrollbar{display:none}
 .mj-tab{flex:0 0 auto;border:1.5px solid #d9cba6;background:#fffdf6;border-radius:999px;padding:9px 14px;font:700 14px/1 system-ui,sans-serif;color:#0f4d3a;cursor:pointer}
 .mj-tab.on{background:#0f4d3a;color:#f6e3a1;border-color:#0f4d3a}
 .mj-card{background:#fffdf6;border:1px solid #e3d9c0;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(15,77,58,.06)}
+.mj-card[hidden]{display:none}
 .mj-card h3{margin:0 0 4px;font-family:"NM Amiri",serif;font-size:1.18rem;line-height:1.5;color:#123f31}
 .mj-card p{margin:6px 0}
 .mj-meta{font:600 12.5px/1.6 system-ui,sans-serif;color:#6b7a72;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
@@ -44,7 +49,6 @@ textarea.mj-tall{min-height:260px}
 .mj-btn.ghost{background:transparent;color:#0f4d3a;border:1.5px solid #b8913a}
 .mj-btn.small{padding:8px 12px;font-size:13px}
 .mj-btn.wide{width:100%;margin-top:14px}
-.mj-btn.danger{background:#8d2f22}
 .mj-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mj-score{display:flex;gap:6px;flex-wrap:wrap}
 .mj-score button{flex:0 0 auto;min-width:44px;border:1.5px solid #cfc4a8;background:#fff;border-radius:10px;padding:9px 0;font:700 15px/1 system-ui,sans-serif;color:#20443a;cursor:pointer}
@@ -62,15 +66,20 @@ textarea.mj-tall{min-height:260px}
 .mj-toast{position:fixed;right:50%;transform:translateX(50%);bottom:18px;max-width:90%;background:#123f31;color:#f8f2e2;font:600 14.5px/1.6 system-ui,sans-serif;padding:11px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .mj-toast.on{opacity:1}
 .mj-toast.err{background:#8d2f22}
-.mj-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mj-hp{position:fixed;top:-200px;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.mj-rep{background:#fbf6e8;border:1px dashed #d9cba6;border-radius:10px;padding:10px;margin:8px 0}
 .mj-sep{height:1px;background:#e6ddc8;margin:14px 0}
-.mj-load{text-align:center;color:#7b8a82;font:600 14px/1.8 system-ui,sans-serif;padding:18px}
+.mj-load{text-align:center;color:#6b7a72;font:600 14.5px/1.9 system-ui,sans-serif;padding:22px 10px}
+.mj-load .dots{display:inline-block;width:1.2em;text-align:right}
+.mj-load .sub{display:block;color:#95a29a;font-weight:500;font-size:13px;margin-top:6px}
 .mj-auth-tabs{display:flex;gap:8px;margin-bottom:6px}
 .mj-auth-tabs button{flex:1;border:1.5px solid #d9cba6;background:#fffdf6;border-radius:10px;padding:10px;font:700 14px/1 system-ui,sans-serif;color:#0f4d3a;cursor:pointer}
 .mj-auth-tabs button.on{background:#0f4d3a;color:#f6e3a1;border-color:#0f4d3a}
 .mj-reply{margin-right:10px;border-right:2px solid #e6ddc8;padding-right:10px}
 .mj-foot{text-align:center;font:600 12.5px/1.8 system-ui,sans-serif;color:#7b8a82;margin-top:22px}
 .mj-foot a{color:#0f4d3a}
+.mj-err{background:#fbe7e4;border:1px solid #efc2ba;border-radius:12px;padding:14px;margin:12px 0;font:600 15px/1.7 system-ui,sans-serif;color:#8d2f22}
+.mj-err button{margin-top:10px}
 </style>
 </head>
 <body>
@@ -87,11 +96,23 @@ textarea.mj-tall{min-height:260px}
     <button class="mj-btn ghost small" id="mj-logout" type="button">خروج</button>
   </div>
 
-  <div id="mj-app">
-    <div class="mj-load">لحظة…</div>
+  <div class="mj-tabs" id="mj-tabs" hidden>
+    <button type="button" class="mj-tab on" data-view="list">الخطب للتقييم</button>
+    <button type="button" class="mj-tab" data-view="submit">قدّم خطبة</button>
+    <button type="button" class="mj-tab" data-view="mine">خطبتي</button>
+    <button type="button" class="mj-tab" data-view="exchange">تبادل الخبرات</button>
   </div>
 
-  <p class="mj-foot">مساحة غير منشورة، ومحتواها لا يظهر في محركات البحث.<br><a href="/">رجوع لموقع نداء المنابر</a></p>
+  <div id="mj-body">
+    <div class="mj-load">بيتم التحميل<span class="dots">…</span></div>
+  </div>
+
+  <noscript>
+    <div class="mj-card"><p>الصفحة محتاجة تشغيل الجافاسكريبت في المتصفح. فعّله وجرّب تاني.</p></div>
+  </noscript>
+
+  <p class="mj-foot">مساحة غير منشورة، ومحتواها لا يظهر في محركات البحث.</p>
+  <p style="text-align:center;margin:6px 0 0"><a class="mj-btn ghost" href="/" style="text-decoration:none">الرجوع لموقع نداء المنابر</a></p>
 </div>
 
 <div id="mj-toast" class="mj-toast" role="status" aria-live="polite"></div>
@@ -113,7 +134,8 @@ textarea.mj-tall{min-height:260px}
     ['delivery','الإلقاء والمخارج'],
     ['length','الطول']
   ];
-  var state = { token: localStorage.getItem('mj_token') || '', member: null, view: 'list', list: [], current: null, posts: [] };
+  var SLOW_HINT = 'الخدمة بتصحى، أول طلب بياخد ثواني…';
+  var state = { token: '', member: null, view: 'list', current: null, lastAction: null, lastPayload: null };
   var seq = 0, waits = {};
 
   function $(id){ return document.getElementById(id); }
@@ -131,6 +153,27 @@ textarea.mj-tall{min-height:260px}
     else { btn.disabled = false; if (btn._lbl) btn.textContent = btn._lbl; }
   }
 
+  /* ---------------- حالة التحميل والخطأ: مفيش شاشة فاضية ---------------- */
+
+  function loading(text){
+    $('mj-body').innerHTML = '<div class="mj-load">' + esc(text || 'بيتم التحميل') +
+      '<span class="dots">…</span><span class="sub" id="mj-slow"></span></div>';
+    setTimeout(function(){
+      var s = $('mj-slow');
+      if (s && !s.textContent) s.textContent = SLOW_HINT;
+    }, 6000);
+  }
+
+  function showError(msg, retry){
+    var h = '<div class="mj-err">' + esc(msg || 'مش قادرين نوصل للخدمة دلوقتي.') +
+      '<br><button class="mj-btn small" type="button" id="mj-retry">حاول تاني</button></div>';
+    $('mj-body').innerHTML = h;
+    var b = $('mj-retry');
+    if (b) b.onclick = function(){ if (retry) retry(); };
+  }
+
+  /* ------------------------------ الاتصال ------------------------------ */
+
   window.addEventListener('message', function(ev){
     var d = ev.data;
     if (typeof d === 'string') { try { d = JSON.parse(d); } catch(e){ return; } }
@@ -141,9 +184,8 @@ textarea.mj-tall{min-height:260px}
 
   function rpc(action, payload){
     return new Promise(function(resolve, reject){
-      if (!API || API.indexOf('__API') === 0) { reject(new Error('الخدمة لسه بتتظبط.')); return; }
       var id = 'r' + (++seq);
-      var timer = setTimeout(function(){ delete waits[id]; reject(new Error('الاتصال بطيء، جرّب تاني.')); }, 30000);
+      var timer = setTimeout(function(){ delete waits[id]; reject(new Error('الاتصال بطيء جدًا. جرّب تاني.')); }, 45000);
       waits[id] = function(body){ clearTimeout(timer); resolve(body); };
       var f = $('mj-form');
       var data = {};
@@ -154,24 +196,33 @@ textarea.mj-tall{min-height:260px}
       f.action = API;
       f.elements.action.value = action;
       f.elements.payload.value = JSON.stringify(data);
-      f.submit();
+      try { f.submit(); } catch (e) {
+        clearTimeout(timer); delete waits[id];
+        reject(new Error('المتصفح منع الاتصال بالخدمة. جرّب تحديث الصفحة.'));
+      }
     });
   }
 
   function call(action, payload){
+    state.lastAction = action;
+    state.lastPayload = payload || {};
     return rpc(action, payload).then(function(res){
       if (res && res.ok === false && res.error) throw new Error(res.error);
       return res || {};
     });
   }
 
-  /* ------------------------------ تسجيل الدخول ------------------------------ */
+  function retryLast(){
+    if (state.lastAction) go(state.view === 'detail' ? 'detail' : state.view, state.current);
+    else boot();
+  }
+
+  /* ------------------------------ الدخول ------------------------------ */
 
   function renderAuth(mode){
     mode = mode || 'register';
     var reg = mode === 'register';
-    var h = '';
-    h += '<div class="mj-card">';
+    var h = '<div class="mj-card">';
     h += '<div class="mj-auth-tabs">';
     h += '<button type="button" data-auth="register" class="' + (reg ? 'on' : '') + '">تسجيل جديد</button>';
     h += '<button type="button" data-auth="login" class="' + (!reg ? 'on' : '') + '">دخول</button>';
@@ -189,7 +240,9 @@ textarea.mj-tall{min-height:260px}
     h += '<div class="mj-hp"><input id="mj-hp" name="hp" tabindex="-1" autocomplete="off"></div>';
     h += '<button class="mj-btn wide" type="submit">' + (reg ? 'أنشئ حسابي' : 'ادخل') + '</button>';
     h += '</form></div>';
-    $('mj-app').innerHTML = h;
+    $('mj-body').innerHTML = h;
+    $('mj-tabs').hidden = true;
+    $('mj-top').hidden = true;
 
     var tabs = document.querySelectorAll('[data-auth]');
     for (var i = 0; i < tabs.length; i++) tabs[i].onclick = function(){ renderAuth(this.getAttribute('data-auth')); };
@@ -203,9 +256,9 @@ textarea.mj-tall{min-height:260px}
       call(reg ? 'register' : 'login', body).then(function(res){
         state.token = res.token;
         state.member = res.member;
-        localStorage.setItem('mj_token', state.token);
+        try { localStorage.setItem('mj_token', state.token); } catch(e){}
         toast(reg ? 'أهلاً بيك في المجتمع.' : 'أهلاً بيك تاني.');
-        boot();
+        start();
       }).catch(function(err){
         busy(btn, false);
         toast(err.message, true);
@@ -215,25 +268,18 @@ textarea.mj-tall{min-height:260px}
 
   /* ------------------------------ الهيكل ------------------------------ */
 
-  var VIEWS = [['list','الخطب للتقييم'],['submit','قدّم خطبة'],['mine','خطبتي'],['exchange','تبادل الخبرات']];
-
-  function renderShell(){
-    var h = '<div class="mj-tabs">';
-    VIEWS.forEach(function(v){
-      h += '<button type="button" class="mj-tab ' + (state.view === v[0] ? 'on' : '') + '" data-view="' + v[0] + '">' + v[1] + '</button>';
-    });
-    h += '</div><div id="mj-body"><div class="mj-load">لحظة…</div></div>';
-    $('mj-app').innerHTML = h;
+  function markTab(view){
     var tabs = document.querySelectorAll('[data-view]');
-    for (var i = 0; i < tabs.length; i++) tabs[i].onclick = function(){ go(this.getAttribute('data-view')); };
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].className = 'mj-tab' + (tabs[i].getAttribute('data-view') === view ? ' on' : '');
+    }
   }
 
   function go(view, arg){
     state.view = view;
     state.current = arg || null;
-    var tabs = document.querySelectorAll('[data-view]');
-    for (var i = 0; i < tabs.length; i++) tabs[i].className = 'mj-tab' + (tabs[i].getAttribute('data-view') === view ? ' on' : '');
-    $('mj-body').innerHTML = '<div class="mj-load">لحظة…</div>';
+    markTab(view);
+    loading();
     if (view === 'list') return viewList();
     if (view === 'submit') return viewSubmit();
     if (view === 'mine') return viewMine();
@@ -241,19 +287,28 @@ textarea.mj-tall{min-height:260px}
     if (view === 'detail') return viewDetail(arg);
   }
 
+  function start(){
+    $('mj-top').hidden = false;
+    $('mj-tabs').hidden = false;
+    $('mj-who').textContent = 'أهلاً ' + (state.member ? state.member.name : '');
+    go(state.view === 'detail' ? 'list' : state.view);
+  }
+
   function boot(){
-    if (!state.token) { $('mj-top').hidden = true; renderAuth('register'); return; }
+    try { state.token = localStorage.getItem('mj_token') || ''; } catch(e){ state.token = ''; }
+    if (!state.token) { renderAuth('register'); return; }
+    loading('بنتأكد من حسابك');
     call('me', {}).then(function(res){
       state.member = res.member;
-      $('mj-top').hidden = false;
-      $('mj-who').textContent = 'أهلاً ' + res.member.name;
-      renderShell();
-      go(state.view === 'detail' ? 'list' : state.view);
-    }).catch(function(){
-      state.token = '';
-      localStorage.removeItem('mj_token');
-      $('mj-top').hidden = true;
-      renderAuth('login');
+      start();
+    }).catch(function(err){
+      if (err && /الجلسة/.test(err.message)) {
+        state.token = '';
+        try { localStorage.removeItem('mj_token'); } catch(e){}
+        renderAuth('login');
+        return;
+      }
+      showError('مش قادرين نوصل للخدمة دلوقتي. اتأكد من الإنترنت وجرّب تاني.', boot);
     });
   }
 
@@ -286,7 +341,9 @@ textarea.mj-tall{min-height:260px}
       $('mj-body').innerHTML = h;
       var btns = document.querySelectorAll('[data-open]');
       for (var i = 0; i < btns.length; i++) btns[i].onclick = function(){ go('detail', this.getAttribute('data-open')); };
-    }).catch(function(err){ $('mj-body').innerHTML = '<div class="mj-card"><div class="mj-empty">' + esc(err.message) + '</div></div>'; });
+    }).catch(function(err){
+      showError(err.message, retryLast);
+    });
   }
 
   function viewDetail(id){
@@ -358,7 +415,7 @@ textarea.mj-tall{min-height:260px}
           go('detail', k.id);
         }).catch(function(err){ busy(btn, false); toast(err.message, true); });
       };
-    }).catch(function(err){ $('mj-body').innerHTML = '<div class="mj-card"><div class="mj-empty">' + esc(err.message) + '</div></div>'; });
+    }).catch(function(err){ showError(err.message, retryLast); });
   }
 
   function wireScores(){
@@ -382,11 +439,27 @@ textarea.mj-tall{min-height:260px}
       btns[i].onclick = function(){
         var type = this.getAttribute('data-report');
         var id = this.getAttribute('data-id');
-        var reason = window.prompt('اكتب سبب البلاغ (١٠ حروف على الأقل):');
-        if (reason === null) return;
-        call('report', { targetType: type, targetId: id, reason: reason }).then(function(res){
-          toast(res.hidden ? 'تم البلاغ، والمحتوى اتحجب لحد ما نراجعه.' : 'تم البلاغ، هنراجعه.');
-        }).catch(function(err){ toast(err.message, true); });
+        var boxId = 'mj-rep-' + type + '-' + id;
+        var old = document.getElementById(boxId);
+        if (old) { old.parentNode.removeChild(old); return; }
+        var box = document.createElement('div');
+        box.id = boxId;
+        box.className = 'mj-rep';
+        box.innerHTML = '<textarea class="mj-in" maxlength="400" placeholder="اكتب سبب البلاغ (١٠ حروف على الأقل)"></textarea>' +
+          '<div class="mj-row" style="margin-top:8px"><button class="mj-btn small" type="button" data-send="1">أرسل البلاغ</button></div>';
+        this.parentNode.insertBefore(box, this.nextSibling);
+        var ta = box.querySelector('textarea');
+        var send = box.querySelector('[data-send]');
+        ta.focus();
+        send.onclick = function(){
+          var reason = ta.value.trim();
+          if (reason.length < 10) { toast('اكتب سبب البلاغ (١٠ حروف على الأقل).', true); return; }
+          busy(send, true);
+          call('report', { targetType: type, targetId: id, reason: reason }).then(function(res){
+            toast(res.hidden ? 'تم البلاغ، والمحتوى اتحجب لحد ما نراجعه.' : 'تم البلاغ، هنراجعه.');
+            if (box.parentNode) box.parentNode.removeChild(box);
+          }).catch(function(err){ busy(send, false); toast(err.message, true); });
+        };
       };
     }
   }
@@ -420,7 +493,7 @@ textarea.mj-tall{min-height:260px}
       ev.preventDefault();
       var btn = this.querySelector('button[type=submit]');
       var body = { title: $('mj-title').value, topic: $('mj-topic').value, text: ta.value, anon: $('mj-anon').checked ? 1 : 0 };
-      busy(btn, true);
+      busy(btn, true, 'بيتبعت…');
       call('submit', body).then(function(){
         busy(btn, false);
         toast('تم إرسال الخطبة للمراجعة.');
@@ -453,14 +526,14 @@ textarea.mj-tall{min-height:260px}
       $('mj-body').innerHTML = h;
       var btns = document.querySelectorAll('[data-open]');
       for (var i = 0; i < btns.length; i++) btns[i].onclick = function(){ go('detail', this.getAttribute('data-open')); };
-    }).catch(function(err){ $('mj-body').innerHTML = '<div class="mj-card"><div class="mj-empty">' + esc(err.message) + '</div></div>'; });
+    }).catch(function(err){ showError(err.message, retryLast); });
   }
 
   /* ------------------------------ تبادل الخبرات ------------------------------ */
 
   function viewExchange(){
     call('posts', {}).then(function(res){
-      state.posts = res.list || [];
+      var posts = res.list || [];
       var h = '<div class="mj-card"><h3>اكتب تجربة أو نصيحة أو سؤال</h3>';
       h += '<form id="mj-post-form">';
       h += '<select class="mj-in" id="mj-post-type"><option>نصيحة</option><option>تجربة</option><option>سؤال</option></select>';
@@ -468,10 +541,10 @@ textarea.mj-tall{min-height:260px}
       h += '<textarea class="mj-in" id="mj-post-text" maxlength="900" required></textarea>';
       h += '<button class="mj-btn wide" type="submit">انشر</button></form></div>';
 
-      if (!state.posts.length) {
+      if (!posts.length) {
         h += '<div class="mj-card"><div class="mj-empty">لسه مفيش مشاركات. ابدأ انت.</div></div>';
       }
-      state.posts.forEach(function(p){
+      posts.forEach(function(p){
         h += '<div class="mj-card">';
         h += '<div class="mj-meta"><span class="mj-chip">' + esc(p.type) + '</span><span>' + esc(p.author) + '</span><span>' + shortDate(p.created) + '</span></div>';
         h += '<p style="font-family:NM Amiri,serif;font-size:1.08rem;line-height:1.95;white-space:pre-wrap">' + esc(p.text) + '</p>';
@@ -492,7 +565,7 @@ textarea.mj-tall{min-height:260px}
       $('mj-post-form').onsubmit = function(ev){
         ev.preventDefault();
         var btn = this.querySelector('button[type=submit]');
-        busy(btn, true);
+        busy(btn, true, 'بيتبعت…');
         call('post', { type: $('mj-post-type').value, text: $('mj-post-text').value }).then(function(){
           busy(btn, false);
           toast('تم النشر.');
@@ -518,7 +591,7 @@ textarea.mj-tall{min-height:260px}
         };
       }
       wireReports();
-    }).catch(function(err){ $('mj-body').innerHTML = '<div class="mj-card"><div class="mj-empty">' + esc(err.message) + '</div></div>'; });
+    }).catch(function(err){ showError(err.message, retryLast); });
   }
 
   function shortDate(iso){
@@ -538,11 +611,15 @@ textarea.mj-tall{min-height:260px}
     call('logout', {}).catch(function(){}).then(function(){
       state.token = '';
       state.member = null;
-      localStorage.removeItem('mj_token');
-      $('mj-top').hidden = true;
+      try { localStorage.removeItem('mj_token'); } catch(e){}
       renderAuth('login');
     });
   };
+
+  var tabBtns = document.querySelectorAll('[data-view]');
+  for (var t = 0; t < tabBtns.length; t++) {
+    tabBtns[t].onclick = function(){ go(this.getAttribute('data-view')); };
+  }
 
   boot();
 })();
