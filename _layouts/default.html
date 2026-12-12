@@ -16,7 +16,7 @@
 <title>{{ ttl }}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 {% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
-<link rel="canonical" href="{{ page.url | absolute_url | replace: 'index.html', '' }}">
+<link rel="canonical" href="{% if page.canonical %}{{ page.canonical }}{% else %}{{ page.url | absolute_url | replace: 'index.html', '' }}{% endif %}">
 <link rel="alternate" type="application/rss+xml" title="نداء المنابر — RSS" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'sermon' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="ar_AR">
