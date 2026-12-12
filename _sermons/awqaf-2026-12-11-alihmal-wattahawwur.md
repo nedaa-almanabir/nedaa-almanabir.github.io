@@ -10,7 +10,7 @@ related: "khutbat-aljumua-alqadima.html"
 related_label: "خطبة الجمعة القادمة ١١ ديسمبر ٢٠٢٦: الإهمال والتهور وفضل رجب"
 ---
 
-**[نص وزارة الأوقاف كاملا كما ورد: اضغط هنا](/khutba-awqaf-2026-12-11-ministry-text.html)**
+**[موضوع الوزارة الأسبوعي والنص الرسمي على منصتها: من هنا](/khutba-awqaf-2026-12-11-ministry-text.html)**
 
 ### الخطبة الأولى
 
