@@ -4,6 +4,7 @@ title: "خطبة الجمعة: انتبه أنت في شهر رجب"
 topic: "المناسبات"
 summary: "خطبة جمعة عن شهر رجب: تعظيم حرمات الله في الزمان والإنسان، والحذر من الغفلة والصحبة السيئة، والاستعداد لرمضان، مع المخارج العملية."
 minutes: 22
+card_pdf: "/khutba-cards/khutba-intabih-anta-fi-shahr-rajab.pdf"
 needs_review: false
 related: "khutbat-aljumua-alqadima.html"
 related_label: "خطبة الجمعة القادمة ١١ ديسمبر ٢٠٢٦: الإهمال والتهور وفضل رجب"
