@@ -1,0 +1,37 @@
+name: zz-hikaya
+on:
+  push:
+    paths:
+      - '.github/workflows/zz-hikaya.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rename hikaya audio
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          mkdir -p hikaya
+          declare -A M=( [377325]=1 [363501]=2 [457581]=3 [423021]=4 )
+          for f in *.mp3; do
+            [ -f "$f" ] || continue
+            s=$(stat -c%s "$f")
+            n=${M[$s]:-}
+            if [ -n "$n" ]; then
+              if [ -f "hikaya/h$n.mp3" ]; then rm -f "$f"; else git mv "$f" "hikaya/h$n.mp3"; fi
+            fi
+          done
+          git add -A
+          git commit -m "hikaya: تسمية تسجيلات الحكايات في مجلد hikaya" || echo "no changes"
+          git push
+      - name: remove this workflow
+        run: |
+          set -e
+          git rm -q .github/workflows/zz-hikaya.yml
+          git commit -m "chore: إزالة workflow مؤقت"
+          git push
