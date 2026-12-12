@@ -29,7 +29,7 @@ jobs:
           cat > /tmp/gen.py <<'PY'
           import os, re, subprocess, sys
           base = 'https://nedaa-almanabir.github.io/'
-          DROP = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', 'khutba-awqaf-2026-12-04-adab-attariq-2.html', '404.html', 'index.html')
+          DROP = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html', 'index.html')
           
           def front(path):
               try:
