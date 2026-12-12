@@ -1,0 +1,33 @@
+name: zz-podcast-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/zz-podcast-fix.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rename episode one and patch feed
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          if [ -f podcast/2-ep01.mp3 ]; then git mv podcast/2-ep01.mp3 podcast/ep01.mp3; fi
+          if [ -f podcast/1-ep01.mp3 ]; then git rm -q podcast/1-ep01.mp3; fi
+          sed -i 's/length="7368664"/length="7400847"/' podcast.xml
+          sed -i 's|<itunes:duration>15:21</itunes:duration>|<itunes:duration>15:25</itunes:duration>|' podcast.xml
+          git add -A
+          git commit -m "podcast: تسمية الحلقة الأولى وتحديث طولها ومدتها في الفيد"
+          git push
+      - name: remove this workflow
+        run: |
+          set -e
+          git rm -q .github/workflows/zz-podcast-fix.yml
+          git commit -m "chore: إزالة workflow مؤقت بعد تصحيح البودكاست"
+          git push
