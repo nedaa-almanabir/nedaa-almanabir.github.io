@@ -1,12 +1,9 @@
 ---
 layout: sermon
-noindex: true
-sitemap: false
 title: "خطبة الجمعة: آداب الطريق (رواية ثانية) - حق الطريق وأمانة القيادة"
 topic: "الأخلاق"
 summary: "خطبة جمعة ثانية عن آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية، بأسلوب القصة والحوار: حق الطريق في السنة، والرحمة على الطريق، ولا تغضب، والطريق أمانة ونعمة، مع المخارج العملية."
 minutes: 22
-canonical: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq.html"
 needs_review: true
 pin: true
 version: "رواية ثانية"
