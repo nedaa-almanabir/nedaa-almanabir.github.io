@@ -26,8 +26,53 @@
       <title>نداء المنابر — بودكاست خطب الجمعة</title>
       <link>https://nedaa-almanabir.github.io/</link>
     </image>
-    <lastBuildDate>Fri, 11 Dec 2026 22:50:00 +0200</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 20:54:16 +0200</lastBuildDate>
     <generator>Nidaa al-Manabir podcast builder</generator>
+    <item>
+      <title>الاستقامة.. الثبات على الطريق حين تتغير الوجوه</title>
+      <itunes:title>الاستقامة.. الثبات على الطريق حين تتغير الوجوه</itunes:title>
+      <description>كيف يثبت القلب واللسان والعمل على الطاعة، وكيف يعود المرء بعد الفتور أو الزلة.</description>
+      <itunes:summary>كيف يثبت القلب واللسان والعمل على الطاعة، وكيف يعود المرء بعد الفتور أو الزلة.</itunes:summary>
+      <link>https://nedaa-almanabir.github.io/khutba-alistiqama-althabat.html</link>
+      <guid isPermaLink="false">nedaa-podcast-ep04</guid>
+      <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
+      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep04.mp3" length="6906819" type="audio/mpeg"/>
+      <itunes:duration>14:23</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>السلام تحية تفتح القلوب.. حق الرد وأدب البدء</title>
+      <itunes:title>السلام تحية تفتح القلوب.. حق الرد وأدب البدء</itunes:title>
+      <description>عن أثر السلام في صلة الناس، وأدب البدء ورد التحية في البيت والمجلس والطريق.</description>
+      <itunes:summary>عن أثر السلام في صلة الناس، وأدب البدء ورد التحية في البيت والمجلس والطريق.</itunes:summary>
+      <link>https://nedaa-almanabir.github.io/khutba-salam-tahiya-qulub.html</link>
+      <guid isPermaLink="false">nedaa-podcast-ep05</guid>
+      <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
+      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep05.mp3" length="6527312" type="audio/mpeg"/>
+      <itunes:duration>13:36</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>الرفق في الدعوة.. حين يكون القول أبلغ من الصوت</title>
+      <itunes:title>الرفق في الدعوة.. حين يكون القول أبلغ من الصوت</itunes:title>
+      <description>عن اختيار وقت النصيحة وكلماتها، والفرق بين الرفق وترك الحق، والقدوة قبل الكلام.</description>
+      <itunes:summary>عن اختيار وقت النصيحة وكلماتها، والفرق بين الرفق وترك الحق، والقدوة قبل الكلام.</itunes:summary>
+      <link>https://nedaa-almanabir.github.io/khutba-alrifq-fil-dawa.html</link>
+      <guid isPermaLink="false">nedaa-podcast-ep06</guid>
+      <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
+      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep06.mp3" length="7006711" type="audio/mpeg"/>
+      <itunes:duration>14:36</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+    </item>
     <item>
       <title>الإهمال والتهور.. استهانة بالإنسان وتهديد للأوطان</title>
       <itunes:title>الإهمال والتهور.. استهانة بالإنسان وتهديد للأوطان</itunes:title>
