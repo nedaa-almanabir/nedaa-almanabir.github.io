@@ -1,0 +1,34 @@
+name: zz-podcast-eps4-6
+on:
+  push:
+    paths:
+      - '.github/workflows/zz-podcast-eps4-6.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rename episodes four to six
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          for n in 4 5 6; do
+            for f in podcast/*-ep0$n.mp3; do
+              if [ -f "$f" ]; then git mv "$f" "podcast/ep0$n.mp3"; fi
+            done
+          done
+          git add -A
+          git commit -m "podcast: تسمية الحلقات ٤-٦ بعد الرفع"
+          git push
+      - name: remove this workflow
+        run: |
+          set -e
+          git rm -q .github/workflows/zz-podcast-eps4-6.yml
+          git commit -m "chore: إزالة workflow مؤقت بعد تسمية الحلقات"
+          git push
