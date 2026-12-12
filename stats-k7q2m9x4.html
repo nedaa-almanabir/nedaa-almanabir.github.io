@@ -71,8 +71,8 @@ sitemap: false
     var apps={},tot=0,ownTot=0;
     rs.forEach(function(r){
       var app=appName(r.tag_name||'');
-      if(!apps[app])apps[app]={};
       (r.assets||[]).forEach(function(a){
+        if(!apps[app])apps[app]={};
         var own=OWN[a.name]||0,net=Math.max(0,(a.download_count||0)-own);
         tot+=net;ownTot+=Math.min(own,a.download_count||0);
         var v=r.tag_name.replace(/^khatib-/,'');
@@ -81,7 +81,7 @@ sitemap: false
     });
     document.getElementById('gh').textContent=fmt(tot);
     var parts=[];
-    for(var app in apps){var vs=[],s=0;for(var v in apps[app]){vs.push(v+': '+fmt(apps[app][v]));s+=apps[app][v];}parts.push(app+' ('+fmt(s)+') — '+vs.join('، '));}
+    for(var app in apps){var vs=[],s=0;for(var v in apps[app]){vs.push(v+': '+fmt(apps[app][v]));s+=apps[app][v];}if(s>0)parts.push(app+' ('+fmt(s)+') — '+vs.join(', ').replace(',',','));}
     document.getElementById('ghb').textContent='التفصيل لكل تطبيق وإصدار: '+parts.join(' • ')+(ownTot?' — استُبعدت '+fmt(ownTot)+' تحميلات خاصة بك.':'');
   }).catch(function(){document.getElementById('gh').textContent='؟';});
 })();
