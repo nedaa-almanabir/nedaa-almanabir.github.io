@@ -6,6 +6,11 @@ summary: "خطبة جمعة عن طول الأمل: الفرق بين الرجا
 minutes: 21
 related: "topic-iman.html"
 related_label: "خطب العقيدة والإيمان على الموقع"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-tul-alamal.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-tul-alamal-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-tul-alamal-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-tul-alamal-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-tul-alamal-fil.html"
 ---
 
 ### الخطبة الأولى
