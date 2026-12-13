@@ -8,6 +8,11 @@ card_pdf: "/khutba-cards/khutba-intabih-anta-fi-shahr-rajab.pdf"
 needs_review: false
 related: "khutbat-aljumua-alqadima.html"
 related_label: "خطبة الجمعة القادمة ١١ ديسمبر ٢٠٢٦: الإهمال والتهور وفضل رجب"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-fil.html"
 ---
 
 ### الخطبة الأولى
