@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nedaa-almanabir.github.io/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://nedaa-almanabir.github.io/1-khutba-alihmal-wattahawwur-id.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://nedaa-almanabir.github.io/2-khutba-alihmal-wattahawwur-ur.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://nedaa-almanabir.github.io/3-khutba-alihmal-wattahawwur-ps.html</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://nedaa-almanabir.github.io/4-khutba-alihmal-wattahawwur-fil.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/abahath-namuzaj.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/about.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/adab-al-jumaa.html</loc><lastmod>2026-11-29</lastmod></url>
@@ -164,6 +160,10 @@
   <url><loc>https://nedaa-almanabir.github.io/khutba-alhayaa.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/khutba-alhijab-waliffa.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/khutba-alhilm-indalqudra.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-fil.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-id.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-ps.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-ur.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/khutba-alijb-walghurur.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/khutba-alijtihad-walrida-binatifa.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://nedaa-almanabir.github.io/khutba-alikhlas-amal-saghir-biniyya.html</loc><lastmod>2026-12-10</lastmod></url>
