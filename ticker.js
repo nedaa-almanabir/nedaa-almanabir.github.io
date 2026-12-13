@@ -121,3 +121,94 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+/* Nidaa al-Manabir: reader language, no embedded translation provider. */
+(() => {
+  'use strict';
+  const start = () => {
+  if (location.hostname !== 'nedaa-almanabir.github.io' || /Googlebot|GoogleOther|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider|Applebot/i.test(navigator.userAgent)) return;
+  const labels = { ar: 'العربية', id: 'Bahasa Indonesia', ur: 'اردو', ps: 'پښتو', fil: 'Filipino' };
+  const ui = {
+    ar: 'اقرأ بلغتك',
+    id: 'Baca dalam bahasa Anda',
+    ur: 'اپنی زبان میں پڑھیں',
+    ps: 'په خپله ژبه یې ولولئ',
+    fil: 'Basahin sa iyong wika'
+  };
+  const notes = { ar: 'تتوفر هذه اللغات لخطب مختارة. باقي الخطب متاحة بالعربية.', id: 'Bahasa ini tersedia untuk khutbah tertentu. Khutbah lainnya tersedia dalam bahasa Arab.', ur: 'یہ زبانیں منتخب خطبات کے لیے ہیں۔ باقی خطبات عربی میں دستیاب ہیں۔', ps: 'دا ژبې د ټاکلو خطبو لپاره شته. نورې خطبې په عربي ژبه دي.', fil: 'Available ang mga wikang ito sa piling khutbah. Nasa Arabic ang iba pang khutbah.' };
+  const normalize = value => {
+    const base = String(value || '').toLowerCase().split('-')[0];
+    return base === 'in' ? 'id' : base === 'tl' ? 'fil' : Object.hasOwn(labels, base) ? base : '';
+  };
+  let saved = normalize((document.cookie.match(/(?:^|;\s*)nm_lang=([a-z]+)(?:;|$)/) || [])[1]);
+  const save = lang => { document.cookie = `nm_lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`; };
+  const zones = { 'Asia/Jakarta':'id', 'Asia/Pontianak':'id', 'Asia/Makassar':'id', 'Asia/Jayapura':'id', 'Asia/Karachi':'ur', 'Asia/Kabul':'ps', 'Asia/Manila':'fil' };
+  const regions = { ID:'id', PK:'ur', AF:'ps', PH:'fil' };
+  const browser = (navigator.languages?.length ? navigator.languages : [navigator.language]).filter(Boolean);
+  let region = '';
+  try { region = new Intl.Locale(browser[0]).region || ''; } catch (_) {}
+  const preferred = browser.map(normalize).find(Boolean) || regions[region] || zones[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'ar';
+  const pageLang = document.documentElement.lang;
+  const links = {};
+  for (const node of document.querySelectorAll('head link[rel="alternate"][hreflang][href]')) {
+    const code = normalize(node.hreflang);
+    const url = new URL(node.href);
+    if (code && url.origin === location.origin && !url.search && !url.hash) links[code] = url.pathname;
+  }
+  // Following an original-Arabic link from a curated translation is a choice.
+  if (pageLang === 'ar' && document.referrer) {
+    try {
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin && ['id','ur','ps','fil'].some(code => links[code] === from.pathname)) { save('ar'); saved = 'ar'; }
+    } catch (_) {}
+  }
+  const lang = saved || preferred;
+  if (!saved && pageLang === 'ar' && lang !== 'ar' && links[lang] && links[lang] !== location.pathname) {
+    location.replace(links[lang] + location.hash);
+    return;
+  }
+  if (pageLang !== 'ar') {
+    // Curated translations have a pre-existing navigation bar. Do not translate them again.
+    for (const link of document.querySelectorAll('a[hreflang][href]')) {
+      const code = normalize(link.hreflang);
+      if (code && links[code] === new URL(link.href).pathname && new URL(link.href).origin === location.origin) {
+        link.addEventListener('click', () => save(code));
+      }
+    }
+    return;
+  }
+  const host = document.querySelector('main');
+  if (!host || !['id','ur','ps','fil'].every(code => links[code]) || document.getElementById('nm-reader-language')) return;
+  const nav = document.createElement('nav');
+  nav.id = 'nm-reader-language';
+  nav.lang = lang;
+  nav.dir = ['ar','ur','ps'].includes(lang) ? 'rtl' : 'ltr';
+  nav.setAttribute('aria-label', ui[lang]);
+  nav.style.cssText = 'margin:0 0 1rem;padding:.65rem .8rem;border:1px solid #e0d6bd;border-radius:.55rem;background:#faf6eb;color:#20302a';
+  const title = document.createElement('strong');
+  title.textContent = ui[lang];
+  nav.append(title);
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.25rem 0';
+  for (const code of Object.keys(labels)) {
+    const a = document.createElement('a');
+    a.textContent = labels[code];
+    a.lang = code;
+    a.dir = ['ar','ur','ps'].includes(code) ? 'rtl' : 'ltr';
+    if (code === 'ar') {
+      a.href = location.pathname + location.search + location.hash;
+      a.addEventListener('click', e => { save('ar'); if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); nav.lang = 'ar'; nav.dir = 'rtl'; title.textContent = ui.ar; note.textContent = notes.ar; nav.setAttribute('aria-label',ui.ar); } });
+    } else if (links[code]) {
+      a.href = links[code];
+      a.addEventListener('click', () => save(code));
+    }
+    row.append(a);
+  }
+  const note = document.createElement('small');
+  note.textContent = notes[lang];
+  nav.append(row, note);
+  host.prepend(nav);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
