@@ -23,15 +23,14 @@ jobs:
           strip() {
             dir=$1
             [ -d $dir ] || return 0
-            for f in $(ls -1 $dir | grep -E '^[0-9]+-' | sort -t- -k1,1nr); do
+            for f in $(ls -1 $dir | grep -E '^[0-9]+-' | sort -t- -k1,1n); do
               path=$dir/$f
               [ -f $path ] || continue
               target=$dir/$(echo $f | sed -E 's/^[0-9]+-//')
               if [ -e $target ]; then
-                git rm -q -f $path
-              else
-                git mv -f $path $target
+                git rm -q -f $target
               fi
+              git mv -f $path $target
               changed=1
             done
           }
