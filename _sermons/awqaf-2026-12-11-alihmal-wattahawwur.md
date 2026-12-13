@@ -9,6 +9,11 @@ minutes: 20
 topic_source: "وزارة الأوقاف المصرية (موضوع الجمعة)"
 related: "khutbat-aljumua-alqadima.html"
 related_label: "خطبة الجمعة القادمة ١١ ديسمبر ٢٠٢٦: الإهمال والتهور وفضل رجب"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-11-alihmal-wattahawwur.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-fil.html"
 ---
 
 **[موضوع الوزارة الأسبوعي والنص الرسمي على منصتها: من هنا](/khutba-awqaf-2026-12-11-ministry-text.html)**

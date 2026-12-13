@@ -17,6 +17,12 @@
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 {% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
 <link rel="canonical" href="{% if page.canonical %}{{ page.canonical }}{% else %}{{ page.url | absolute_url | replace: 'index.html', '' }}{% endif %}">
+{% if page.translation_id %}<link rel="alternate" hreflang="ar" href="{{ page.translation_ar }}">
+<link rel="alternate" hreflang="id" href="{{ page.translation_id }}">
+<link rel="alternate" hreflang="ur" href="{{ page.translation_ur }}">
+<link rel="alternate" hreflang="ps" href="{{ page.translation_ps }}">
+<link rel="alternate" hreflang="fil" href="{{ page.translation_fil }}">
+<link rel="alternate" hreflang="x-default" href="{{ page.translation_ar }}">{% endif %}
 <link rel="alternate" type="application/rss+xml" title="نداء المنابر — RSS" href="{{ '/feed.xml' | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == 'sermon' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="ar_AR">
