@@ -25,10 +25,9 @@ jobs:
             target=$(echo $f | sed -E 's/^[0-9]+-//')
             [ -z $target ] && continue
             if [ -e $target ]; then
-              git rm -q -f $f
-            else
-              git mv -f $f $target
+              git rm -q -f $target
             fi
+            git mv -f $f $target
             changed=1
           done
           for d in _layouts _sermons; do
@@ -37,10 +36,9 @@ jobs:
               [ -f $f ] || continue
               target=$(echo $f | sed -E 's#^(.*/)[0-9]+-#\1#')
               if [ -e $target ]; then
-                git rm -q -f $f
-              else
-                git mv -f $f $target
+                git rm -q -f $target
               fi
+              git mv -f $f $target
               changed=1
             done
           done
