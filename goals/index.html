@@ -85,8 +85,31 @@ input.s{width:100%;padding:11px;border:1px solid #cdd8d2;border-radius:10px;font
 #goalFx .gfx-flash{position:absolute;inset:0;background:#fff;opacity:0}
 #goalFx .gfx-tap{position:absolute;left:0;right:0;bottom:-26px;text-align:center;color:#9fc3b4;
   font-size:12px;font-family:system-ui,sans-serif}
+
+/* ===== اختيار الفريق أول تشغيل ===== */
+#pickFx{position:fixed;inset:0;z-index:98;display:none;flex-direction:column;background:#0b3d2e;color:#fff;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px 14px 10px}
+#pickFx.on{display:flex}
+#pickFx h2{margin:6px 0 4px;font-size:20px;color:#ffd54a}
+#pickFx p{margin:0 0 12px;font-size:13px;color:#cfe3da;line-height:1.6}
+#pickFx .pk-search{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid #2f6b55;
+  background:#0f4a38;color:#fff;font-size:15px;font-family:inherit;margin-bottom:10px}
+#pickFx .pk-search::placeholder{color:#8fb8a8}
+#pickFx .pk-list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}
+#pickFx .pk-row{display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid #14503c;cursor:pointer}
+#pickFx .pk-row img{width:28px;height:28px;object-fit:contain;flex:0 0 28px}
+#pickFx .pk-row span{flex:1;font-size:15px;font-weight:600}
+#pickFx .pk-row i{font-style:normal;font-size:20px;color:#5f8d7b;padding:0 4px}
+#pickFx .pk-row.on i{color:#ffd54a}
+#pickFx .pk-row.on span{color:#ffd54a}
+#pickFx .pk-foot{display:flex;gap:10px;padding-top:10px}
+#pickFx button{border:0;border-radius:999px;padding:12px 18px;font-size:15px;font-weight:800;font-family:inherit}
+#pickFx #pkDone{flex:1;background:#ffd54a;color:#0b3d2e}
+#pickFx #pkSkip{background:transparent;color:#9fc3b4;border:1px solid #2f6b55}
+#pickFx .pk-empty{padding:20px 8px;color:#9fc3b4;font-size:14px}
 </style></head><body>
 <div id="toast"></div>
+<div id="apkdl" style="margin:8px 12px 0;padding:9px 12px;border-radius:12px;background:#0f4a38;border:1px solid #2f6b55;font-size:13px;color:#cfe3da">تحميل نسخة أندرويد: <a href="../dl/goals-1.7.apk" style="color:#ffd54a;font-weight:800">goals-1.7.apk</a> · <a href="../dl/goals-version.json" style="color:#8fd3b6">الإصدار 1.7</a></div>
 <div id="goalFx" aria-hidden="true">
   <div class="gfx-wrap">
     <svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice">
@@ -205,6 +228,14 @@ input.s{width:100%;padding:11px;border:1px solid #cdd8d2;border-radius:10px;font
       <div class="gfx-chip" id="gChip">⚽ <b>محمد</b> — الدقيقة ٦٧</div>
     </div>
   </div>
+</div>
+
+<div id="pickFx" aria-hidden="true">
+  <h2>اختر فريقك</h2>
+  <p>اختار فريقك المفضّل وهتلاقي إشعار أول ما يسجّل أو يستقبل هدف، ومشهد الجول الكرتوني.</p>
+  <input id="pkSearch" class="pk-search" type="search" placeholder="دوّر على اسم الفريق..." autocomplete="off">
+  <div class="pk-list" id="pkList"></div>
+  <div class="pk-foot"><button id="pkDone">تم</button><button id="pkSkip">بعدين</button></div>
 </div>
 
 <header><h1><span>⚽ أهداف</span><small id="upd"></small></h1>
@@ -670,6 +701,68 @@ sync();if(N){try{N.setSpeak(ld("speak",false));N.setPrayer(ld("prayer",true))}ca
   },true);
 
   window.goalFx=goalFx;
+})();
+
+/* ===== شاشة اختيار الفريق: تظهر أول تشغيل لما مفيش فريق مفضّل ===== */
+(function(){
+  var el=null,poll=null,tries=0;
+  function P(id){return document.getElementById(id)}
+  function pool(){
+    var seen={},out=[];
+    function add(t,lid){
+      if(!t||!t.n||seen[t.id])return; seen[t.id]=1;
+      out.push({id:t.id,n:t.n,logo:t.logo||"",eg:lid==="e552"||lid==="e6994"||lid==="e6995"});
+    }
+    (events||[]).forEach(function(m){add(m.h,m.lid);add(m.a,m.lid)});
+    if(!out.length&&teams){Object.keys(teams).forEach(function(k){add({id:k,n:teams[k].n,logo:teams[k].logo})})}
+    out.sort(function(a,b){return (b.eg?1:0)-(a.eg?1:0)||a.n.localeCompare(b.n,"ar")});
+    return out;
+  }
+  function row(t){
+    var on=favs.indexOf(t.id)>=0;
+    return '<div class="pk-row'+(on?' on':'')+'" data-t="'+t.id+'">'+
+      (t.logo?'<img src="'+t.logo+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<img alt="">')+
+      '<span>'+t.n+'</span><i>'+(on?'★':'☆')+'</i></div>';
+  }
+  function paint(){
+    if(!el)return;
+    var q=(P("pkSearch").value||"").trim();
+    var list=pool().filter(function(t){return !q||t.n.indexOf(q)>=0});
+    var box=P("pkList");
+    if(!pool().length){box.innerHTML='<div class="pk-empty">بيحمّل قائمة الفرق... استنى ثانية.</div>'}
+    else if(!list.length){box.innerHTML='<div class="pk-empty">مفيش فريق بالاسم ده. جرّب اسم تاني.</div>'}
+    else box.innerHTML=list.map(row).join("");
+  }
+  function toggle(id){
+    var i=favs.indexOf(id);
+    if(i>=0)favs.splice(i,1);else favs.push(id);
+    sv("favs",favs); try{sync()}catch(e){} try{render()}catch(e){}
+    paint();
+  }
+  function open(){
+    if(!el){
+      el=P("pickFx");
+      P("pkList").addEventListener("click",function(e){
+        var r=e.target.closest?e.target.closest(".pk-row"):null;
+        if(r)toggle(r.getAttribute("data-t"));
+      });
+      P("pkSearch").addEventListener("input",paint);
+      P("pkDone").addEventListener("click",close);
+      P("pkSkip").addEventListener("click",close);
+    }
+    el.classList.add("on"); el.setAttribute("aria-hidden","false");
+    paint();
+    clearInterval(poll); tries=0;
+    poll=setInterval(function(){ tries++; paint(); if(tries>12||pool().length)clearInterval(poll); },1500);
+  }
+  function close(){
+    if(!el)return;
+    clearInterval(poll);
+    el.classList.remove("on"); el.setAttribute("aria-hidden","true");
+  }
+  window.showPick=open;
+  // أول تشغيل: مفيش فريق مفضّل
+  if(!favs.length) setTimeout(open,700);
 })();
 
 </script></body></html>
