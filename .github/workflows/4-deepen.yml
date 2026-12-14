@@ -1,0 +1,34 @@
+name: deepen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deepen
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            for f in .github/*deepen*.py; do echo "running $f"; python3 "$f"; done
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: deepen thin pages"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
