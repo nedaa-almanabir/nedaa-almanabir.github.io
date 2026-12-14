@@ -6,6 +6,11 @@ summary: "خطبة جمعة عن التنطع والغلو في الدين: مع
 minutes: 22
 related: "topic-ibadat.html"
 related_label: "خطب الجمعة في هذا الباب"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-din-yusr.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-din-yusr-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-din-yusr-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-din-yusr-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-din-yusr-fil.html"
 ---
 
 ### الخطبة الأولى
