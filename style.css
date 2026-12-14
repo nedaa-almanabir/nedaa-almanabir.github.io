@@ -68,7 +68,7 @@ ul.topics li::before,ul.links li::before{content:"\25C8";color:var(--gold);posit
 .featured p{margin:6px 0}
 .featured .btn{margin-top:8px}
 @media print{
-.nav,.bar,.topic,.chips,.note,.foot,label.lbl,input,.count,.cards,.featured .btn,ul.links,h3.sr-only{display:none!important}
+.nav,.bar,.topic,.chips,.note,.foot,.shb,label.lbl,input,.count,.cards,.featured .btn,ul.links,h3.sr-only{display:none!important}
 body{background:#fff}
 .card{max-width:none;padding:0}
 .hero{padding:10px 0;border:none;background:none;color:#000;box-shadow:none;border-radius:0}
@@ -123,7 +123,7 @@ h2{font-size:1.35rem}
 html,body{background:#fff!important;color:#000!important}
 body{font-size:12pt;line-height:1.9}
 .card{max-width:none;margin:0;padding:0;border:0}
-.hero,.nav,.bar,.share,.foot,.lbl,#q,.chips,#list,.count,.empty,.rcard,.rsheet,.featured,main>h2,ul.links,iframe{display:none!important}
+.hero,.nav,.bar,.share,.shb,.foot,.lbl,#q,.chips,#list,.count,.empty,.rcard,.rsheet,.featured,main>h2,ul.links,iframe{display:none!important}
 .stitle{font-size:16pt;margin:0 0 6pt;color:#000}
 .topic,.meta{color:#444;font-size:10pt}
 #sermon-body{--psz:12pt}
