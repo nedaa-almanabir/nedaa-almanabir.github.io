@@ -1,4 +1,4 @@
-/*v4*/
+/*v5*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -65,15 +65,16 @@
 
     /* مقتطف */
     var excerpt = (o.excerpt || '').trim().slice(0,120);
-    if (excerpt) {
+    var room = (H - 520) - (afterTitle + 92);
+    if (excerpt && room > 80) {
       c.strokeStyle = 'rgba(230,200,120,.5)'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(W / 2 - 90, afterTitle + 24); c.lineTo(W / 2 + 90, afterTitle + 24); c.stroke();
-      var maxLines = (ls.length >= 4) ? 2 : 3, qf = 44, ql, qy = afterTitle + 92, limit = H - 520;
+      var maxLines = room > 200 ? 3 : 2, qf = 44, ql, qy = afterTitle + 92;
       do {
         c.font = '400 ' + qf + 'px Amiri,serif';
         ql = wrap(c, '«' + excerpt + '»', W - 240);
         qf -= 2;
-      } while ((ql.length > maxLines || qy + Math.min(ql.length, maxLines) * qf * 1.55 > limit) && qf > 26);
+      } while ((ql.length > maxLines || qy + Math.min(ql.length, maxLines) * qf * 1.55 > H - 520) && qf > 26);
       c.font = '400 ' + (qf + 2) + 'px Amiri,serif';
       c.fillStyle = '#fdf7e3';
       var qh = (qf + 2) * 1.55;
