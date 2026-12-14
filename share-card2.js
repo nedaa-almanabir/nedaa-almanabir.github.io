@@ -1,4 +1,4 @@
-/*v5*/
+/*v6*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -45,40 +45,31 @@
     c.fillText('نداء المنابر', W / 2, 160);
     star(c, W / 2, 218, 30, '#e6c878');
 
-    /* العنوان */
+    /* العنوان: منطقة ثابتة 240..650، لا تتجاوز ٤ أسطر */
     c.fillStyle = '#fff';
-    var fs = 74, ls;
-    do { c.font = '700 ' + fs + 'px Amiri,serif'; ls = wrap(c, o.title || '', W - 220); fs -= 4; } while (ls.length > 5 && fs > 34);
-    var lh = fs * 1.42;
-    var ty = 300;
-    ls.forEach(function (l, i) { c.fillText(l, W / 2, ty + i * lh); });
-
-    var afterTitle = ty + ls.length * lh + 18;
+    var fs = 76, ls;
+    do { c.font = '700 ' + fs + 'px Amiri,serif'; ls = wrap(c, o.title || '', W - 200); fs -= 3; } while (ls.length > 4 && fs > 30);
+    var lh = Math.min(fs * 1.42, 380 / Math.max(ls.length, 1));
+    ls.forEach(function (l, i) { c.fillText(l, W / 2, 260 + i * lh); });
 
     /* التاريخ */
     var dstr = fmtDate(o.date);
     if (dstr) {
       c.fillStyle = '#e6c878'; c.font = '400 34px Amiri,serif';
-      c.fillText(dstr, W / 2, afterTitle + 26);
-      afterTitle += 60;
+      c.fillText(dstr, W / 2, 690);
     }
 
-    /* مقتطف */
-    var excerpt = (o.excerpt || '').trim().slice(0,120);
-    var room = (H - 520) - (afterTitle + 92);
-    if (excerpt && room > 80) {
+    /* المقتطف: منطقة ثابتة 740..900، سطران كحد أقصى */
+    var excerpt = (o.excerpt || '').trim().slice(0, 130);
+    if (excerpt) {
       c.strokeStyle = 'rgba(230,200,120,.5)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(W / 2 - 90, afterTitle + 24); c.lineTo(W / 2 + 90, afterTitle + 24); c.stroke();
-      var maxLines = room > 200 ? 3 : 2, qf = 44, ql, qy = afterTitle + 92;
-      do {
-        c.font = '400 ' + qf + 'px Amiri,serif';
-        ql = wrap(c, '«' + excerpt + '»', W - 240);
-        qf -= 2;
-      } while ((ql.length > maxLines || qy + Math.min(ql.length, maxLines) * qf * 1.55 > H - 520) && qf > 26);
+      c.beginPath(); c.moveTo(W / 2 - 90, 730); c.lineTo(W / 2 + 90, 730); c.stroke();
+      var qf = 42, ql;
+      do { c.font = '400 ' + qf + 'px Amiri,serif'; ql = wrap(c, '«' + excerpt + '»', W - 220); qf -= 2; } while (ql.length > 2 && qf > 24);
       c.font = '400 ' + (qf + 2) + 'px Amiri,serif';
       c.fillStyle = '#fdf7e3';
-      var qh = (qf + 2) * 1.55;
-      ql.slice(0, maxLines).forEach(function (l, i) { c.fillText(l, W / 2, qy + i * qh); });
+      var qh = (qf + 2) * 1.5;
+      ql.slice(0, 2).forEach(function (l, i) { c.fillText(l, W / 2, 800 + i * qh); });
     }
 
     /* QR + التذييل */
