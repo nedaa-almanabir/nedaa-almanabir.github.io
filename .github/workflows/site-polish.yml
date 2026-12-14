@@ -142,6 +142,9 @@ jobs:
           if __name__ == '__main__':
               main()
           PY
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
           python3 - <<'PY'
           import re
           p='style.css'; s=open(p,encoding='utf-8').read()
@@ -160,10 +163,7 @@ jobs:
                   open('tahmil-alkhutab.html','w',encoding='utf-8').write(t)
                   print('tahmil: archive linked')
           PY
-          for attempt in 1 2 3 4; do
-            git fetch -q origin main
-            git reset -q --hard origin/main
-            python3 /tmp/build_archive.py
+          python3 /tmp/build_archive.py
             if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
             git add -A
             git commit -q -m "Auto: polish archive and print"
