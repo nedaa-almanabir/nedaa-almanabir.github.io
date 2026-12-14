@@ -74,7 +74,7 @@ if(minus)minus.addEventListener('click',function(){if(st>0){st--;ap();}});
 if(pr)pr.addEventListener('click',function(){window.print();});})();
 (function(){var sh=document.getElementById('share-sermon');if(!sh)return;sh.addEventListener('click',function(){var u=location.href;var t=(document.querySelector('main .stitle')||{}).textContent||document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){var o=sh.textContent;sh.textContent='تم نسخ الرابط';setTimeout(function(){sh.textContent=o;},2000);}).catch(function(){window.prompt('انسخ الرابط:',u);});}else{window.prompt('انسخ الرابط:',u);}});})();
 </script>
-<script src="{{ '/share-card2.js' | relative_url }}"></script>
+<script src="{{ '/share-card3.js' | relative_url }}"></script>
 <script src="{{ '/share-lines.js' | relative_url }}" defer></script>
 <script src="{{ '/wajib.js' | relative_url }}" defer></script>
 <script src="{{ '/reader-mode.js' | relative_url }}" defer></script>
