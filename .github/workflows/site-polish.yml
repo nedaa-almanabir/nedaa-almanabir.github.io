@@ -1,0 +1,175 @@
+name: site-polish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-polish
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: polish'; then echo "skip: own commit"; exit 0; fi
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          cat > /tmp/build_archive.py <<'PY'
+          import os, re, glob, subprocess, html, datetime, json
+
+          AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+          AR_DAYS = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+
+          def ar_digits(s):
+              return str(s).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+          def front(path):
+              t = open(path, encoding='utf-8').read()
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              d = {}
+              if m:
+                  for line in m.group(1).splitlines():
+                      if ':' in line:
+                          k, v = line.split(':', 1)
+                          v = v.strip()
+                          if len(v) > 1 and v[0] == '"' and v[-1] == '"':
+                              v = v[1:-1]
+                          d[k.strip()] = v
+              return d
+
+          def pub_date(path, slug):
+              d = front(path).get('date', '')
+              m = re.search(r'(\d{4}-\d{2}-\d{2})', d or '') or re.search(r'(\d{4}-\d{2}-\d{2})', slug)
+              if m:
+                  return m.group(1)
+              out = subprocess.run(['git', 'log', '--diff-filter=A', '--format=%cs', '--', path],
+                                   capture_output=True, text=True).stdout.split()
+              return out[-1] if out else ''
+
+          def fmt(d):
+              try:
+                  y, m, dd = [int(x) for x in d.split('-')]
+                  wd = datetime.date(y, m, dd).weekday()
+                  return '%s %s %s %s' % (AR_DAYS[wd], ar_digits(dd), AR_MONTHS[m - 1], ar_digits(y))
+              except Exception:
+                  return ''
+
+          def main():
+              rows = []
+              for path in sorted(glob.glob('_sermons/*.md')):
+                  fm = front(path)
+                  slug = os.path.basename(path)[:-3]
+                  if str(fm.get('sitemap', '')).lower() == 'false':
+                      continue
+                  if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                      continue
+                  if str(fm.get('app', '')).lower() == 'false' and not fm.get('title'):
+                      continue
+                  date = pub_date(path, slug)
+                  if not date:
+                      continue
+                  title = fm.get('title') or slug
+                  topic = fm.get('topic') or 'المناسبات'
+                  pdf = 'downloads/%s.pdf' % slug
+                  rows.append({'slug': slug, 'title': title, 'topic': topic, 'date': date,
+                               'summary': fm.get('summary', ''),
+                               'pdf': pdf if os.path.exists(pdf) else ''})
+              rows.sort(key=lambda r: (r['date'], r['slug']), reverse=True)
+              topics = []
+              for r in rows:
+                  if r['topic'] not in topics:
+                      topics.append(r['topic'])
+              topics.sort()
+              with_pdf = sum(1 for r in rows if r['pdf'])
+
+              tpl = open('tahmil-alkhutab.html', encoding='utf-8').read()
+              head_end = tpl.find('<main')
+              tail_start = tpl.find('</main>') + len('</main>')
+              head, tail = tpl[:head_end], tpl[tail_start:]
+              head = re.sub(r'<title>.*?</title>', '<title>أرشيف الخطب بالتاريخ والموضوع | نداء المنابر</title>', head, count=1, flags=re.S)
+              head = re.sub(r'<meta name="description" content="[^"]*"',
+                            '<meta name="description" content="أرشيف كل خطب موقع نداء المنابر مرتبًا بالتاريخ والموضوع، مع تحميل كل خطبة PDF جاهزًا للطباعة.">',
+                            head, count=1)
+              head = head.replace('aria-current="page"', '', 0)
+
+              chips = ['<button type="button" class="ktab on" data-c="all">الكل (%s)</button>' % ar_digits(len(rows))]
+              for t in topics:
+                  n = sum(1 for r in rows if r['topic'] == t)
+                  chips.append('<button type="button" class="ktab" data-c="%s">%s (%s)</button>' % (html.escape(t), html.escape(t), ar_digits(n)))
+
+              years = {}
+              for r in rows:
+                  years.setdefault(r['date'][:4], []).append(r)
+
+              sections = []
+              for y in sorted(years, reverse=True):
+                  items = []
+                  for r in years[y]:
+                      pdf = (' <a href="%s" download>PDF</a>' % r['pdf']) if r['pdf'] else ''
+                      items.append('<li data-t="%s" data-topic="%s"><a href="khutba-%s.html">%s</a> <span class="n">%s · %s</span>%s</li>' % (
+                          html.escape(r['title'] + ' ' + r['topic'] + ' ' + r['summary'], quote=True), html.escape(r['topic'], quote=True),
+                          r['slug'], html.escape(r['title']), fmt(r['date']), html.escape(r['topic']), pdf))
+                  sections.append('<section class="ksec" data-c="%s"><h3>%s</h3><ul class="links">%s</ul></section>' % (
+                      y, ar_digits(y), ''.join(items)))
+
+              body = '''<main>
+          <h1>أرشيف الخطب: كل خطبة بتاريخها وموضوعها</h1>
+          <p>هذه الصفحة فهرس كامل لخطب الموقع: كل خطبة بتاريخ نشرها وموضوعها، ومعها ملف PDF جاهز للطباعة على ورق A4. رتّبناها من الأحدث إلى الأقدم، وتستطيع تصفية القائمة بالموضوع أو البحث بكلمة من العنوان. الملفات هنا هي نفس نص الخطبة المنشور على الموقع، بلا زيادة ولا حذف، حتى تطبعها أو تقرأها بلا إنترنت.</p>
+          <p class="note" aria-live="polite">عدد الخطب: <b id="kcount">%s</b> · الموضوعات: %s · خطب لها ملف PDF: %s</p>
+          <style>.ktab{background:#fff;color:#1b6b52;border:2px solid #e3c878;border-radius:20px;padding:8px 16px;font:inherit;cursor:pointer}.ktab.on{background:#1b6b52;color:#f9edc0;border-color:#e3c878}.ktab:focus-visible,#asearch:focus-visible{outline:3px solid #e3c878;outline-offset:2px}.ksec h3{border-right:5px solid #1b6b52;padding-right:10px}.links li .n{color:#6b6b6b;font-size:.92em;margin:0 6px}</style>
+          <div class="kfilter" id="kfilter">
+          <label for="asearch" style="display:block;font-weight:bold;margin:6px 0">ابحث في الأرشيف</label>
+          <input id="asearch" type="search" placeholder="اكتب كلمة من العنوان أو الموضوع..." style="width:100%%;box-sizing:border-box;padding:12px 14px;font-size:1.05em;border:2px solid #e3c878;border-radius:12px;background:#fffdf5;font-family:inherit">
+          <div class="ktabs" aria-label="تصفية بالموضوع" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">%s</div>
+          </div>
+          %s
+          <script>
+          (function(){var q=document.getElementById('asearch'),tabs=document.querySelectorAll('.ktab'),secs=document.querySelectorAll('.ksec'),cnt=document.getElementById('kcount'),cur='all';
+          function apply(){var s=(q.value||'').trim(),n=0;secs.forEach(function(sec){sec.querySelectorAll('li').forEach(function(li){var okT=!s||(li.getAttribute('data-t')||'').indexOf(s)>-1;var okC=(cur==='all')||li.getAttribute('data-topic')===cur;li.hidden=!(okT&&okC);if(!li.hidden)n++;});sec.hidden=!sec.querySelector('li:not([hidden])');});cnt.textContent=n;}
+          tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');cur=b.getAttribute('data-c');apply();});});
+          q.addEventListener('input',apply);})();
+          </script>
+          </main>''' % (ar_digits(len(rows)), ar_digits(len(topics)), ar_digits(with_pdf), ''.join(chips), ''.join(sections))
+              open('arsif-alkhutab.html', 'w', encoding='utf-8').write(head + body + tail)
+              print('archive: %d sermons, %d topics, %d with pdf' % (len(rows), len(topics), with_pdf))
+
+          if __name__ == '__main__':
+              main()
+          PY
+          python3 - <<'PY'
+          import re
+          p='style.css'; s=open(p,encoding='utf-8').read()
+          if '.shb' not in s:
+              s=s.replace('.nav,.bar,.topic,.chips,.note,.foot,label.lbl,input,.count,.cards,.featured .btn,ul.links,h3.sr-only{display:none!important}',
+                          '.nav,.bar,.topic,.chips,.note,.foot,.shb,label.lbl,input,.count,.cards,.featured .btn,ul.links,h3.sr-only{display:none!important}',1)
+              s=s.replace('.hero,.nav,.bar,.share,.foot,','.hero,.nav,.bar,.share,.shb,.foot,',1)
+              open(p,'w',encoding='utf-8').write(s)
+              print('style.css: .shb hidden in print')
+          t=open('tahmil-alkhutab.html',encoding='utf-8').read()
+          if 'arsif-alkhutab.html' not in t:
+              i=t.find('<p class="callout">')
+              if i>0:
+                  link='<p class="callout"><b>أرشيف الخطب</b> بالتاريخ والموضوع مع تحميل كل خطبة PDF: <a href="arsif-alkhutab.html">افتح الأرشيف الكامل</a>.</p>\n'
+                  t=t[:i]+link+t[i:]
+                  open('tahmil-alkhutab.html','w',encoding='utf-8').write(t)
+                  print('tahmil: archive linked')
+          PY
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/build_archive.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: polish archive and print"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
