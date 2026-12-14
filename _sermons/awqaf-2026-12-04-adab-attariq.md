@@ -11,6 +11,11 @@ related: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq
 related_label: "رواية ثانية من الخطبة"
 app_id: "awqaf-2026-12-04-z-adab-attariq"
 topic_source: "وزارة الأوقاف المصرية (موضوع الجمعة)"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq-fil.html"
 ---
 
 > **تنويه:** غيّرت وزارة الأوقاف موضوع خطبة هذه الجمعة (٤ ديسمبر ٢٠٢٦) إلى «آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية الخاطئة»، وتم تحديث الخطبة لتوافق الموضوع الجديد.
