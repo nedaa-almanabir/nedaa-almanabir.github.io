@@ -1,4 +1,4 @@
-/*v3*/
+/*v4*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -48,12 +48,12 @@
     /* العنوان */
     c.fillStyle = '#fff';
     var fs = 74, ls;
-    do { c.font = '700 ' + fs + 'px Amiri,serif'; ls = wrap(c, o.title || '', W - 220); fs -= 4; } while (ls.length > 4 && fs > 40);
+    do { c.font = '700 ' + fs + 'px Amiri,serif'; ls = wrap(c, o.title || '', W - 220); fs -= 4; } while (ls.length > 5 && fs > 34);
     var lh = fs * 1.42;
     var ty = 300;
-    ls.slice(0, 5).forEach(function (l, i) { c.fillText(l, W / 2, ty + i * lh); });
+    ls.forEach(function (l, i) { c.fillText(l, W / 2, ty + i * lh); });
 
-    var afterTitle = ty + Math.min(ls.length, 5) * lh + 18;
+    var afterTitle = ty + ls.length * lh + 18;
 
     /* التاريخ */
     var dstr = fmtDate(o.date);
