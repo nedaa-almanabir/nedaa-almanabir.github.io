@@ -1,4 +1,4 @@
-/*v6*/
+/*v7*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -74,18 +74,18 @@
 
     /* QR + التذييل */
     c.fillStyle = 'rgba(255,255,255,.9)'; c.font = '400 30px Amiri,serif';
-    c.fillText('اقرأ الخطبة كاملة', W / 2, H - 470);
+    c.fillText('اقرأ الخطبة كاملة', W / 2, H - 410);
 
     if (o.qr) {
-      var s = 200, qx = (W - s) / 2, qy2 = H - 440;
+      var s = 200, qx = (W - s) / 2, qy2 = H - 390;
       c.fillStyle = '#fff'; c.fillRect(qx - 12, qy2 - 12, s + 24, s + 24);
       try { c.drawImage(o.qr, qx, qy2, s, s); } catch (e) {}
     }
 
     c.fillStyle = '#e6c878'; c.font = '400 32px Amiri,serif';
-    c.fillText('nedaa-almanabir.github.io', W / 2, H - 180);
+    c.fillText('nedaa-almanabir.github.io', W / 2, H - 160);
     c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '400 26px Amiri,serif';
-    c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر', W / 2, H - 132);
+    c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر', W / 2, H - 112);
     return cv;
   };
 
