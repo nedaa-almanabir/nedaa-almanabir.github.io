@@ -6,6 +6,11 @@ summary: "خطبة جمعة عن نعمة الأمن: كيف يذكرها الق
 minutes: 21
 related: "topic-mujtama.html"
 related_label: "خطب الأسرة والمجتمع على الموقع"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-nimat-alamn.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-fil.html"
 ---
 
 ### الخطبة الأولى
