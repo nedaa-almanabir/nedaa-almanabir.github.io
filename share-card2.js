@@ -1,4 +1,4 @@
-/*v2*/
+/*v3*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -68,11 +68,16 @@
     if (excerpt) {
       c.strokeStyle = 'rgba(230,200,120,.5)'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(W / 2 - 90, afterTitle + 24); c.lineTo(W / 2 + 90, afterTitle + 24); c.stroke();
-      var qf = 44, ql;
-      do { c.font = '400 ' + qf + 'px Amiri,serif'; ql = wrap(c, '«' + excerpt + '»', W - 240); qf -= 2; } while (ql.length > 4 && qf > 30);
+      var maxLines = (ls.length >= 4) ? 2 : 3, qf = 44, ql, qy = afterTitle + 92, limit = H - 520;
+      do {
+        c.font = '400 ' + qf + 'px Amiri,serif';
+        ql = wrap(c, '«' + excerpt + '»', W - 240);
+        qf -= 2;
+      } while ((ql.length > maxLines || qy + Math.min(ql.length, maxLines) * qf * 1.55 > limit) && qf > 26);
+      c.font = '400 ' + (qf + 2) + 'px Amiri,serif';
       c.fillStyle = '#fdf7e3';
-      var qy = afterTitle + 96, qh = qf * 1.55;
-      ql.slice(0, 4).forEach(function (l, i) { c.fillText(l, W / 2, qy + i * qh); });
+      var qh = (qf + 2) * 1.55;
+      ql.slice(0, maxLines).forEach(function (l, i) { c.fillText(l, W / 2, qy + i * qh); });
     }
 
     /* QR + التذييل */
