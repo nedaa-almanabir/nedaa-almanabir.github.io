@@ -1,0 +1,38 @@
+name: fix-uploaded-names
+on:
+  push:
+    paths:
+      - '.github/workflows/*fixnames.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-uploaded-names
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: strip upload number prefix
+        run: |
+          set -e
+          for dir in khatib .; do
+            for n in khatib-2.6.apk version.json dl.html khatib-app.html; do
+              for f in "$dir"/[0-9]-"$n"; do
+                [ -f "$f" ] || continue
+                case "$dir:$n" in
+                  khatib:khatib-2.6.apk|khatib:version.json|khatib:dl.html|.:khatib-app.html) ;;
+                  *) continue ;;
+                esac
+                git mv -f "$f" "$dir/$n"
+                echo "renamed $f -> $dir/$n"
+              done
+            done
+          done
+          git config user.name "apk-bot"
+          git config user.email "apk-bot@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Auto: publish khatib 2.6"
+          git pull --rebase origin main
+          git push origin HEAD:main
