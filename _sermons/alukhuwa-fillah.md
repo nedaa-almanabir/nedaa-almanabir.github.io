@@ -6,6 +6,11 @@ summary: "خطبة جمعة عملية عن الأخوة في الله: أساس
 minutes: 18
 related: "topic-mujtama.html"
 related_label: "خطب الأسرة والمجتمع على الموقع"
+translation_ar: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah.html"
+translation_id: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-id.html"
+translation_ur: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-ur.html"
+translation_ps: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-ps.html"
+translation_fil: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-fil.html"
 ---
 
 ### الخطبة الأولى
