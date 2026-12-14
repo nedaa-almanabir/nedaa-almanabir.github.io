@@ -1,3 +1,4 @@
+/*v2*/
 /* نداء المنابر - بطاقة مشاركة للخطبة (1080x1350) مع QR، تعمل داخل المتصفح بلا خادم */
 (function () {
   var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -63,7 +64,7 @@
     }
 
     /* مقتطف */
-    var excerpt = (o.excerpt || '').trim();
+    var excerpt = (o.excerpt || '').trim().slice(0,120);
     if (excerpt) {
       c.strokeStyle = 'rgba(230,200,120,.5)'; c.lineWidth = 2;
       c.beginPath(); c.moveTo(W / 2 - 90, afterTitle + 24); c.lineTo(W / 2 + 90, afterTitle + 24); c.stroke();
@@ -76,18 +77,18 @@
 
     /* QR + التذييل */
     c.fillStyle = 'rgba(255,255,255,.9)'; c.font = '400 30px Amiri,serif';
-    c.fillText('اقرأ الخطبة كاملة', W / 2, H - 300);
+    c.fillText('اقرأ الخطبة كاملة', W / 2, H - 470);
 
     if (o.qr) {
-      var s = 210, qx = (W - s) / 2, qy2 = H - 285;
+      var s = 200, qx = (W - s) / 2, qy2 = H - 440;
       c.fillStyle = '#fff'; c.fillRect(qx - 12, qy2 - 12, s + 24, s + 24);
       try { c.drawImage(o.qr, qx, qy2, s, s); } catch (e) {}
     }
 
     c.fillStyle = '#e6c878'; c.font = '400 32px Amiri,serif';
-    c.fillText('nedaa-almanabir.github.io', W / 2, H - 120);
+    c.fillText('nedaa-almanabir.github.io', W / 2, H - 180);
     c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '400 26px Amiri,serif';
-    c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر', W / 2, H - 78);
+    c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر', W / 2, H - 132);
     return cv;
   };
 
