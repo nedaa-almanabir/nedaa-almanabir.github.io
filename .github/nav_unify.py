@@ -5,6 +5,7 @@ CANON = [
     ("الخطبة القادمة", "khutbat-aljumua-alqadima.html"),
     ("صوت المنابر", "radio.html"),
     ("حسب الموضوع", "#topics"),
+    ("بحث", "search.html"),
     ("أدوات الخطيب", "khateeb.html"),
     ("دورات الخطيب", "dawrat-alkhatib.html"),
     ("التطبيقات", "#g-apps"),
@@ -25,6 +26,10 @@ CANON = [
     ("من نحن", "about.html"),
     ("يوتيوب", "youtube.html"),
 ]
+
+SYNTH = {
+    'بحث': '<a href="search.html"><svg class="ic ic-tw" viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24"><path fill="#1b6b52" d="M10 2a8 8 0 1 0 5.29 14.02l4.35 4.34 1.41-1.41-4.34-4.35A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><span>بحث</span></a>',
+}
 
 def raw_anchors(text):
     m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', text, re.S)
@@ -49,7 +54,7 @@ def parts_for(index_text, layout_text, current=None):
     pool.update(raw_anchors(index_text))
     out = []
     for label, href in CANON:
-        a = pool.get(label)
+        a = pool.get(label) or SYNTH.get(label)
         if not a:
             raise SystemExit('missing anchor for %s' % label)
         a = strip_liquid(a)
