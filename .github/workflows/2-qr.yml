@@ -1,0 +1,49 @@
+name: qr-cards
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qr-cards
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: qr
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          python3 -m pip install --quiet qrcode pillow
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 - <<'PY'
+          import os, re, glob, qrcode
+          BASE = 'https://nedaa-almanabir.github.io/khutba-%s.html'
+          os.makedirs('qr', exist_ok=True)
+          made = 0
+          for path in sorted(glob.glob('_sermons/*.md')):
+              slug = os.path.basename(path)[:-3]
+              out = 'qr/%s.png' % slug
+              if os.path.exists(out):
+                  continue
+              img = qrcode.make(BASE % slug, box_size=8, border=2)
+              img.save(out)
+              made += 1
+          print('qr generated:', made)
+          PY
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: qr codes for sermon share cards"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
