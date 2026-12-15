@@ -1,0 +1,21 @@
+name: cleanup-temp-workflows
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove temp workflows
+        run: |
+          set -e
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          for f in .github/workflows/1-robots-fix.yml .github/workflows/2-qisas-footer-link.yml .github/workflows/1-cleanup-temp.yml .github/workflows/2-cleanup-temp.yml; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removed $f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "Auto: remove temporary workflows"
+          git push origin HEAD:main
