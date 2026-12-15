@@ -1,0 +1,35 @@
+name: qisas-footer-link
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add qisas link to footer map
+        run: |
+          set -e
+          git config user.name "nav-bot"
+          git config user.email "nav-bot@users.noreply.github.com"
+          cat > /tmp/q.py <<'PY'
+          import glob
+          OLD = '<li><a href="hikaya-ala-qad-almawqif.html">حكاية على قد الموقف</a></li>'
+          NEW = OLD + '<li><a href="qisas-hasab-almawdo.html">قصص حسب الموضوع</a></li>'
+          n = 0
+          for fn in sorted(glob.glob('*.html')):
+              try:
+                  t = open(fn, encoding='utf-8').read()
+              except OSError:
+                  continue
+              if OLD in t and 'qisas-hasab-almawdo.html' not in t:
+                  open(fn, 'w', encoding='utf-8').write(t.replace(OLD, NEW))
+                  n += 1
+          print('updated %d files' % n)
+          PY
+          python3 /tmp/q.py
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git add -A
+          git commit -m "Auto: add qisas link to footer map"
+          git push origin HEAD:main
