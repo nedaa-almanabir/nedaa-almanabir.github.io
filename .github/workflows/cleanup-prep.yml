@@ -1,0 +1,21 @@
+name: cleanup-prep
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove prep workflows
+        run: |
+          set -e
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          for f in .github/workflows/adsense-week-prep.yml .github/workflows/adsense-week-prep2.yml .github/workflows/adsense-week-prep3.yml .github/workflows/cleanup-prep.yml .github/workflows/1-cleanup-prep.yml; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removed $f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "Auto: remove prep workflows"
+          git push origin HEAD:main
