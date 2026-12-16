@@ -1,0 +1,91 @@
+name: adsense-week-prep2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: patch sitemap generator, regenerate, static list
+        run: |
+          set -e
+          git config user.name "adsense-bot"
+          git config user.email "adsense-bot@users.noreply.github.com"
+          cat > /tmp/prep.py <<'PY'
+          import json, os, re, subprocess, sys
+
+          changed = []
+          wf = '.github/workflows/1-sitemap.yml'
+
+          # 1) sitemap generator: keep machine-translated pages off the sitemap only
+          src = open(wf, encoding='utf-8').read()
+          anchor = '          def opt_out(path):\n'
+          insert = anchor + "              if re.search(r'-(fil|id|ps|ur)\\.html$', path):\n                  return True\n"
+          if 'def opt_out(path):\n              if re.search' in src:
+              print('sitemap generator: already patched')
+          elif anchor in src:
+              src = src.replace(anchor, insert, 1)
+              open(wf, 'w', encoding='utf-8').write(src)
+              changed.append(wf)
+              print('sitemap generator: patched')
+          else:
+              print('sitemap generator: anchor not found, skipped')
+
+          # 2) regenerate sitemap.xml and sitemap-2026.xml with the patched logic
+          m = re.search(r"cat > /tmp/gen\.py <<'PY'\n(.*?)\n          PY\n", open(wf, encoding='utf-8').read(), re.S)
+          if m:
+              body = '\n'.join(l[10:] if l.startswith('          ') else l for l in m.group(1).split('\n'))
+              open('/tmp/gen.py', 'w', encoding='utf-8').write(body + '\n')
+              out = subprocess.run([sys.executable, '/tmp/gen.py'], capture_output=True, text=True)
+              sys.stderr.write(out.stderr)
+              if out.returncode == 0 and out.stdout.startswith('<?xml'):
+                  for target in ('sitemap.xml', 'sitemap-2026.xml'):
+                      cur = open(target, encoding='utf-8').read() if os.path.exists(target) else ''
+                      if cur != out.stdout:
+                          open(target, 'w', encoding='utf-8').write(out.stdout)
+                          changed.append(target)
+                          print('regenerated %s (%d urls)' % (target, out.stdout.count('<loc>')))
+                      else:
+                          print('%s already current' % target)
+              else:
+                  print('generator failed: %s' % out.stderr[-400:])
+          else:
+              print('generator block not found')
+
+          # 3) static sermon list in index.html so crawlers see real links
+          rows = json.load(open('khutba-list.json', encoding='utf-8'))['rows']
+          slim = [re.sub(r'\sdata-text="[^"]*"', '', r) for r in rows[:40]]
+          extra = ('<a class="row" href="arsif-alkhutab.html"><span class="rt"><b>فهرس كل الخطب</b>'
+                   '<span>كل الخطب مرتبة في صفحة واحدة</span></span><span class="rtag">الفهرس</span></a>')
+          html = open('index.html', encoding='utf-8').read()
+          m2 = re.search(r'<div id="list" aria-busy="(?:true|false)">(.*?)</div>', html, re.S)
+          if not m2:
+              print('index list container not found')
+          elif '<a class="row"' in m2.group(1):
+              print('index static list: already rendered (%d rows)' % m2.group(1).count('class="row"'))
+          else:
+              block = '<div id="list" aria-busy="false">' + ''.join(slim) + extra + '</div>'
+              html = html[:m2.start()] + block + html[m2.end():]
+              open('index.html', 'w', encoding='utf-8').write(html)
+              changed.append('index.html')
+              print('index static list: rendered %d rows' % len(slim))
+
+          print('changed: %s' % (', '.join(changed) if changed else 'none'))
+          PY
+          python3 /tmp/prep.py
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Auto: adsense prep - static sermon list, sitemap without translations"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
