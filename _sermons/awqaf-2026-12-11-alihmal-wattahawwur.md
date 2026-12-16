@@ -16,7 +16,7 @@ translation_ps: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-ps
 translation_fil: "https://nedaa-almanabir.github.io/khutba-alihmal-wattahawwur-fil.html"
 ---
 
-**[موضوع الوزارة الأسبوعي والنص الرسمي على منصتها: من هنا](/khutba-awqaf-٢٠٢٦-١٢-١١-ministry-text.html)**
+**[موضوع الوزارة الأسبوعي والنص الرسمي على منصتها: من هنا](/khutba-awqaf-2026-12-11-ministry-text.html)**
 
 ان الحمد لله صاحب الآيات البينات، الكل لعظمته خاضع، هو رب الأرض والسماوات، سبحانه، له في كل تحريكه وتسكينه تدل على أنه مرسل الأنبياء بالمعجزات.
 
