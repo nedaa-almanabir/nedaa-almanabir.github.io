@@ -1,0 +1,27 @@
+name: cleanup-night-wf
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove temp workflows
+        run: |
+          set -e
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          for f in .github/workflows/add-exam-page.yml .github/workflows/add-duration-bank.yml .github/workflows/add-duration-bank2.yml .github/workflows/fix-duration-bank.yml .github/workflows/cleanup-night-wf.yml; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removed $f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "Auto: remove temp night workflows"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            sleep 8
+          done
+          exit 1
