@@ -1,0 +1,44 @@
+name: fix-intro-formula
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-intro-formula
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "intro-bot"
+          git config user.email "intro-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            printf '%s' "aW1wb3J0IGlvLCBnbG9iLCByZQoKQlJPS0VOID0gJ9iz2KjYrdin2YbZh9iMINmE2Ycg2YHZiiDZg9mEINiq2K3YsdmK2YPZhyDZiNiq2LPZg9mK2YbZhyDYqtiv2YQg2LnZhNmJINij2YbZhyDZhdix2LPZhCDYp9mE2KPZhtio2YrYp9ihINio2KfZhNmF2LnYrNiy2KfYqi4nClZBUklBTlRTID0gWwogJ9iz2KjYrdin2YbZh9iMINmB2Yog2YPZhCDYqtit2LHZitmDINmI2KrYs9mD2YrZhiDYotmK2Kkg2KrYtNmH2K8g2KPZhtmHINij2LHYs9mEINij2YbYqNmK2KfYodmHINio2KfZhNmF2LnYrNiy2KfYqicsCiAn2LPYqNit2KfZhtmH2Iwg2YXYpyDYqtit2LHZgyDYtNmK2KEg2YHZiiDZhdmE2YPZhyDYpdmE2Kcg2KjYo9mF2LHZh9iMINmI2YTYpyDYrNin2KEg2YbYqNmKINil2YTYpyDYqNmF2LnYrNiy2Kkg2KrYtdiv2YIg2K/YudmI2KfZhycsCiAn2LPYqNit2KfZhtmH2Iwg2K/ZgtmRINmB2Yog2KfZhNiq2K/YqNmK2LEg2YjYudmE2KfYjCDZiNij2LHYs9mEINij2YbYqNmK2KfYodmHINio2KfZhNio2YrZhtin2Kog2YTYqtmC2YjZhSDYp9mE2K3YrNipINi52YTZiSDYrtmE2YLZhycsCiAn2LPYqNit2KfZhtmH2Iwg2YTZhyDYp9mE2K7ZhNmCINmI2KfZhNij2YXYsdiMINmI2YLYryDYo9mK2ZHYryDYo9mG2KjZitin2KHZhyDYqNin2YTZhdi52KzYstin2KonLAogJ9iz2KjYrdin2YbZh9iMINmK2KzYsdmKINin2YTZg9mI2YYg2KjYo9mF2LHZh9iMINmI2YrYpNmK2K8g2LHYs9mE2Ycg2KjYp9mE2KLZitin2KonLAogJ9iz2KjYrdin2YbZh9iMINmE2Kcg2YrYrtmB2Ykg2LnZhNmK2Ycg2LTZitihINmB2Yog2KfZhNij2LHYtiDZiNmE2Kcg2YHZiiDYp9mE2LPZhdin2KHYjCDZiNmC2K8g2KPYsdiz2YQg2KfZhNij2YbYqNmK2KfYoSDYqNin2YTYqNmK2YbYp9iqJywKICfYs9io2K3Yp9mG2YfYjCDYqtmC2K/ZkdizINi52YYg2KfZhNi02KjZitmHINmI2KfZhNmF2KvYp9mE2Iwg2YjYo9is2LHZiSDYudmE2Ykg2KPZitiv2Yog2KPZhtio2YrYp9im2Ycg2KfZhNmF2LnYrNiy2KfYqicsCiAn2LPYqNit2KfZhtmH2Iwg2YXYpyDYrtmE2YIg2KfZhNiu2YTZgiDYudio2KvZi9in2Iwg2YjZhNinINij2LHYs9mEINin2YTYsdiz2YQg2KjYutmK2LEg2KjZitmG2KknLAogJ9iz2KjYrdin2YbZh9iMINmB2Yog2YPZhCDYtNmK2KEg2KPYq9ixINmF2YYg2YLYr9ix2KrZh9iMINmI2YXYuSDZg9mEINmG2KjZiiDZhdi52KzYstipINiq2LTZh9ivINio2LXYr9mC2YcnLAogJ9iz2KjYrdin2YbZh9iMINmK2LnYsiDZhdmGINmK2LTYp9ihINio2YHYttmE2YfYjCDZiNmC2K8g2KPZitmR2K8g2KPZhtio2YrYp9ih2Ycg2KjYp9mE2KLZitin2Kog2KfZhNio2YrZhtin2KonLApdCm4gPSAwOyBoYW16YSA9IDAKZm9yIGksIGYgaW4gZW51bWVyYXRlKHNvcnRlZChnbG9iLmdsb2IoJ19zZXJtb25zLyoubWQnKSkpOgogICAgdCA9IGlvLm9wZW4oZiwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBvID0gdAogICAgaWYgJ9in2YYg2KfZhNit2YXYryDZhNmE2YcnIGluIHQ6CiAgICAgICAgdCA9IHQucmVwbGFjZSgn2KfZhiDYp9mE2K3ZhdivINmE2YTZhycsICfYpdmGINin2YTYrdmF2K8g2YTZhNmHJykKICAgICAgICBoYW16YSArPSAxCiAgICBpZiBCUk9LRU4gaW4gdDoKICAgICAgICB0ID0gdC5yZXBsYWNlKEJST0tFTiwgVkFSSUFOVFNbaSAlIGxlbihWQVJJQU5UUyldICsgJy4nKQogICAgICAgIG4gKz0gMQogICAgaWYgdCAhPSBvOgogICAgICAgIGlvLm9wZW4oZiwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZSh0KQpwcmludCgnYnJva2VuIGNsYXVzZSBmaXhlZCBpbicsIG4sICdmaWxlczsgaGFtemEgZml4ZWQgaW4nLCBoYW16YSwgJ2ZpbGVzJykK" | base64 -d > /tmp/patch4.py
+            python3 /tmp/patch4.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: fix broken intro formula and vary sermon openings"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/fix-intro-formula.yml 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Auto: remove temp intro workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "cleanup pushed"; exit 0; fi
+            sleep 8
+          done
+          exit 1
