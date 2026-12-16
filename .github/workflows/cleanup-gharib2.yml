@@ -1,0 +1,21 @@
+name: cleanup-gharib2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove temp workflow
+        run: |
+          set -e
+          git config user.name "cleanup-bot"
+          git config user.email "cleanup-bot@users.noreply.github.com"
+          for f in .github/workflows/fix-gharib-data.yml .github/workflows/cleanup-gharib2.yml; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removed $f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing to remove"; exit 0; fi
+          git commit -q -m "Auto: remove temp workflow"
+          git push origin HEAD:main
