@@ -1,0 +1,44 @@
+name: fix-notes-attrib
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-notes-attrib
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "notes-bot"
+          git config user.email "notes-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            printf '%s' "aW1wb3J0IGlvLCBnbG9iLCByZQpuMSA9IG4yID0gbjMgPSAwCmZvciBmIGluIGdsb2IuZ2xvYignX3Nlcm1vbnMvKi5tZCcpOgogICAgdCA9IGlvLm9wZW4oZiwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBvID0gdAogICAgIyByZW1haW5pbmcgaW50ZXJuYWwgbm90ZXMgKG1hc2N1bGluZSBmb3JtcykKICAgIHQgPSByZS5zdWIocifYjFxzKtmI2LrZitixINmF2LPYqtiu2K/ZhdmK2YYg2YHZiiDYrti32Kgg2LPYp9io2YLYqVwuJywgJy4nLCB0KQogICAgdCA9IHJlLnN1YihyJ9iMP1xzKtmI2YfZhdinINi62YrYsSDZhdiz2KrYrtiv2YXZitmGINmB2Yog2K7Yt9ioINiz2KfYqNmC2KlcLicsICcuJywgdCkKICAgIHQgPSByZS5zdWIocifYjD9ccyrZiNi62YrYsSDZhdiz2KrYrtiv2YXZitmGINmB2Yog2K7Yt9ioINiz2KfYqNmC2KlcLicsICcuJywgdCkKICAgIGlmIHQgIT0gbzoKICAgICAgICBuMSArPSAxCiAgICBvID0gdAogICAgIyBob25lc3QgYXR0cmlidXRpb24gZm9yIHRoZSB3aWRlbHktYXR0cmlidXRlZCBwb2V0cnkKICAgIHQgPSB0LnJlcGxhY2UoJ9mC2KfZhCDYp9mE2KXZhdin2YUg2KfZhNi02KfZgdi52Yog2LHYrdmF2Ycg2KfZhNmE2Yc6JywgJ9mI2YXZhiDYp9mE2LTYudixINin2YTZhdmG2LPZiNioINil2YTZiSDYp9mE2KXZhdin2YUg2KfZhNi02KfZgdi52Yog2LHYrdmF2Ycg2KfZhNmE2Yc6JykKICAgIGlmIHQgIT0gbzoKICAgICAgICBuMiArPSAxCiAgICBvID0gdAogICAgdCA9IHJlLnN1YihyJ9mF2YYg2K/ZitmI2KfZhiDYp9mE2KXZhdin2YUg2KfZhNi02KfZgdi52YogXCjYp9mE2YXZhtiz2YjYqCDYpdmE2YrZh1wpJywgJ9mF2YYg2KfZhNi02LnYsSDYp9mE2YXZhtiz2YjYqCDYpdmE2Ykg2KfZhNil2YXYp9mFINin2YTYtNin2YHYudmKJywgdCkKICAgIGlmIHQgIT0gbzoKICAgICAgICBuMyArPSAxCiAgICBpZiB0ICE9IGlvLm9wZW4oZiwgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpOgogICAgICAgIGlvLm9wZW4oZiwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZSh0KQpwcmludCgnbm90ZXMgY2xlYW5lZDonLCBuMSwgJ3wgYm9keSBhdHRyaWJ1dGlvbiBoZWRnZWQ6JywgbjIsICd8IGZvb3Rub3RlIHJld29yZGVkOicsIG4zKQo=" | base64 -d > /tmp/patch5.py
+            python3 /tmp/patch5.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: remove internal notes and hedge poetry attribution"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/fix-notes-attrib.yml 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Auto: remove temp notes workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "cleanup pushed"; exit 0; fi
+            sleep 8
+          done
+          exit 1
