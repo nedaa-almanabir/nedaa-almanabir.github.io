@@ -1,0 +1,29 @@
+name: rm-intro7
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: clean
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git rm -q .github/workflows/intro-only-7.yml 2>/dev/null || true
+          git rm -q .github/workflows/rm-intro7.yml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auto: remove leftover temp workflow files"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
