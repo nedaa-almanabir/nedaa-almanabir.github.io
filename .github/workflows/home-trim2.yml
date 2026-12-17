@@ -1,0 +1,40 @@
+name: home-trim2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            printf '%s' "aW1wb3J0IGlvLHJlCnQ9aW8ub3BlbignaW5kZXguaHRtbCcsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCm09cmUuc2VhcmNoKHInPHVsW14+XSo+KCg/OlxzKjxsaT48YSBocmVmPSJraHV0YmEtW14+XSo+W148XSo8L2E+W148XSo8L2xpPikrKVxzKjwvdWw+Jyx0KQphc3NlcnQgbSwgJ3VsIG5vdCBmb3VuZCcKaXRlbXM9cmUuZmluZGFsbChyJzxsaT4uKj88L2xpPicsbS5ncm91cCgxKSxyZS5TKQpwcmludCgnaXRlbXMnLGxlbihpdGVtcykpCmtlZXA9aXRlbXNbOjEyXQpuZXc9Jzx1bD4nKycnLmpvaW4oa2VlcCkrJzwvdWw+XG48cCBjbGFzcz0ibm90ZSI+PGEgY2xhc3M9ImJ0biIgaHJlZj0iYXJzaWYtYWxraHV0YWIuaHRtbCI+2YPZhCDYp9mE2K7Yt9ioINmB2Yog2KPYsdi02YrZgSDYp9mE2K7Yt9ioPC9hPjwvcD4nCnQ9dFs6bS5zdGFydCgpXStuZXcrdFttLmVuZCgpOl0KaW8ub3BlbignaW5kZXguaHRtbCcsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKHQpCm1haW49dFs6dC5maW5kKCc8bmF2IGNsYXNzPSJmbWFwIicpXQpwcmludCgnbWFpbiBhbmNob3JzJyxsZW4ocmUuZmluZGFsbChyJzxhXHMnLG1haW4pKSwndG90YWwnLGxlbihyZS5maW5kYWxsKHInPGFccycsdCkpKQo=" | base64 -d > /tmp/apply_home2.py
+            python3 /tmp/apply_home2.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change"; exit 0; fi
+            git add -A
+            git commit -q -m "Homepage: trim the recent-sermons list to 12 with a link to the archive"
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/home-trim2.yml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auto: remove temp home-trim2 workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
