@@ -66,7 +66,10 @@ jobs:
                       return True
               return False
           
-          txt = open('sitemap.xml', encoding='utf-8').read() if os.path.exists('sitemap.xml') else ''
+          txt = ''
+          for _f in ('sitemap.xml', 'sitemap-khutab.xml', 'sitemap-pages.xml', 'sitemap-series.xml'):
+              if os.path.exists(_f):
+                  txt += open(_f, encoding='utf-8').read()
           kept = {}
           for m in re.finditer(r'<url>.*?</url>', txt, re.S):
               b = m.group(0)
@@ -143,15 +146,43 @@ jobs:
           # sermon PDFs under downloads/ are deliberately NOT advertised in the sitemap:
           # they stay reachable and linked from their khutba pages, they are just not listed for Google.
           
-          out = ['<?xml version="1.0" encoding="UTF-8"?>',
-                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          def partition(u):
+              p = u[len(base):] if u.startswith(base) else u
+              if p.startswith('khutba-') or p.startswith('downloads/'):
+                  return 'khutab'
+              if (p.startswith('qisas') or p.startswith('hikaya') or p.startswith('gz-')
+                      or p.startswith('bahth-') or p.startswith('arsif') or p.startswith('seerah')
+                      or p.startswith('khutab-nabi') or p.startswith('ghazawat')
+                      or p.startswith('tarikh') or p.startswith('sira')):
+                  return 'series'
+              return 'pages'
+
+          groups = {'khutab': [], 'pages': [], 'series': []}
           for u in sorted(kept):
-              out.append('  ' + kept[u])
-          out.append('</urlset>')
-          sys.stderr.write('URLS=%d ADDED=%d\n' % (len(kept), added))
+              groups[partition(u)].append(kept[u])
+
+          def write_set(name, blocks):
+              with open('sitemap-%s.xml' % name, 'w', encoding='utf-8') as f:
+                  f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+                  f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+                  for b in blocks:
+                      f.write('  ' + b + '\n')
+                  f.write('</urlset>\n')
+              return len(blocks)
+
+          counts = {k: write_set(k, v) for k, v in groups.items()}
+          with open('sitemap.xml', 'w', encoding='utf-8') as f:
+              f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              f.write('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for k in ('khutab', 'pages', 'series'):
+                  f.write('<sitemap><loc>%ssitemap-%s.xml</loc></sitemap>\n' % (base, k))
+              f.write('</sitemapindex>\n')
+          sys.stderr.write('URLS=%d ADDED=%d %s\n' % (len(kept), added, counts))
           if len(kept) < 250:
               sys.exit('refusing: too few urls')
-          print('\n'.join(out))
+          for k, v in counts.items():
+              if v >= 500:
+                  sys.exit('refusing: sitemap-%s.xml has %d urls' % (k, v))
           PY
           cat > /tmp/patch_index.py <<'PY'
           import json, re, sys
@@ -449,13 +480,11 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             python3 /tmp/sync_list.py
-            python3 /tmp/gen.py > /tmp/new.xml
+            python3 /tmp/gen.py
             python3 /tmp/patch_index.py
             python3 /tmp/fit_meta.py
-            printf '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://nedaa-almanabir.github.io/sitemap.xml</loc></sitemap>\n</sitemapindex>\n' > /tmp/idx.xml
-            if cmp -s /tmp/new.xml sitemap.xml && cmp -s /tmp/idx.xml sitemap-index.xml && git diff --quiet; then echo "no change (attempt $attempt)"; exit 0; fi
-            cp /tmp/new.xml sitemap.xml
-            cp /tmp/idx.xml sitemap-index.xml
+            git rm -q --ignore-unmatch sitemap-index.xml || true
+            if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
             git add -A
             git commit -q -m "Auto: sitemap"
             if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
