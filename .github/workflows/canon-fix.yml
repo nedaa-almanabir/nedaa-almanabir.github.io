@@ -1,0 +1,39 @@
+name: canon-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "canon-bot"
+          git config user.email "canon-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            sed -i 's|<link rel="canonical" href="https://nedaa-almanabir.github.io/tahmil-alkhutab.html">|<link rel="canonical" href="https://nedaa-almanabir.github.io/arsif-alkhutab.html">|' arsif-alkhutab.html
+            if [ -z "$(git status --porcelain)" ]; then echo "no change"; exit 0; fi
+            git add -A
+            git commit -q -m "Point the archive page canonical at itself"
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/canon-fix.yml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auto: remove temp canon-fix workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
