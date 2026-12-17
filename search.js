@@ -34,6 +34,8 @@
     }
     return c;
   }
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  function toAr(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d];});}
   function syncCards(rr) {
     var cards = [].slice.call(document.querySelectorAll('.tcard'));
     if (!cards.length) return;
@@ -42,10 +44,10 @@
       var b = card.querySelector('b'), n = card.querySelector('.n');
       if (!b || !n) return;
       var k = b.textContent.trim();
-      if (c[k] != null) n.textContent = c[k] + ' خطبة';
+      if (c[k] != null) n.textContent = toAr(c[k]) + ' خطبة';
     });
     var tc = document.getElementById('topic-count');
-    if (tc) tc.textContent = Object.keys(c).length;
+    if (tc) tc.textContent = toAr(Object.keys(c).length);
   }
   function render(data) {
     list.innerHTML = data.join('');
@@ -76,7 +78,7 @@
   }
   function setCount(rows) {
     var sc = document.getElementById('sermon-count');
-    if (sc) sc.textContent = rows.length;
+    if (sc) sc.textContent = toAr(rows.length);
   }
   function setNext(rows) {
     var el = document.getElementById('next-khutba');
