@@ -8,7 +8,7 @@ description: "خطب جمعة مكتوبة عن المجتمع: العفة وع�
 <p>هذه الصفحة تجمع الخطب التي تعالج هذا الباب: العفة وعزة النفس عن السؤال، وحق الجار، وحقوق الناس بعضهم على بعض، وأدب الطريق، ومسؤولية المسلم عن أذاه. وكل خطبة نص كامل مستقل بآياته وأحاديثه الصحيحة.</p>
 <p>والصفحة تُحدَّث كلما أُضيفت خطبة مكتملة في هذا الباب، ويمكن للزائر أن يبدأ بخطبة العفة لأنها الأصل الذي تُبنى عليه بقية الحقوق.</p>
 {% assign rel = site.sermons | where: "topic", "المجتمع" %}
-<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endfor %}</div>
+<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endfor %}</div>
 <h2>مواضيع أخرى</h2>
 <p><a href="topic-iman.html">خطب عن الإيمان</a> · <a href="topic-usra.html">خطب عن الأسرة</a> · <a href="topic-akhlaq.html">خطب عن الأخلاق</a> · <a href="topic-munasabat.html">خطب للمناسبات</a></p>
 <p><a class="btn" href="index.html">كل الخطب</a></p>

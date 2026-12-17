@@ -12,28 +12,28 @@ permalink: /bank-alkhutab-bilmudda.html
 <h2 id="short">خطب قصيرة — حتى ١٤ دقيقة</h2>
 <p>تصلح لمنبر محدود الوقت، أو لصلاة الجمعة في مسجد صغير، أو لخطبة مناسبة بعد صلاة أخرى. اقرأها كاملة قبل الاختيار، فالمدة في البطاقة تقديرية تُحسب على سرعة إلقاء متوسطة.</p>
 <ul class="links">
-{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m <= 14 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes }} دقيقة</li>
+{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m <= 14 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</li>
 {% endif %}{% endfor %}
 </ul>
 
 <h2 id="mid">خطب متوسطة — ١٥ إلى ١٧ دقيقة</h2>
 <p>المدة المناسبة لخطبة جمعة مركزة: مقدمة قصيرة، وثلاثة محاور، وخاتمة دعائية. وهي أقل من المدة القياسية بنحو خمس دقائق، فتحتاج حذف التفصيلات لا حذف المحاور.</p>
 <ul class="links">
-{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 15 and m <= 17 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes }} دقيقة</li>
+{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 15 and m <= 17 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</li>
 {% endif %}{% endfor %}
 </ul>
 
 <h2 id="std">خطب قياسية — ١٨ إلى ٢٠ دقيقة</h2>
 <p>هذه هي المدة المتعارف عليها في خطبة الجمعة المصرية. معظم خطب الموقع في هذه الطبقة، وهي تُقرأ في نحو عشرين دقيقة بإلقاء متوسط لا عجول.</p>
 <ul class="links">
-{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 18 and m <= 20 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes }} دقيقة</li>
+{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 18 and m <= 20 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</li>
 {% endif %}{% endfor %}
 </ul>
 
 <h2 id="long">خطب مطوّلة — ٢١ دقيقة وأكثر</h2>
 <p>تصلح للدروس والمناسبات والجمع التي يُطال فيها الكلام، أو لمن يخطب في مسجد جامع كبير. وإن أردت اختصارها فلا تحذف محورًا كاملًا، بل اقتصر على الشاهد الواحد في كل محور.</p>
 <ul class="links">
-{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 21 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes }} دقيقة</li>
+{% for s in all %}{% assign m = s.minutes | plus: 0 %}{% if m >= 21 %}<li><a href="{{ s.url | relative_url | remove_first: '/' }}">{{ s.title }}</a> — {{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</li>
 {% endif %}{% endfor %}
 </ul>
 

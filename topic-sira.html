@@ -37,4 +37,4 @@ permalink: /topic-sira.html
 <p class="note">ولمن أراد الترتيب الكامل للخطب بحسب الموضوع: <a href="arsif-alkhutab.html">فهرس كل الخطب</a> — وبحسب مدة الإلقاء: <a href="bank-alkhutab-bilmudda.html">بنك الخطب حسب المدة</a> — وللقراءة المنظمة: <a href="khittat-qiraa-30.html">خطة قراءة ٣٠ يومًا</a>.</p>
 
 {% assign rel = site.sermons | where: "topic", "السيرة" %}
-<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes }} دقيقة</span></a>{% endfor %}</div>
+<div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endfor %}</div>
