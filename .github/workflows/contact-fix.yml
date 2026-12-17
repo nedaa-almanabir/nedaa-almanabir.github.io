@@ -1,0 +1,40 @@
+name: contact-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            printf '%s' "aW1wb3J0IGlvLHJlLHN5cwplZGl0cz1bCiAoJ3ppa3IvcHJpdmFjeS5odG1sJywnKNiq2YTZitis2LHYp9mFINmI2KrZitmDINiq2YjZgycsJyjZgdmK2LPYqNmI2YMg2YjYqtmK2YMg2KrZiNmDJyksCiAoJ3ppa3ItcHJpdmFjeS5odG1sJywnKFRlbGVncmFtLCBUaWtUb2ssIEdpdEh1YiBpc3N1ZXMpJywnKEZhY2Vib29rLCBUaWtUb2ssIEdpdEh1YiBpc3N1ZXMpJyksCiAoJ2todXRiYXRpLmh0bWwnLCc8cCBpZD0ia2ItbG9hZCIgcm9sZT0ic3RhdHVzIj7YrNin2LEg2KrYrdmF2YrZhCDZhdmD2KrYqNipINin2YTYrti32KguLi48L3A+JywKICAnPHAgaWQ9ImtiLWxvYWQiIHJvbGU9InN0YXR1cyI+2KfZhNmF2YPYqtio2Kkg2KrYudmF2YQg2K/Yp9iu2YQg2KfZhNmF2KrYtdmB2K06INin2K7YqtixINin2YTZhdmI2LbZiNi5INmI2KfZhNmF2K/YqdiMINmB2KrZj9ix2YPZjtmR2Kgg2YTZgyDYp9mE2K7Yt9io2Kkg2YXZhiDYrti32Kgg2KfZhNmF2YjZgti5INin2YTZhdmG2LTZiNix2KnYjCDYq9mFINiq2K3YsdmR2LHZh9inINmD2YXYpyDYqti02KfYoS48L3A+JyksCl0Kb2s9VHJ1ZQpmb3IgZixhLGIgaW4gZWRpdHM6CiAgICB0cnk6CiAgICAgICAgdD1pby5vcGVuKGYsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCiAgICBleGNlcHQgRmlsZU5vdEZvdW5kRXJyb3I6CiAgICAgICAgcHJpbnQoJ21pc3NpbmcnLGYpOyBvaz1GYWxzZTsgY29udGludWUKICAgIG49dC5jb3VudChhKQogICAgcHJpbnQoZiwnbWF0Y2hlcycsbikKICAgIGlmIG4+PTE6CiAgICAgICAgdD10LnJlcGxhY2UoYSxiKQogICAgICAgIGlvLm9wZW4oZiwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUodCkKcHJpbnQoJ2RvbmUnKQo=" | base64 -d > /tmp/apply_fix2.py
+            python3 /tmp/apply_fix2.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change"; exit 0; fi
+            git add -A
+            git commit -q -m "Contact wording: Facebook instead of Telegram; natural khutbati status text"
+            if git push origin HEAD:main; then break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/contact-fix.yml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auto: remove temp contact-fix workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
