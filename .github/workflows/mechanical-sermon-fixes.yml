@@ -1,0 +1,44 @@
+name: mechanical-sermon-fixes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mechanical-sermon-fixes
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "mech-bot"
+          git config user.email "mech-bot@users.noreply.github.com"
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            printf '%s' "aW1wb3J0IGdsb2IsIGlvLCByZSwgY29sbGVjdGlvbnMKCkFMVFMgPSBbJ9mB2KfYudmE2YUg2KPZhicsICfZiNin2YTYrdin2LXZhCDYo9mGJywgJ9mI2K7ZhNin2LXYqSDYp9mE2YLZiNmEINij2YYnLCAn2YHYqtmK2YLZhiDYo9mGJ10KTEVBRFMgPSBbJ9mI2YXZhiDZh9mG2Kcg2YrYudmE2YUg2KfZhNi52KjYryDYo9mGJ10KCmRlZiBzcGxpdF90YWtocmlqKGJvZHkpOgogICAgaSA9IGJvZHkuZmluZCgn2KfZhNiq2K7YsdmK2KwnKQogICAgaWYgaSA8IDA6CiAgICAgICAgcmV0dXJuIGJvZHksICcnCiAgICByZXR1cm4gYm9keVs6aV0sIGJvZHlbaTpdCgpzdGF0cyA9IHsnc2VjdGlvbnMnOiAwLCAncGFyYWdyYXBocyc6IDAsICdsZWFkcyc6IDAsICdmaWxlcyc6IDB9CmZvciBmIGluIHNvcnRlZChnbG9iLmdsb2IoJ19zZXJtb25zLyoubWQnKSk6CiAgICB0ID0gaW8ub3BlbihmLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIG0gPSByZS5tYXRjaChyJy0tLVxuKC4qPylcbi0tLVxuJywgdCwgcmUuUykKICAgIGlmIG5vdCBtOgogICAgICAgIGNvbnRpbnVlCiAgICBmbSwgYm9keSA9IHRbOm0uZW5kKCldLCB0W20uZW5kKCk6XQogICAgbWFpbiwgdGFpbCA9IHNwbGl0X3Rha2hyaWooYm9keSkKICAgIG9yaWdfbWFpbiA9IG1haW4KCiAgICBsaW5lcyA9IG1haW4uc3BsaXQoJ1xuJykKICAgIGhlYWRzID0gW3JlLm1hdGNoKHInXiMjI1xzKiguKz8pXHMqJCcsIGwpLmdyb3VwKDEpIGZvciBsIGluIGxpbmVzIGlmIHJlLm1hdGNoKHInXiMjI1xzKiguKz8pXHMqJCcsIGwpXQogICAgZHVwcyA9IHtoIGZvciBoLCBjIGluIGNvbGxlY3Rpb25zLkNvdW50ZXIoaGVhZHMpLml0ZW1zKCkgaWYgYyA+IDF9CiAgICBpZiBkdXBzOgogICAgICAgIGxhc3QgPSB7fQogICAgICAgIGZvciBpLCBsIGluIGVudW1lcmF0ZShsaW5lcyk6CiAgICAgICAgICAgIG1tID0gcmUubWF0Y2gocideIyMjXHMqKC4rPylccyokJywgbCkKICAgICAgICAgICAgaWYgbW0gYW5kIG1tLmdyb3VwKDEpIGluIGR1cHM6CiAgICAgICAgICAgICAgICBsYXN0W21tLmdyb3VwKDEpXSA9IGkKICAgICAgICBmb3IgaSwgbCBpbiBlbnVtZXJhdGUobGluZXMpOgogICAgICAgICAgICBtbSA9IHJlLm1hdGNoKHInXiMjI1xzKiguKz8pXHMqJCcsIGwpCiAgICAgICAgICAgIGlmIG1tIGFuZCBtbS5ncm91cCgxKSBpbiBkdXBzIGFuZCBsYXN0LmdldChtbS5ncm91cCgxKSkgIT0gaToKICAgICAgICAgICAgICAgIGxpbmVzW2ldID0gJycKICAgICAgICBtYWluID0gJ1xuJy5qb2luKGxpbmVzKQogICAgICAgIHN0YXRzWydzZWN0aW9ucyddICs9IDEKCiAgICBwYXJhcyA9IG1haW4uc3BsaXQoJ1xuXG4nKQogICAgc2VlbiA9IHNldCgpOyBvdXQgPSBbXQogICAgZm9yIHAgaW4gcGFyYXM6CiAgICAgICAgayA9IHJlLnN1YihyJ1xzKycsICcgJywgcCkuc3RyaXAoKQogICAgICAgIGlmIGxlbihrKSA+PSA4MCBhbmQgayBpbiBzZWVuOgogICAgICAgICAgICBzdGF0c1sncGFyYWdyYXBocyddICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiBsZW4oaykgPj0gODA6CiAgICAgICAgICAgIHNlZW4uYWRkKGspCiAgICAgICAgb3V0LmFwcGVuZChwKQogICAgbWFpbiA9ICdcblxuJy5qb2luKG91dCkKCiAgICBmb3IgbGVhZCBpbiBMRUFEUzoKICAgICAgICBjbnQgPSBtYWluLmNvdW50KGxlYWQpCiAgICAgICAgaWYgY250ID4gMToKICAgICAgICAgICAgcGFydHMgPSBtYWluLnNwbGl0KGxlYWQpCiAgICAgICAgICAgIHJlYnVpbHQgPSBwYXJ0c1swXQogICAgICAgICAgICBmb3IgaSwgcCBpbiBlbnVtZXJhdGUocGFydHNbMTpdLCBzdGFydD0xKToKICAgICAgICAgICAgICAgIGlmIGkgPT0gMToKICAgICAgICAgICAgICAgICAgICByZWJ1aWx0ICs9IGxlYWQgKyBwCiAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgIHJlYnVpbHQgKz0gQUxUU1soaSAtIDIpICUgbGVuKEFMVFMpXSArIHAKICAgICAgICAgICAgICAgICAgICBzdGF0c1snbGVhZHMnXSArPSAxCiAgICAgICAgICAgIG1haW4gPSByZWJ1aWx0CgogICAgbWFpbiA9IHJlLnN1YihyJ1xuezMsfScsICdcblxuJywgbWFpbikKICAgIGlmIG1haW4gIT0gb3JpZ19tYWluOgogICAgICAgIGlvLm9wZW4oZiwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShmbSArIG1haW4gKyB0YWlsKQogICAgICAgIHN0YXRzWydmaWxlcyddICs9IDEKCnByaW50KHN0YXRzKQo=" | base64 -d > /tmp/mechfix2.py
+            python3 /tmp/mechfix2.py
+            if [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: remove duplicate sections and paragraphs, vary repeated lead-ins"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; break; fi
+            sleep 8
+          done
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          git rm -q .github/workflows/mechanical-sermon-fixes.yml 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Auto: remove temp mechanical workflow"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git rebase -q origin/main || git rebase --abort || true
+            if git push origin HEAD:main; then echo "cleanup pushed"; exit 0; fi
+            sleep 8
+          done
+          exit 1
