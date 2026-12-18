@@ -1,0 +1,547 @@
+name: sitemap
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-regen
+  cancel-in-progress: false
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: regenerate
+        run: |
+          set -e
+          git config user.name "sitemap-bot"
+          git config user.email "sitemap-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: sitemap'; then echo "skip: own commit"; exit 0; fi
+          # This job commits and pushes to main. On any other branch it does nothing, so a
+          # branch push can never rewrite main's sitemap.
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "not main (${GITHUB_REF}): sitemap is generated and committed on main only"
+            exit 0
+          fi
+          cat > /tmp/gen.py <<'PY'
+          import os, re, subprocess, sys
+          base = 'https://nedaa-almanabir.com/'
+          DROP = ('yuhibb-liakhihi.html', 'yuhibb-liakhihi-muzayyad.html', '404.html', 'index.html')
+          
+          def front(path):
+              try:
+                  t = open(path, encoding='utf-8').read(4000)
+              except OSError:
+                  return None
+              if not t.startswith('---'):
+                  return {}
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              if not m:
+                  return {}
+              d = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1)
+                      d[k.strip()] = v.strip()
+              return d
+          
+          def opt_out(path):
+              fm = front(path)
+              if fm:
+                  if str(fm.get('sitemap', '')).lower() == 'false':
+                      return True
+                  if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                      return True
+              if path.endswith('.html'):
+                  try:
+                      body = open(path, encoding='utf-8', errors='ignore').read()
+                  except OSError:
+                      return False
+                  if re.search(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', body, re.I):
+                      return True
+                  if re.search(r'<meta[^>]+content=["\'][^"\']*noindex[^>]*name=["\']robots["\']', body, re.I):
+                      return True
+              return False
+          
+          txt = ''
+          for _f in ('sitemap.xml', 'sitemap-khutab.xml', 'sitemap-pages.xml', 'sitemap-series.xml'):
+              if os.path.exists(_f):
+                  txt += open(_f, encoding='utf-8').read()
+          kept = {}
+          for m in re.finditer(r'<url>.*?</url>', txt, re.S):
+              b = m.group(0)
+              lm = re.search(r'<loc>([^<]+)</loc>', b)
+              if not lm:
+                  continue
+              u = lm.group(1).strip()
+              rel = u[len(base):] if u.startswith(base) else ''
+              rel = rel.split('#')[0].split('?')[0]
+              if any(x in u for x in DROP):
+                  continue
+              if rel.lower().endswith('.pdf'):
+                  continue
+              if rel.endswith('.html'):
+                  cands = [rel, rel[:-5] + '.md']
+                  mk = re.match(r'khutba-(.+)\.html$', rel)
+                  if mk:
+                      cands.append('_sermons/%s.md' % mk.group(1))
+                  src = next((c for c in cands if os.path.exists(c)), None)
+                  if src is None or opt_out(src):
+                      continue
+              if rel.startswith('downloads/') and rel.lower().endswith('.pdf'):
+                  stem = rel[len('downloads/'):-4]
+                  if os.path.exists('_sermons/%s.md' % stem) and opt_out('_sermons/%s.md' % stem):
+                      continue
+              kept[u] = b.strip()
+          
+          def date_for(path):
+              return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path],
+                                    capture_output=True, text=True).stdout.strip()
+          
+          def block(u, d):
+              return '<url><loc>%s</loc>%s</url>' % (u, '<lastmod>%s</lastmod>' % d if d else '')
+          
+          added = 0
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.html') or fn in DROP:
+                  continue
+              if opt_out(fn):
+                  continue
+              u = base + fn
+              if u in kept:
+                  continue
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          for fn in sorted(os.listdir('.')):
+              if not fn.endswith('.md') or fn.startswith('_') or fn.lower() == 'readme.md':
+                  continue
+              fm = front(fn)
+              if not fm:
+                  continue
+              if str(fm.get('sitemap', '')).lower() == 'false':
+                  continue
+              u = base if fn == 'index.md' else base + fn[:-3] + '.html'
+              if u in kept:
+                  continue
+              kept[u] = block(u, date_for(fn))
+              added += 1
+          if os.path.isdir('_sermons'):
+              for fn in sorted(os.listdir('_sermons')):
+                  if not fn.endswith('.md') or opt_out('_sermons/' + fn):
+                      continue
+                  u = base + 'khutba-' + fn[:-3] + '.html'
+                  if u in kept:
+                      continue
+                  kept[u] = block(u, date_for('_sermons/' + fn))
+                  added += 1
+          # sermon downloads: real files in downloads/ matched to indexable sermon slugs
+          allowed = set()
+          if os.path.isdir('_sermons'):
+              for fn in sorted(os.listdir('_sermons')):
+                  if fn.endswith('.md') and not opt_out('_sermons/' + fn):
+                      allowed.add(fn[:-3])
+          # sermon PDFs under downloads/ are deliberately NOT advertised in the sitemap:
+          # they stay reachable and linked from their khutba pages, they are just not listed for Google.
+          
+          def partition(u):
+              p = u[len(base):] if u.startswith(base) else u
+              if p.startswith('khutba-') or p.startswith('downloads/'):
+                  return 'khutab'
+              if (p.startswith('qisas') or p.startswith('hikaya') or p.startswith('gz-')
+                      or p.startswith('bahth-') or p.startswith('arsif') or p.startswith('seerah')
+                      or p.startswith('khutab-nabi') or p.startswith('ghazawat')
+                      or p.startswith('tarikh') or p.startswith('sira')):
+                  return 'series'
+              return 'pages'
+
+          groups = {'khutab': [], 'pages': [], 'series': []}
+          for u in sorted(kept):
+              groups[partition(u)].append(kept[u])
+
+          def write_set(name, blocks):
+              with open('sitemap-%s.xml' % name, 'w', encoding='utf-8') as f:
+                  f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+                  f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+                  for b in blocks:
+                      f.write('  ' + b + '\n')
+                  f.write('</urlset>\n')
+              return len(blocks)
+
+          counts = {k: write_set(k, v) for k, v in groups.items()}
+          with open('sitemap.xml', 'w', encoding='utf-8') as f:
+              f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              f.write('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for k in ('khutab', 'pages', 'series'):
+                  f.write('<sitemap><loc>%ssitemap-%s.xml</loc></sitemap>\n' % (base, k))
+              f.write('</sitemapindex>\n')
+          sys.stderr.write('URLS=%d ADDED=%d %s\n' % (len(kept), added, counts))
+          if len(kept) < 250:
+              sys.exit('refusing: too few urls')
+          for k, v in counts.items():
+              if v >= 500:
+                  sys.exit('refusing: sitemap-%s.xml has %d urls' % (k, v))
+          PY
+          cat > /tmp/patch_index.py <<'PY'
+          import json, re, sys
+
+          rows = json.load(open('khutba-list.json', encoding='utf-8'))['rows']
+          cnt = {}
+          for r in rows:
+              m = re.search(r'data-topic="([^"]*)"', r)
+              if m:
+                  cnt[m.group(1)] = cnt.get(m.group(1), 0) + 1
+          html = open('index.html', encoding='utf-8').read()
+          orig = html
+          _ar = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+          card = re.compile(r'(<a class="tcard"[^>]*><b>([^<]+)</b><span class="n">)([^<]*)(</span>)')
+
+          def card_value(m):
+              n = cnt.get(m.group(2).strip(), 0)
+              return m.group(1) + (str(n).translate(_ar) + ' \u062e\u0637\u0628\u0629' if n else '') + m.group(4)
+
+          html = card.sub(card_value, html)
+          html = re.sub(r'(<b id="sermon-count">)[^<]*(</b>)', lambda m: m.group(1) + str(len(rows)).translate(_ar) + m.group(2), html)
+          html = re.sub(r'(<b id="topic-count">)[^<]*(</b>)', lambda m: m.group(1) + str(len(cnt)).translate(_ar) + m.group(2), html)
+          if html != orig:
+              open('index.html', 'w', encoding='utf-8').write(html)
+              print('index.html numbers updated')
+          else:
+              print('index.html numbers already current')
+          PY
+          cat > /tmp/sync_list.py <<'PY'
+          import os, re, json, html, sys, subprocess
+
+          LIST = 'khutba-list.json'
+          SEARCH = 'search.html'
+          if not os.path.isdir('_sermons'):
+              print('khutba sync skipped: no _sermons')
+              sys.exit(0)
+
+
+          def front(path):
+              try:
+                  t = open(path, encoding='utf-8').read(4000)
+              except OSError:
+                  return {}
+              m = re.match(r'---\n(.*?)\n---', t, re.S)
+              if not m:
+                  return {}
+              d = {}
+              for line in m.group(1).splitlines():
+                  if ':' in line:
+                      k, v = line.split(':', 1)
+                      v = v.strip()
+                      if len(v) > 1 and v[0] == v[-1] and v[0] in ('"', "'"):
+                          v = v[1:-1]
+                      d[k.strip()] = v
+              return d
+
+
+          def cdate(slug):
+              path = '_sermons/%s.md' % slug
+              for args in (['git', 'log', '--diff-filter=A', '--format=%ct', '--', path],
+                           ['git', 'log', '-1', '--format=%ct', '--', path]):
+                  try:
+                      out = subprocess.check_output(args, stderr=subprocess.DEVNULL).decode('utf-8').strip()
+                  except Exception:
+                      out = ''
+                  vals = [int(x) for x in out.split() if x.strip().isdigit()]
+                  if vals:
+                      return min(vals)
+              return 0
+
+
+          sermons = []
+          for fn in sorted(os.listdir('_sermons')):
+              if not fn.endswith('.md'):
+                  continue
+              fm = front('_sermons/' + fn)
+              if str(fm.get('layout', '')).strip() != 'sermon':
+                  continue
+              if str(fm.get('noindex', '')).lower() in ('true', 'yes', '1'):
+                  continue
+              if str(fm.get('sitemap', '')).lower() == 'false':
+                  continue
+              sermons.append({
+                  'slug': fn[:-3],
+                  'title': fm.get('title') or fn[:-3],
+                  'topic': fm.get('topic') or 'المناسبات',
+                  'summary': fm.get('summary') or '',
+              })
+          for s in sermons:
+              s['date'] = cdate(s['slug'])
+          sermons.sort(key=lambda s: (-s['date'], s['slug']))
+
+          # 1) khutba-list.json: the homepage sermon list and its counters
+          if os.path.exists(LIST):
+              data = json.load(open(LIST, encoding='utf-8'))
+              rows = data.get('rows', [])
+              have = set()
+              for r in rows:
+                  m = re.search(r'href="khutba-([^"]+)\.html"', r)
+                  if m:
+                      have.add(m.group(1))
+
+              def row(s):
+                  dt = html.escape(s['title'] + ' ' + s['topic'] + ' ' + s['summary'], quote=True)
+                  return ('<a class="row" href="khutba-%s.html" data-topic="%s" data-text="%s">'
+                          '<span class="rt"><b>%s</b><span>%s</span></span><span class="rtag">%s</span></a>'
+                          % (s['slug'], s['topic'], dt, s['title'], s['summary'], s['topic']))
+
+              new = [row(s) for s in sermons if s['slug'] not in have]
+              if not new:
+                  print('khutba-list.json already current (%d rows)' % len(rows))
+              else:
+                  allrows = new + rows
+                  order = []
+                  seen = {}
+                  for i, r in enumerate(allrows):
+                      m = re.search(r'href="khutba-([^"]+)\.html"', r)
+                      slug = m.group(1) if m else ''
+                      if slug not in seen:
+                          seen[slug] = cdate(slug) if slug else 0
+                      order.append((seen[slug], -i, r))
+                  allrows = [t[2] for t in sorted(order, key=lambda t: (t[0], t[1]), reverse=True)]
+                  data['rows'] = allrows
+                  out = json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
+                  if out != open(LIST, encoding='utf-8').read():
+                      open(LIST, 'w', encoding='utf-8').write(out)
+                      print('khutba-list.json: added %d rows -> %d total' % (len(new), len(allrows)))
+                  else:
+                      print('khutba-list.json unchanged')
+
+          # 2) search.html: the site search index
+          if os.path.exists(SEARCH):
+              page = open(SEARCH, encoding='utf-8').read()
+              m = re.search(r'var D=\[(.*?)\];\n', page, re.S)
+              if not m:
+                  print('search.html: index not found, skipped')
+              else:
+                  arr = m.group(1)
+                  try:
+                      json.loads('[' + arr + ']')
+                      ok = True
+                  except ValueError:
+                      ok = False
+                  if not ok:
+                      print('search.html: index did not parse, skipped')
+                  else:
+                      present = set(re.findall(r'"khutba-([^"]+)\.html"', arr))
+                      add = []
+                      for s in sermons:
+                          if s['slug'] in present:
+                              continue
+                          add.append('[%s,%s,"khutba-%s.html","الخطب"]' % (
+                              json.dumps(s['title'], ensure_ascii=False),
+                              json.dumps(s['summary'], ensure_ascii=False),
+                              s['slug']))
+                      if not add:
+                          print('search.html index already current')
+                      else:
+                          newarr = ','.join(add) + ',' + arr
+                          try:
+                              json.loads('[' + newarr + ']')
+                          except ValueError:
+                              print('search.html: new index did not parse, skipped')
+                          else:
+                              page = page[:m.start(1)] + newarr + page[m.end(1):]
+                              open(SEARCH, 'w', encoding='utf-8').write(page)
+                              print('search.html: added %d sermon entries' % len(add))
+
+          # 3) prune dead rows: khutba-<slug>.html entries whose page does not exist any more
+          def alive(slug):
+              return os.path.exists('khutba-%s.html' % slug) or os.path.exists('_sermons/%s.md' % slug)
+
+          def dead_row(r):
+              m = re.search(r'href="khutba-([^"]+)\.html"', r)
+              return bool(m) and not alive(m.group(1))
+
+          if os.path.exists(LIST):
+              data2 = json.load(open(LIST, encoding='utf-8'))
+              rows2 = data2.get('rows', [])
+              keep = [r for r in rows2 if not dead_row(r)]
+              if len(keep) != len(rows2):
+                  data2['rows'] = keep
+                  open(LIST, 'w', encoding='utf-8').write(json.dumps(data2, ensure_ascii=False, separators=(',', ':')) + '\n')
+                  print('khutba-list.json: pruned %d dead rows' % (len(rows2) - len(keep)))
+
+          if os.path.exists(SEARCH):
+              page2 = open(SEARCH, encoding='utf-8').read()
+              m2 = re.search(r'var D=\[(.*?)\];\n', page2, re.S)
+              if m2:
+                  try:
+                      items = json.loads('[' + m2.group(1) + ']')
+                  except ValueError:
+                      items = None
+                  if items:
+                      kept = [x for x in items
+                              if not (isinstance(x, list) and len(x) > 2 and isinstance(x[2], str)
+                                      and re.fullmatch(r'khutba-[^/"]+\.html', x[2])
+                                      and not alive(x[2][7:-5]))]
+                      if len(kept) != len(items):
+                          arr2 = ','.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in kept)
+                          open(SEARCH, 'w', encoding='utf-8').write(page2[:m2.start(1)] + arr2 + page2[m2.end(1):])
+                          print('search.html: pruned %d dead entries' % (len(items) - len(kept)))
+          PY
+          cat > /tmp/fit_meta.py <<'PY'
+          import glob, os, re
+
+          LIMIT_T, LIMIT_D = 60, 160
+          BRAND = ' | نداء المنابر'
+          FILL = ': نص مكتوب'
+
+
+          def unesc(s):
+              return (s.replace('&quot;', '"').replace('&lt;', '<')
+                       .replace('&gt;', '>').replace('&amp;', '&'))
+
+
+          def esc(s):
+              return (s.replace('&', '&amp;').replace('<', '&lt;')
+                       .replace('>', '&gt;').replace('"', '&quot;'))
+
+
+          def wordcut(s, n, drop_short=False):
+              if len(s) <= n:
+                  return s
+              cut = s[:n]
+              sp = cut.rfind(' ')
+              if sp > n // 2:
+                  cut = cut[:sp]
+              cut = cut.rstrip(' ،,:;.؛-—')
+              if drop_short:
+                  parts = cut.split(' ')
+                  while len(parts) > 2 and len(parts[-1]) <= 3:
+                      parts.pop()
+                  cut = ' '.join(parts)
+              return cut
+
+
+          def drop_paren(s):
+              return re.sub(r'\s*\([^()]*\)\s*$', '', s).strip()
+
+
+          def fit_title(t):
+              if len(t) <= LIMIT_T:
+                  return t
+              t2 = t.replace(FILL, '')
+              if len(t2) <= LIMIT_T:
+                  return t2
+              t3 = t2.replace(BRAND, '')
+              if len(t3) <= LIMIT_T:
+                  return t3
+              p = drop_paren(t3)
+              if p and len(p) <= LIMIT_T:
+                  return p
+              return wordcut(t3, LIMIT_T, True)
+
+
+          def fit_desc(d):
+              if len(d) <= LIMIT_D:
+                  return d
+              p = drop_paren(d)
+              if p and len(p) <= LIMIT_D:
+                  return p
+              return wordcut(d, LIMIT_D - 1) + '…'
+
+
+          changed = []
+          for fn in sorted(glob.glob('*.html') + glob.glob('*/index.html')):
+              try:
+                  src = open(fn, encoding='utf-8').read()
+              except OSError:
+                  continue
+              if not re.search(r'<!doctype', src[:400], re.I):
+                  continue
+              orig = src
+              m = re.search(r'<title>(.*?)</title>', src, re.S)
+              if m and '{' not in m.group(1):
+                  old = unesc(m.group(1))
+                  new = fit_title(old)
+                  if new != old:
+                      src = src[:m.start(1)] + esc(new) + src[m.end(1):]
+              m = re.search(r'(<meta name="description" content=")([^"]*)(")', src)
+              if m and '{' not in m.group(2):
+                  old = unesc(m.group(2))
+                  new = fit_desc(old)
+                  if new != old:
+                      src = src[:m.start(2)] + esc(new) + src[m.end(2):]
+              if src != orig:
+                  open(fn, 'w', encoding='utf-8').write(src)
+                  changed.append(fn)
+
+          print('meta fit: %d files' % len(changed))
+          for fn in changed:
+              print('  ' + fn)
+          PY
+          for attempt in 1 2 3 4; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 /tmp/sync_list.py
+            python3 /tmp/gen.py
+            python3 /tmp/patch_index.py
+            python3 /tmp/fit_meta.py
+            git rm -q --ignore-unmatch sitemap-index.xml || true
+            if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "no change (attempt $attempt)"; exit 0; fi
+            git add -A
+            git commit -q -m "Auto: sitemap"
+            if git push origin HEAD:main; then echo "pushed (attempt $attempt)"; exit 0; fi
+            echo "push rejected, retrying"
+            sleep 8
+          done
+          echo "push failed after retries"
+          exit 1
+      - name: check-tiles
+        run: |
+          cat > /tmp/checktiles.py <<'PY'
+          import json, os, re, sys, collections
+
+          if not os.path.exists('khutba-list.json') or not os.path.exists('index.html'):
+              print('tiles check skipped: files missing')
+              sys.exit(0)
+          rows = json.load(open('khutba-list.json', encoding='utf-8'))['rows']
+          cnt = collections.Counter()
+          for r in rows:
+              m = re.search(r'data-topic="([^"]*)"', r)
+              if m:
+                  cnt[m.group(1)] += 1
+          html = open('index.html', encoding='utf-8').read()
+          js = open('search.js', encoding='utf-8').read() if os.path.exists('search.js') else ''
+          _ar = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+          def norm(x):
+              return x.translate(_ar).strip()
+          bad = []
+          cards = re.findall(r'<a class="tcard"[^>]*><b>([^<]+)</b><span class="n">([^<]*)</span>', html)
+          if not cards:
+              bad.append('no topic cards found in index.html')
+          for topic, shown in cards:
+              topic = topic.strip()
+              n = cnt.get(topic, 0)
+              if n == 0:
+                  # feature cards (tools, guides) are not sermon topics: nothing to check
+                  print('card %s -> skipped (no sermons)' % topic)
+                  continue
+              want = '%d \u062e\u0637\u0628\u0629' % n
+              print('card %s -> %s' % (topic, shown.strip()))
+              if norm(shown) != want:
+                  bad.append('%s: page shows "%s", khutba-list.json says "%s"' % (topic, shown.strip(), want))
+          sc = re.search(r'id="sermon-count">([^<]*)<', html)
+          if not sc or norm(sc.group(1)) != str(len(rows)):
+              bad.append('sermon-count on the page does not match khutba-list.json (%d)' % len(rows))
+          tc = re.search(r'id="topic-count">([^<]*)<', html)
+          if not tc or norm(tc.group(1)) != str(len(cnt)):
+              bad.append('topic-count on the page does not match khutba-list.json (%d)' % len(cnt))
+          if 'syncCards' not in js or 'topic-count' not in js:
+              bad.append('search.js no longer syncs the numbers at load')
+          print('computed from khutba-list.json: %d sermons, %d topics' % (len(rows), len(cnt)))
+          if bad:
+              print('TILES CHECK FAILED:')
+              for b in bad:
+                  print(' -', b)
+              sys.exit(1)
+          print('tiles ok: page numbers match khutba-list.json')
+          PY
+          git fetch -q origin main && git reset -q --hard origin/main
+          python3 /tmp/checktiles.py
