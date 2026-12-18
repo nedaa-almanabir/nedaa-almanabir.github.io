@@ -1,0 +1,21 @@
+name: push-test
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: try push
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          date -u > PUSH-TEST.txt
+          git add PUSH-TEST.txt
+          git commit -m "push test commit"
+          git push origin HEAD:main 2>&1 | tail -20
