@@ -1,5 +1,5 @@
 Contact: https://github.com/nedaa-almanabir/nedaa-almanabir.github.io/security/advisories/new
 Expires: 2027-12-31T23:59:00.000Z
 Preferred-Languages: ar, en
-Canonical: https://nedaa-almanabir.github.io/.well-known/security.txt
-Policy: https://nedaa-almanabir.github.io/terms.html
+Canonical: https://nedaa-almanabir.com/.well-known/security.txt
+Policy: https://nedaa-almanabir.com/terms.html

@@ -6,11 +6,11 @@ summary: "خطبة جمعة عن نعمة الأمن: كيف يذكرها الق
 minutes: 21
 related: "topic-mujtama.html"
 related_label: "خطب الأسرة والمجتمع على الموقع"
-translation_ar: "https://nedaa-almanabir.github.io/khutba-nimat-alamn.html"
-translation_id: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-id.html"
-translation_ur: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-ur.html"
-translation_ps: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-ps.html"
-translation_fil: "https://nedaa-almanabir.github.io/khutba-nimat-alamn-fil.html"
+translation_ar: "https://nedaa-almanabir.com/khutba-nimat-alamn.html"
+translation_id: "https://nedaa-almanabir.com/khutba-nimat-alamn-id.html"
+translation_ur: "https://nedaa-almanabir.com/khutba-nimat-alamn-ur.html"
+translation_ps: "https://nedaa-almanabir.com/khutba-nimat-alamn-ps.html"
+translation_fil: "https://nedaa-almanabir.com/khutba-nimat-alamn-fil.html"
 ---
 الحمد لله الذي أطعمنا من جوع وآمننا من خوف، وجعل لنا في بيوتنا سترا وفي طرقنا أمنا. سبحانه؛ نعمة لا يراها إلا من فقدها، ولا يشكرها إلا من عرف قدرها. ونعمة الأمن لا تُشترى ولا تُستأجر، وإنما تُحفظ بالشكر وتُفقد بالغفلة. ومن بات آمنا على نفسه وأهله وماله، فقد أوتي من النعم ما لا تشتريه الأموال.
 

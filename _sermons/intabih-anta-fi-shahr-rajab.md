@@ -8,11 +8,11 @@ card_pdf: "/khutba-cards/khutba-intabih-anta-fi-shahr-rajab.pdf"
 needs_review: false
 related: "khutbat-aljumua-alqadima.html"
 related_label: "خطبة الجمعة القادمة ١١ ديسمبر ٢٠٢٦: الإهمال والتهور وفضل رجب"
-translation_ar: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab.html"
-translation_id: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-id.html"
-translation_ur: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-ur.html"
-translation_ps: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-ps.html"
-translation_fil: "https://nedaa-almanabir.github.io/khutba-intabih-anta-fi-shahr-rajab-fil.html"
+translation_ar: "https://nedaa-almanabir.com/khutba-intabih-anta-fi-shahr-rajab.html"
+translation_id: "https://nedaa-almanabir.com/khutba-intabih-anta-fi-shahr-rajab-id.html"
+translation_ur: "https://nedaa-almanabir.com/khutba-intabih-anta-fi-shahr-rajab-ur.html"
+translation_ps: "https://nedaa-almanabir.com/khutba-intabih-anta-fi-shahr-rajab-ps.html"
+translation_fil: "https://nedaa-almanabir.com/khutba-intabih-anta-fi-shahr-rajab-fil.html"
 ---
 الحمد لله الذي جعل الأشهر الحرم مواسم خير، وجعل رجب مدخلا إلى رمضان، ووضع فيه من الأجر ما لا يعلمه إلا هو. سبحانه؛ يدخل الشهر على الناس فيمر عليهم وهم لا يشعرون، لأنهم لم يعتادوا أن ينتبهوا للزمن. وترى الرجل يعرف موعد المباراة وموعد الراتب، ولا يعرف في أي شهر هو. ومن علامات الانتباه أن تعرف الشهر الذي أنت فيه، وأن تحاسب نفسك في أوله، وأن تعزم على عمل لا كلام.
 

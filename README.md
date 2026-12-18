@@ -1,8 +1,8 @@
 # نداء المنابر
 
-## ▶ الموقع: <https://nedaa-almanabir.github.io/>
+## ▶ الموقع: <https://nedaa-almanabir.com/>
 
-**[افتح الموقع من هنا](https://nedaa-almanabir.github.io/)** — كل المحتوى والتحميلات على الموقع، لا على هذه الصفحة.
+**[افتح الموقع من هنا](https://nedaa-almanabir.com/)** — كل المحتوى والتحميلات على الموقع، لا على هذه الصفحة.
 
 الموقع مكتبة خطب الجمعة المكتوبة، وكتب الخطب، والحديث والفقه، وأدوات الخطيب وطلاب الأزهر، وتطبيقات الموقع.
 
@@ -10,12 +10,12 @@
 
 التحميل من صفحات الموقع فقط:
 
-- [مساعد الخطيب](https://nedaa-almanabir.github.io/khatib-app.html)
-- [ذكر ومنبر](https://nedaa-almanabir.github.io/zikr-app.html)
-- [رفيق الأزهري](https://nedaa-almanabir.github.io/rafiq-alazhari.html)
+- [مساعد الخطيب](https://nedaa-almanabir.com/khatib-app.html)
+- [ذكر ومنبر](https://nedaa-almanabir.com/zikr-app.html)
+- [رفيق الأزهري](https://nedaa-almanabir.com/rafiq-alazhari.html)
 
 ### عن المستودع
 
-هذا المستودع هو مصدر النشر لموقع <https://nedaa-almanabir.github.io/> (GitHub Pages). المحتوى تعليمي ومجاني، ولا يجمع بيانات الزوار.
+هذا المستودع هو مصدر النشر لموقع <https://nedaa-almanabir.com/> (GitHub Pages). المحتوى تعليمي ومجاني، ولا يجمع بيانات الزوار.
 
-إن وجدت خطأً في صفحة، راسلنا من [صفحة التواصل](https://nedaa-almanabir.github.io/contact.html).
+إن وجدت خطأً في صفحة، راسلنا من [صفحة التواصل](https://nedaa-almanabir.com/contact.html).

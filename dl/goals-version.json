@@ -2,8 +2,8 @@
   "app": "goals",
   "versionCode": 9,
   "versionName": "1.8",
-  "apkUrl": "https://nedaa-almanabir.github.io/dl/goals-1.8.apk",
-  "downloadPage": "https://nedaa-almanabir.github.io/goals/",
+  "apkUrl": "https://nedaa-almanabir.com/dl/goals-1.8.apk",
+  "downloadPage": "https://nedaa-almanabir.com/goals/",
   "sha256": "db7b38fa4f6ea5f8dc734a87ad52e3815af9673cf0343124fc5935a90e80e5af",
   "notes": "صفحة «الأصوات» في الإعدادات: كل أصوات التطبيق في مكان واحد (صوت الجول، الاحتفال، الإشعار) — تجربة، تشغيل/إيقاف، ومستوى صوت، والاختيار بيتحفظ. صوت الجول بقى صوت القناة الحقيقي على أنيميشن الجول، وزر «جرّب الأنيميشن» جوه صفحة الأصوات."
 }

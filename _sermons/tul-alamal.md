@@ -6,11 +6,11 @@ summary: "خطبة جمعة عن طول الأمل: الفرق بين الرجا
 minutes: 21
 related: "topic-iman.html"
 related_label: "خطب العقيدة والإيمان على الموقع"
-translation_ar: "https://nedaa-almanabir.github.io/khutba-tul-alamal.html"
-translation_id: "https://nedaa-almanabir.github.io/khutba-tul-alamal-id.html"
-translation_ur: "https://nedaa-almanabir.github.io/khutba-tul-alamal-ur.html"
-translation_ps: "https://nedaa-almanabir.github.io/khutba-tul-alamal-ps.html"
-translation_fil: "https://nedaa-almanabir.github.io/khutba-tul-alamal-fil.html"
+translation_ar: "https://nedaa-almanabir.com/khutba-tul-alamal.html"
+translation_id: "https://nedaa-almanabir.com/khutba-tul-alamal-id.html"
+translation_ur: "https://nedaa-almanabir.com/khutba-tul-alamal-ur.html"
+translation_ps: "https://nedaa-almanabir.com/khutba-tul-alamal-ps.html"
+translation_fil: "https://nedaa-almanabir.com/khutba-tul-alamal-fil.html"
 ---
 الحمد لله الذي جعل لكل أجل كتابا، وقسم الأعمار بين عباده كما شاء. سبحانه؛ يمهل ولا يهمل، ويقبل توبة من رجع إليه ولو بعد حين. وكل نفس تعلم أن لها أجلا لا تتجاوزه، وأن ما بينها وبينه أيام معدودة، تنفق منها كل يوم شيئا ولا تشعر. فمن عرف أن عمره أيام معدودة، لم يضع يوما في وعد مؤجل.
 

@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SERMONS = os.path.join(ROOT, "_sermons")
 TEMPLATE = os.path.join(ROOT, ".github", "sermon-template.html")
-SITE = "https://nedaa-almanabir.github.io/"
+SITE = "https://nedaa-almanabir.com/"
 TOPIC_SLUGS = {"المناسبات": "munasabat", "الأخلاق": "akhlaq", "الإيمان": "iman", "الأسرة": "usra"}
 
 

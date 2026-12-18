@@ -2,8 +2,8 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>نداء المنابر — بودكاست خطب الجمعة</title>
-    <link>https://nedaa-almanabir.github.io/</link>
-    <atom:link href="https://nedaa-almanabir.github.io/podcast.xml" rel="self" type="application/rss+xml"/>
+    <link>https://nedaa-almanabir.com/</link>
+    <atom:link href="https://nedaa-almanabir.com/podcast.xml" rel="self" type="application/rss+xml"/>
     <language>ar</language>
     <copyright>نداء المنابر</copyright>
     <description>خطب الجمعة من موقع نداء المنابر مسموعة: خطبة كل جمعة بنفس النص المكتوب على الموقع، بصوت هادئ، من غير موسيقى ومن غير إعلانات داخل الحلقة. اسمعها في المواصلات أو في البيت، وارجع للنص المكتوب لو حبيت تقراها أو تطبعها.</description>
@@ -15,16 +15,16 @@
       <itunes:name>نداء المنابر</itunes:name>
       <!-- itunes:email: يتضاف بعد موافقة تامر قبل التقديم لسبوتيفاي/أبل -->
     </itunes:owner>
-    <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+    <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     <itunes:category text="Religion &amp; Spirituality">
       <itunes:category text="Islam"/>
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:keywords>خطب الجمعة, خطبة, نداء المنابر, الإسلام, الخطب المنبرية</itunes:keywords>
     <image>
-      <url>https://nedaa-almanabir.github.io/podcast-cover.jpg</url>
+      <url>https://nedaa-almanabir.com/podcast-cover.jpg</url>
       <title>نداء المنابر — بودكاست خطب الجمعة</title>
-      <link>https://nedaa-almanabir.github.io/</link>
+      <link>https://nedaa-almanabir.com/</link>
     </image>
     <lastBuildDate>Sat, 12 Dec 2026 20:54:16 +0200</lastBuildDate>
     <generator>Nidaa al-Manabir podcast builder</generator>
@@ -33,90 +33,90 @@
       <itunes:title>الاستقامة.. الثبات على الطريق حين تتغير الوجوه</itunes:title>
       <description>كيف يثبت القلب واللسان والعمل على الطاعة، وكيف يعود المرء بعد الفتور أو الزلة.</description>
       <itunes:summary>كيف يثبت القلب واللسان والعمل على الطاعة، وكيف يعود المرء بعد الفتور أو الزلة.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-alistiqama-althabat.html</link>
+      <link>https://nedaa-almanabir.com/khutba-alistiqama-althabat.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep04</guid>
       <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep04.mp3" length="6906819" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep04.mp3" length="6906819" type="audio/mpeg"/>
       <itunes:duration>14:23</itunes:duration>
       <itunes:episode>4</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
     <item>
       <title>السلام تحية تفتح القلوب.. حق الرد وأدب البدء</title>
       <itunes:title>السلام تحية تفتح القلوب.. حق الرد وأدب البدء</itunes:title>
       <description>عن أثر السلام في صلة الناس، وأدب البدء ورد التحية في البيت والمجلس والطريق.</description>
       <itunes:summary>عن أثر السلام في صلة الناس، وأدب البدء ورد التحية في البيت والمجلس والطريق.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-salam-tahiya-qulub.html</link>
+      <link>https://nedaa-almanabir.com/khutba-salam-tahiya-qulub.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep05</guid>
       <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep05.mp3" length="6527312" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep05.mp3" length="6527312" type="audio/mpeg"/>
       <itunes:duration>13:36</itunes:duration>
       <itunes:episode>5</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
     <item>
       <title>الرفق في الدعوة.. حين يكون القول أبلغ من الصوت</title>
       <itunes:title>الرفق في الدعوة.. حين يكون القول أبلغ من الصوت</itunes:title>
       <description>عن اختيار وقت النصيحة وكلماتها، والفرق بين الرفق وترك الحق، والقدوة قبل الكلام.</description>
       <itunes:summary>عن اختيار وقت النصيحة وكلماتها، والفرق بين الرفق وترك الحق، والقدوة قبل الكلام.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-alrifq-fil-dawa.html</link>
+      <link>https://nedaa-almanabir.com/khutba-alrifq-fil-dawa.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep06</guid>
       <pubDate>Sat, 12 Dec 2026 20:54:16 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep06.mp3" length="7006711" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep06.mp3" length="7006711" type="audio/mpeg"/>
       <itunes:duration>14:36</itunes:duration>
       <itunes:episode>6</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
     <item>
       <title>الإهمال والتهور.. استهانة بالإنسان وتهديد للأوطان</title>
       <itunes:title>الإهمال والتهور.. استهانة بالإنسان وتهديد للأوطان</itunes:title>
       <description>خطبة الجمعة ١١ ديسمبر ٢٠٢٦ (٢ رجب ١٤٤٨) على موضوع وزارة الأوقاف: الإهمال والتهور استهانة بالإنسان وتهديد للأوطان. عن خطورة الاستهانة بأرواح الناس في الطريق والعمل، وأن الأمانة تشمل كل جارحة وكل أثر، وأن قتل الخطأ لا يسقط التبعات، مع عشر وقفات وخاتمة، والخطبة الثانية في فضل شهر رجب.</description>
       <itunes:summary>خطبة الجمعة ١١ ديسمبر ٢٠٢٦ (٢ رجب ١٤٤٨) على موضوع وزارة الأوقاف: الإهمال والتهور استهانة بالإنسان وتهديد للأوطان. عن خطورة الاستهانة بأرواح الناس في الطريق والعمل، وأن الأمانة تشمل كل جارحة وكل أثر، وأن قتل الخطأ لا يسقط التبعات، مع عشر وقفات وخاتمة، والخطبة الثانية في فضل شهر رجب.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-11-alihmal-wattahawwur.html</link>
+      <link>https://nedaa-almanabir.com/khutba-awqaf-2026-12-11-alihmal-wattahawwur.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep01</guid>
       <pubDate>Fri, 11 Dec 2026 22:50:00 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep01.mp3" length="7400847" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep01.mp3" length="7400847" type="audio/mpeg"/>
       <itunes:duration>15:25</itunes:duration>
       <itunes:episode>1</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
     <item>
       <title>رجب.. فضل الشهر وحسن الاستقبال</title>
       <itunes:title>رجب.. فضل الشهر وحسن الاستقبال</itunes:title>
       <description>خطبة الجمعة ١١ ديسمبر ٢٠٢٦: رجب فضل الشهر وحسن الاستقبال. عن تعظيم الزمان وتعظيم حرمات الله، وأنه ليس في رجب صلاة مخصوصة ولا صيام يوم مخصوص، وعن التوبة ورد الحقوق، والقليل الدائم من العمل، وكيف يدخل القلب على رمضان وقد ازداد.</description>
       <itunes:summary>خطبة الجمعة ١١ ديسمبر ٢٠٢٦: رجب فضل الشهر وحسن الاستقبال. عن تعظيم الزمان وتعظيم حرمات الله، وأنه ليس في رجب صلاة مخصوصة ولا صيام يوم مخصوص، وعن التوبة ورد الحقوق، والقليل الدائم من العمل، وكيف يدخل القلب على رمضان وقد ازداد.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-rajab-2026-12-11.html</link>
+      <link>https://nedaa-almanabir.com/khutba-rajab-2026-12-11.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep02</guid>
       <pubDate>Fri, 11 Dec 2026 22:40:00 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep02.mp3" length="13335658" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep02.mp3" length="13335658" type="audio/mpeg"/>
       <itunes:duration>27:47</itunes:duration>
       <itunes:episode>2</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
     <item>
       <title>النميمة نار المجالس</title>
       <itunes:title>النميمة نار المجالس</itunes:title>
       <description>خطبة الجمعة عن النميمة ونقل الكلام بين الناس: خطرها على القلوب والأسر، وحديث القبرين وعذاب صاحبها قبل القيامة، وكيف دخلت بيوتنا ومجموعاتنا في زمن الرسائل، مع المخارج العملية لسلامة اللسان.</description>
       <itunes:summary>خطبة الجمعة عن النميمة ونقل الكلام بين الناس: خطرها على القلوب والأسر، وحديث القبرين وعذاب صاحبها قبل القيامة، وكيف دخلت بيوتنا ومجموعاتنا في زمن الرسائل، مع المخارج العملية لسلامة اللسان.</itunes:summary>
-      <link>https://nedaa-almanabir.github.io/khutba-naminah-nar-almajalis.html</link>
+      <link>https://nedaa-almanabir.com/khutba-naminah-nar-almajalis.html</link>
       <guid isPermaLink="false">nedaa-podcast-ep03</guid>
       <pubDate>Fri, 11 Dec 2026 22:30:00 +0200</pubDate>
-      <enclosure url="https://nedaa-almanabir.github.io/podcast/ep03.mp3" length="6444556" type="audio/mpeg"/>
+      <enclosure url="https://nedaa-almanabir.com/podcast/ep03.mp3" length="6444556" type="audio/mpeg"/>
       <itunes:duration>13:25</itunes:duration>
       <itunes:episode>3</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="https://nedaa-almanabir.github.io/podcast-cover.jpg"/>
+      <itunes:image href="https://nedaa-almanabir.com/podcast-cover.jpg"/>
     </item>
   </channel>
 </rss>

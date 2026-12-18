@@ -7,7 +7,7 @@ minutes: 22
 needs_review: true
 pin: true
 version: "رواية ثانية"
-related: "https://nedaa-almanabir.github.io/khutba-awqaf-2026-12-04-adab-attariq.html"
+related: "https://nedaa-almanabir.com/khutba-awqaf-2026-12-04-adab-attariq.html"
 related_label: "الرواية الأولى من الخطبة"
 app_id: "awqaf-2026-12-04-z-adab-attariq-2"
 builder: false

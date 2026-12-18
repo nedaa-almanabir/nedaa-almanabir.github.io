@@ -6,11 +6,11 @@ summary: "خطبة جمعة عملية عن الأخوة في الله: أساس
 minutes: 18
 related: "topic-mujtama.html"
 related_label: "خطب الأسرة والمجتمع على الموقع"
-translation_ar: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah.html"
-translation_id: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-id.html"
-translation_ur: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-ur.html"
-translation_ps: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-ps.html"
-translation_fil: "https://nedaa-almanabir.github.io/khutba-alukhuwa-fillah-fil.html"
+translation_ar: "https://nedaa-almanabir.com/khutba-alukhuwa-fillah.html"
+translation_id: "https://nedaa-almanabir.com/khutba-alukhuwa-fillah-id.html"
+translation_ur: "https://nedaa-almanabir.com/khutba-alukhuwa-fillah-ur.html"
+translation_ps: "https://nedaa-almanabir.com/khutba-alukhuwa-fillah-ps.html"
+translation_fil: "https://nedaa-almanabir.com/khutba-alukhuwa-fillah-fil.html"
 ---
 
 الحمد لله الذي جعل المؤمنين إخوة، وربط قلوبهم بغير نسب ولا مصلحة. سبحانه؛ الناس اليوم يتكلمون في الهاتف كل يوم، ويجلس أحدهم إلى جاره سنة كاملة ولا يعرف اسم أبيه. والقرابة تفعل ما تفعله الأيام، فترى الأخ يحمل أخاه حينا، ثم يثقل عليه، ثم يهجره في صمت. والأخ في الله هو الذي يفرح لك بالخير، ويستر عليك العيب، ويسأل عنك في مرضك ولو كان بينك وبينه بلد بعيد، ويخاف عليك أكثر مما يخاف على نفسه. وهذا قليل في الناس اليوم.

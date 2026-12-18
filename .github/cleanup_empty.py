@@ -11,7 +11,7 @@ sitemap: false
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>انتقلت هذه الصفحة إلى {target_label}</title>
-<link rel="canonical" href="https://nedaa-almanabir.github.io/{target}">
+<link rel="canonical" href="https://nedaa-almanabir.com/{target}">
 <meta http-equiv="refresh" content="0; url={target}">
 <meta name="robots" content="noindex, follow">
 <!-- redirect-stub -->
