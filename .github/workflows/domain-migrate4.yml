@@ -1,0 +1,39 @@
+name: domain-migrate4
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+concurrency:
+  group: domain-migrate4
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -x
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          files=$(grep -rlI 'nedaa-almanabir\.github\.io' . --exclude-dir=.git | grep -v '\.pdf$' || true)
+          echo "FILES: $(echo "$files" | wc -l)"
+          if [ -n "$files" ]; then
+            perl -pi -e 's{github\.com/nedaa-almanabir/nedaa-almanabir\.github\.io}{@@REPOURL@@}g; s{nedaa-almanabir\.github\.io}{nedaa-almanabir.com}g; s{@@REPOURL@@}{github.com/nedaa-almanabir/nedaa-almanabir.github.io}g' $files
+          fi
+          echo "OLD LEFT: $(grep -roI 'nedaa-almanabir\.github\.io' . --exclude-dir=.git | wc -l)"
+          git add -A
+          git diff --cached --quiet && { echo "NOTHING"; exit 0; }
+          for attempt in 1 2 3 4 5; do
+            git commit -q -m "Rewrite absolute urls to nedaa-almanabir.com (attempt $attempt)"
+            if git push origin HEAD:main; then echo "PUSHED $attempt"; exit 0; fi
+            git fetch -q origin main
+            git reset -q --soft origin/main
+            sleep 10
+          done
+          exit 1
