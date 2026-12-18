@@ -14,7 +14,28 @@ description: "خطب جمعة مكتوبة عن المجتمع: العفة وع�
 {% assign rel = site.sermons | where: "topic", "المجتمع" %}
 <div id="list">{% for s in rel %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endfor %}</div>
 <h2>مواضيع أخرى</h2>
-<p><a href="topic-iman.html">خطب عن الإيمان</a> · <a href="topic-usra.html">خطب عن الأسرة</a> · <a href="topic-akhlaq.html">خطب عن الأخلاق</a> · <a href="topic-munasabat.html">خطب للمناسبات</a></p>
+<ul class="links">
+<li><a href="topic-iman.html">خطب عن الإيمان</a></li>
+<li><a href="topic-akhlaq.html">خطب عن الأخلاق</a></li>
+<li><a href="topic-ibadat.html">خطب عن العبادات</a></li>
+<li><a href="topic-muamalat.html">خطب في المعاملات</a></li>
+<li><a href="topic-usra.html">خطب عن الأسرة</a></li>
+<li><a href="topic-munasabat.html">خطب للمناسبات</a></li>
+<li><a href="topic-quran.html">خطب عن القرآن</a></li>
+<li><a href="topic-sira.html">خطب عن السيرة والصحابة</a></li>
+<li><a href="topic-asmaa-allah.html">خطب عن أسماء الله الحسنى</a></li>
+</ul>
+<h2>أبواب الموقع</h2>
+<ul class="links">
+<li><a href="tahmil-alkhutab.html">كل الخطب في مكان واحد (٢٢٤ خطبة PDF وWord)</a></li>
+<li><a href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a></li>
+<li><a href="seerah.html">السيرة النبوية</a></li>
+<li><a href="qisas-anbiya.html">قصص الأنبياء</a></li>
+<li><a href="hadith.html">الحديث وعلومه</a></li>
+<li><a href="ahadith-dayifa-lilkhateeb.html">الأحاديث الضعيفة المتداولة</a></li>
+<li><a href="fiqh.html">الفقه وأدلته</a></li>
+<li><a href="news.html">أخبار العالم الإسلامي</a></li>
+</ul>
 <p><a class="btn" href="index.html">كل الخطب</a></p>
 <div style="max-width:900px;margin:1.6rem auto;padding:0 1rem;line-height:1.9">
 <h2>لماذا خطب المجتمع</h2>

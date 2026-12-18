@@ -11,6 +11,27 @@ description: "خطب جمعة مكتوبة للمناسبات: عيد الفطر
 {% assign awq = site.sermons | where_exp: "s", "s.slug contains 'awqaf-'" | sort: "slug" | reverse %}{% assign lead = awq[0].slug | slice: 0, 16 %}
 <div id="list">{% for s in awq %}{% assign sd = s.slug | slice: 0, 16 %}{% if sd == lead %}{% unless s.slug contains "ministry" %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endunless %}{% endif %}{% endfor %}{% for s in awq %}{% assign sd = s.slug | slice: 0, 16 %}{% if sd == lead %}{% if s.slug contains "ministry" %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endif %}{% endif %}{% endfor %}{% for s in rel %}{% assign sd = s.slug | slice: 0, 16 %}{% unless sd == lead %}<a class="row" href="{{ s.url | relative_url | remove_first: '/' }}"><span class="rt"><b>{{ s.title }}</b><span>{{ s.summary }}</span></span><span class="rtag">{{ s.minutes | append: "" | replace: "0","٠" | replace: "1","١" | replace: "2","٢" | replace: "3","٣" | replace: "4","٤" | replace: "5","٥" | replace: "6","٦" | replace: "7","٧" | replace: "8","٨" | replace: "9","٩" }} دقيقة</span></a>{% endunless %}{% endfor %}</div>
 <h2>مواضيع أخرى</h2>
-<p><a href="topic-iman.html">خطب عن الإيمان</a> · <a href="topic-usra.html">خطب عن الأسرة</a> · <a href="topic-akhlaq.html">خطب عن الأخلاق</a></p>
+<ul class="links">
+<li><a href="topic-iman.html">خطب عن الإيمان</a></li>
+<li><a href="topic-akhlaq.html">خطب عن الأخلاق</a></li>
+<li><a href="topic-ibadat.html">خطب عن العبادات</a></li>
+<li><a href="topic-muamalat.html">خطب في المعاملات</a></li>
+<li><a href="topic-usra.html">خطب عن الأسرة</a></li>
+<li><a href="topic-mujtama.html">خطب عن المجتمع</a></li>
+<li><a href="topic-quran.html">خطب عن القرآن</a></li>
+<li><a href="topic-sira.html">خطب عن السيرة والصحابة</a></li>
+<li><a href="topic-asmaa-allah.html">خطب عن أسماء الله الحسنى</a></li>
+</ul>
+<h2>أبواب الموقع</h2>
+<ul class="links">
+<li><a href="tahmil-alkhutab.html">كل الخطب في مكان واحد (٢٢٤ خطبة PDF وWord)</a></li>
+<li><a href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a></li>
+<li><a href="seerah.html">السيرة النبوية</a></li>
+<li><a href="qisas-anbiya.html">قصص الأنبياء</a></li>
+<li><a href="hadith.html">الحديث وعلومه</a></li>
+<li><a href="ahadith-dayifa-lilkhateeb.html">الأحاديث الضعيفة المتداولة</a></li>
+<li><a href="fiqh.html">الفقه وأدلته</a></li>
+<li><a href="news.html">أخبار العالم الإسلامي</a></li>
+</ul>
 <p><a class="btn" href="index.html">كل الخطب</a><p>والخطبة الموسمية تُكتب قبل موسمها لا فيه. من يبحث عن خطبة العيد في ليلة العيد لا يجد وقتًا لقراءتها ولا لتدبرها، ومن يقرأها قبل أسبوعين يجد فرصة أن يختار منها ما يناسب مسجده وأن يُعدّ لها من وقتها. ولذلك رتّبنا هذا الباب على ترتيب السنة، حتى يعرف الخطيب ما يستقبله قبل أن يستقبله.</p>
 <p>وانتبه إلى أن المناسبة لا تُغيّر أصول الخطبة: فيها حمد وصلاة ودعاء ووصية، وفيها آية تُقرأ وحديث يُذكر. والمناسبة تضيف موضوعًا وتُغيّر النبرة، ولا تُلغي البناء. والخطبة التي تُنسى فيها المناسبة خطبة عامة، والتي تُنسى فيها الأصول خطبة موسمية بلا أساس.</p><p>ومن الأخطاء التي تتكرر في الخطب الموسمية أن تُقال الخطبة نفسها في العيدين بلفظ واحد، وأن تُنسى أحكام المناسبة فيُقال كلام عام يصلح لكل يوم. والمناسبة لها حقها من التذكير، ولها أيضًا حقها من التخفيف: خطبة العيد تُقرأ في مكان مفتوح على الناس، ووقتها أقصر، ونبرتها أرفق، والكلام فيها عن الفرح أولى من التطويل في الوعظ.</p></p>
