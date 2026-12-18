@@ -1,6 +1,6 @@
 title: نداء المنابر
 description: نداء المنابر — مكتبة لخطب الجمعة مكتوبة ومرتبة حسب الموضوع مع بحث، وكتب خطب من الملك العام تُقرأ على الموقع.
-url: https://nedaa-almanabir.github.io
+url: https://nedaa-almanabir.com
 lang: ar
 collections:
   sermons:
@@ -19,3 +19,4 @@ defaults:
       path: "nedaa"
     values:
       sitemap: false
+
