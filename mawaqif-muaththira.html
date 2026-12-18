@@ -118,7 +118,7 @@
 function apply(){var n=0;cards.forEach(function(c){var ok=(!th||c.dataset.th.split(',').indexOf(th)>-1)&&(!ef||c.dataset.ef.split(',').indexOf(ef)>-1);c.hidden=!ok;if(ok)n++});document.getElementById('empty').hidden=n>0;document.getElementById('sc').textContent=n+' قصة'}
 function bind(id,key){[].forEach.call(document.querySelectorAll('#'+id+' button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#'+id+' button'),function(x){x.className='btn'});b.className='btn dark';if(key=='th')th=b.dataset.th;else ef=b.dataset.ef;apply()}})}
 bind('f-th','th');bind('f-ef','ef');apply();
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).innerText+"\n— من نداء المنابر | nedaa-almanabir.github.io";var o=b.textContent;function ok(){b.textContent='تم النسخ';setTimeout(function(){b.textContent=o;},1500);}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).innerText+"\n— من نداء المنابر | nedaa-almanabir.com";var o=b.textContent;function ok(){b.textContent='تم النسخ';setTimeout(function(){b.textContent=o;},1500);}
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok);}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok();}});});})();
 </script>
 </main>

@@ -126,7 +126,7 @@
 (() => {
   'use strict';
   const start = () => {
-  if (location.hostname !== 'nedaa-almanabir.github.io' || /Googlebot|GoogleOther|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider|Applebot/i.test(navigator.userAgent)) return;
+  if (location.hostname !== 'nedaa-almanabir.com' || /Googlebot|GoogleOther|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|bingbot|DuckDuckBot|YandexBot|Baiduspider|Applebot/i.test(navigator.userAgent)) return;
   const labels = { ar: 'العربية', id: 'Bahasa Indonesia', ur: 'اردو', ps: 'پښتو', fil: 'Filipino' };
   const ui = {
     ar: 'اقرأ بلغتك',

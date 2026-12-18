@@ -94,7 +94,7 @@ JS = r"""/*v3*/
     }
 
     c.fillStyle = '#e6c878'; c.font = '400 32px Amiri,serif';
-    c.fillText('nedaa-almanabir.github.io', W / 2, H - 180);
+    c.fillText('nedaa-almanabir.com', W / 2, H - 180);
     c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '400 26px Amiri,serif';
     c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر', W / 2, H - 132);
     return cv;

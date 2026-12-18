@@ -18,7 +18,7 @@ var qh=fq*1.6+6,qy=Math.max(450,(450+1000)/2-(ql.length*qh)/2+qh*0.6);ql.forEach
 else{c.fillStyle='#fff';var fs=88,ls;do{c.font='700 '+fs+'px Amiri,serif';ls=wrap(c,o.title,W-260);fs-=4;}while(ls.length>5&&fs>44);
 var lh=fs*1.5+8,y0=H/2-(ls.length*lh)/2+lh*0.6;ls.forEach(function(l,i){c.fillText(l,W/2,y0+i*lh);});}
 if(o.source){c.fillStyle='#e6c878';c.font='400 38px Amiri,serif';c.fillText(o.source,W/2,H-250);}
-c.fillStyle='rgba(255,255,255,.75)';c.font='400 32px Amiri,serif';c.fillText('nedaa-almanabir.github.io',W/2,H-150);
+c.fillStyle='rgba(255,255,255,.75)';c.font='400 32px Amiri,serif';c.fillText('nedaa-almanabir.com',W/2,H-150);
 c.fillText('حصري - جميع الحقوق محفوظة لنداء المنابر',W/2,H-100);
 return cv;};
 window.nmCardDownload=function(o){var f=new FontFace('Amiri','url(/amiri-700.woff2)',{weight:'700'}),f2=new FontFace('Amiri','url(/amiri-400.woff2)',{weight:'400'});
