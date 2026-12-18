@@ -29,7 +29,7 @@ jobs:
             out="downloads/$slug.pdf"
             [ -f "$out" ] && continue
             if grep -qE '^(noindex: true|sitemap: false)' "$f"; then continue; fi
-            google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --virtual-time-budget=12000 --no-pdf-header-footer --print-to-pdf="$out" "https://nedaa-almanabir.github.io/khutba-$slug.html" >/dev/null 2>&1 || true
+            google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --virtual-time-budget=12000 --no-pdf-header-footer --print-to-pdf="$out" "https://nedaa-almanabir.com/khutba-$slug.html" >/dev/null 2>&1 || true
             if [ -s "$out" ]; then made=$((made+1)); else rm -f "$out"; echo "failed: $slug"; fi
           done
           echo "pdfs made: $made"
