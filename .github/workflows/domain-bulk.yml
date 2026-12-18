@@ -1,0 +1,29 @@
+name: domain-bulk
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rewrite
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          files=$(grep -rlI 'nedaa-almanabir\.github\.io' . --exclude-dir=.git | grep -v '\.pdf$' || true)
+          echo "FILES WITH OLD DOMAIN: $(echo "$files" | wc -l)"
+          for f in $files; do
+            perl -pi -e 's{github\.com/nedaa-almanabir/nedaa-almanabir\.github\.io}{@@R@@}g; s{nedaa-almanabir\.github\.io}{nedaa-almanabir.com}g; s{@@R@@}{github.com/nedaa-almanabir/nedaa-almanabir.github.io}g' "$f" || echo "PERL FAILED: $f"
+          done
+          echo "LEFT AFTER: $(grep -rlI 'nedaa-almanabir\.github\.io' . --exclude-dir=.git | grep -v '\.pdf$' | wc -l)"
+          echo "SITEMAP OLD: $(grep -c 'nedaa-almanabir.github.io' sitemap.xml || true)"
+          echo "SITEMAP NEW: $(grep -c 'nedaa-almanabir.com' sitemap.xml || true)"
+          git add -A
+          if git diff --cached --quiet; then echo "NOTHING TO COMMIT"; exit 0; fi
+          git commit -m "Rewrite absolute urls to nedaa-almanabir.com"
+          git push origin HEAD:main && echo "PUSHED OK"
