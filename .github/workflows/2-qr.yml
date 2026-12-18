@@ -25,7 +25,7 @@ jobs:
             git reset -q --hard origin/main
             python3 - <<'PY'
           import os, re, glob, qrcode
-          BASE = 'https://nedaa-almanabir.github.io/khutba-%s.html'
+          BASE = 'https://nedaa-almanabir.com/khutba-%s.html'
           os.makedirs('qr', exist_ok=True)
           made = 0
           for path in sorted(glob.glob('_sermons/*.md')):
