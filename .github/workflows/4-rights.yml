@@ -22,7 +22,7 @@ jobs:
           cat > /tmp/rights.py <<'PY'
           import os, re, json, html, subprocess, sys
           root = sys.argv[1] if len(sys.argv) > 1 else '.'
-          base = 'https://nedaa-almanabir.github.io/'
+          base = 'https://nedaa-almanabir.com/'
           NOTE = ('<p class="rights-note" data-rights="1" style="max-width:860px;margin:18px auto;padding:10px 14px;'
                   'border:1px solid #d9d2bd;border-radius:10px;background:#faf7ee;color:#3b3a33;font-size:.9em;line-height:1.9;text-align:center">'
                   'هذا الموقع تعليمي. لا ينشر كتبًا دراسية ولا ينسخ نصوصها، والشروح المكتوبة فيه من إعدادنا. '
