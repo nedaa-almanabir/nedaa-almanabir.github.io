@@ -28,7 +28,7 @@ jobs:
             case "$body" in *"التحميل الرسمي من صفحة التطبيق"*) return 0;; esac
             gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes "$body
 
-          التحميل الرسمي من صفحة التطبيق: https://nedaa-almanabir.github.io/$page"
+          التحميل الرسمي من صفحة التطبيق: https://nedaa-almanabir.com/$page"
           }
           add_note rafiq-v2.2 azhar.html
           add_note khatib-v1.5 khatib-app.html
