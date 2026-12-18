@@ -1,0 +1,31 @@
+name: domain-bulk4
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rewrite
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          files=$(grep -rlI 'nedaa-almanabir\.github\.io' . --exclude-dir=.git --exclude-dir=workflows | grep -v '\.pdf$' || true)
+          echo "FILES: $(echo "$files" | wc -l)"
+          for f in $files; do
+            case "$f" in ./.github/workflows/*) echo "SKIP WF: $f"; continue;; esac
+            perl -pi -e 's{github\.com/nedaa-almanabir/nedaa-almanabir\.github\.io}{@@R@@}g; s{nedaa-almanabir\.github\.io}{nedaa-almanabir.com}g; s{@@R@@}{github.com/nedaa-almanabir/nedaa-almanabir.github.io}g' "$f" || echo "PERL FAILED: $f"
+          done
+          echo "SITEMAP OLD: $(grep -c 'nedaa-almanabir.github.io' sitemap.xml || true) NEW: $(grep -c 'nedaa-almanabir.com' sitemap.xml || true)"
+          git add -A
+          if git diff --cached --quiet; then echo "NOTHING TO COMMIT"; exit 0; fi
+          echo "STAGED: $(git diff --cached --name-only | wc -l)"
+          echo "STAGED WORKFLOWS: $(git diff --cached --name-only | grep -c '^.github/workflows/' || true)"
+          git diff --cached --name-only | grep '^.github/workflows/' | head -5 || true
+          git commit -q -m "Auto: sitemap: move all absolute urls to nedaa-almanabir.com"
+          git push origin HEAD:main && echo "PUSHED"
