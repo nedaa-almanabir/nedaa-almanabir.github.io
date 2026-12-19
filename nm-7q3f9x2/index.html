@@ -169,6 +169,20 @@ button:disabled{opacity:.55}
 </section>
 
 <section class="card">
+  <h2>الأخبار (شريط الموقع)</h2>
+  <p class="hint">دي الأخبار اللي بتظهر في شريط أعلى الموقع. الإضافة بتحصل في الأول.</p>
+  <button class="ghost" id="newsLoad">تحديث الأخبار</button>
+  <div id="newsState" class="state hidden"></div>
+  <div id="newsList" class="pages"></div>
+  <label for="newsText">خبر جديد</label>
+  <input id="newsText" placeholder="مثال: جديد: خطبة … النص الكامل على الموقع">
+  <label for="newsUrl">الرابط (اختياري، من غير الدومين)</label>
+  <input id="newsUrl" placeholder="/khutba-....html" autocomplete="off" spellcheck="false">
+  <button class="ghost" id="newsAdd">إضافة الخبر</button>
+  <button id="newsSave">حفظ التغييرات على الموقع</button>
+</section>
+
+<section class="card">
   <h2>آخر ما نُشر</h2>
   <p class="hint" id="lastPub">لم يُنشر شيء من هذا المتصفح بعد.</p>
   <button class="ghost" id="lockBtn">قفل الصفحة</button>
@@ -239,6 +253,7 @@ function openApp(){
   setupToken();
   setupPages();
   setupNewPage();
+  setupNews();
 }
 
 function fill(d){
@@ -852,6 +867,89 @@ function setupNewPage(){
   if (!save) return;
   save.onclick = createPage;
   $("newPageDelete").onclick = deletePage;
+}
+
+/* ---------- news ticker: announcements.json ---------- */
+let newsDoc = null;
+let newsSha = "";
+
+async function loadNews(){
+  const box = $("newsState");
+  state(box, "بنجيب الأخبار من الريبو…", "");
+  try {
+    const file = await ghContents("announcements.json");
+    const text = new TextDecoder("utf-8").decode(Uint8Array.from(atob((file.content || "").replace(/\n/g, "")), c => c.charCodeAt(0)));
+    newsDoc = JSON.parse(text);
+    newsSha = file.sha;
+    if (!Array.isArray(newsDoc.items)) newsDoc.items = [];
+    state(box, newsDoc.items.length + " خبر في الشريط.", "ok");
+    renderNews();
+  } catch (error) {
+    state(box, "مش قادر أجيب الأخبار (" + String(error.message || error) + ").", "bad");
+  }
+}
+
+function renderNews(){
+  const host = $("newsList");
+  if (!host || !newsDoc) return;
+  host.innerHTML = "";
+  if (!newsDoc.items.length) { host.innerHTML = '<p class="hint">مفيش أخبار.</p>'; return; }
+  newsDoc.items.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "pagerow";
+    const text = document.createElement("div");
+    text.innerHTML = "<b style=\"font-size:13px\">" + escapeHtml(item.text || "") + "</b><br><span>" + escapeHtml(item.url || "بدون رابط") + "</span>";
+    const del = document.createElement("button");
+    del.textContent = "حذف";
+    del.onclick = () => { newsDoc.items.splice(index, 1); renderNews(); state($("newsState"), "اتشال من القايمة، لسه محتاج «حفظ التغييرات».", ""); };
+    row.appendChild(text); row.appendChild(del);
+    host.appendChild(row);
+  });
+}
+
+function addNews(){
+  const box = $("newsState");
+  const text = ($("newsText").value || "").trim();
+  let url = ($("newsUrl").value || "").trim();
+  if (!text) return state(box, "اكتب نص الخبر.", "bad");
+  if (url && url.charAt(0) !== "/") url = "/" + url;
+  if (!newsDoc) return state(box, "القايمة لسه ما اتحمّلتش.", "bad");
+  newsDoc.items.unshift({text, url});
+  $("newsText").value = ""; $("newsUrl").value = "";
+  renderNews();
+  state(box, "اتضاف في الأول، لسه محتاج «حفظ التغييرات».", "");
+}
+
+async function saveNews(){
+  const box = $("newsState");
+  if (!newsDoc) return state(box, "القايمة لسه ما اتحمّلتش.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ.", "bad");
+  const text = JSON.stringify(newsDoc, null, 1) + "\n";
+  const api = "https://api.github.com/repos/" + REPO + "/contents/announcements.json";
+  state(box, "بنحفظ على GitHub…", "");
+  try {
+    const response = await fetch(api, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, ghHeaders(token)),
+      body:JSON.stringify({message:"تحديث الأخبار من اللوحة", content:b64utf8(text), sha:newsSha, branch:"main"})});
+    if (!response.ok) {
+      const detail = await response.text();
+      return state(box, "فشل الحفظ (HTTP " + response.status + "). " + String(detail).slice(0,140), "bad");
+    }
+    const info = await response.json();
+    newsSha = info.content.sha;
+    state(box, "اتحفظ. الشريط بيتحدّث خلال دقيقة–دقيقتين.", "ok");
+  } catch (error) {
+    state(box, "الاتصال اتقطع وقت الحفظ. راجع GitHub قبل ما تعيد.", "bad");
+  }
+}
+
+function setupNews(){
+  const load = $("newsLoad");
+  if (!load) return;
+  load.onclick = loadNews;
+  $("newsAdd").onclick = addNews;
+  $("newsSave").onclick = saveNews;
+  loadNews();
 }
 
 $("publishBtn").onclick = handoff;
