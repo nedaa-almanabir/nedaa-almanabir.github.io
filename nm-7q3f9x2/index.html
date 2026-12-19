@@ -32,6 +32,10 @@ button:disabled{opacity:.55}
 .stat{flex:1 1 30%;background:#f7faf6;border:1px solid #e2eae0;border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:20px;color:var(--green)}
 .stat span{font-size:11px;color:var(--muted)}
+.pages{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:340px;overflow:auto}
+.pagerow{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f7faf6;border:1px solid #e2eae0;border-radius:10px;padding:8px 10px}
+.pagerow button{margin:0;padding:7px 12px;font-size:13px}
+.pagerow span{font-size:12px;color:var(--muted)}
 .hidden{display:none}
 .preview{background:#fff;border:1px dashed #cfd9cc;border-radius:12px;padding:12px;max-height:360px;overflow:auto;font-size:15px}
 .preview h3{color:var(--green);font-size:16px;margin:14px 0 6px}
@@ -131,6 +135,23 @@ button:disabled{opacity:.55}
 </section>
 
 <section class="card">
+  <h2>صفحات الموقع</h2>
+  <p class="hint">قائمة الصفحات من الريبو. دوس على أي صفحة تشوف نصها وتعدّله وتحفظ.</p>
+  <input id="pageFilter" placeholder="دوّر باسم الصفحة…" autocomplete="off">
+  <button class="ghost" id="pagesLoad">تحديث القائمة</button>
+  <div id="pagesState" class="state hidden"></div>
+  <div id="pagesList" class="pages"></div>
+  <div id="pageEditor" class="hidden">
+    <label id="pageEditorTitle" for="pageBody">نص الصفحة</label>
+    <p class="hint" id="pageEditorPath"></p>
+    <textarea id="pageBody" spellcheck="false" style="min-height:320px;font-size:13px"></textarea>
+    <button id="pageSave">حفظ التعديل على الموقع</button>
+    <button class="ghost" id="pageCancel">إغلاق</button>
+    <div id="pageSaveState" class="state hidden"></div>
+  </div>
+</section>
+
+<section class="card">
   <h2>آخر ما نُشر</h2>
   <p class="hint" id="lastPub">لم يُنشر شيء من هذا المتصفح بعد.</p>
   <button class="ghost" id="lockBtn">قفل الصفحة</button>
@@ -199,6 +220,7 @@ function openApp(){
   loadStats();
   loadDownloads();
   setupToken();
+  setupPages();
 }
 
 function fill(d){
@@ -624,6 +646,125 @@ async function deleteSermon(){
   if (!gone.ok) return state(box, "فشل الحذف (HTTP " + gone.status + ").", "bad");
   state(box, "اتحذف الملف من الريبو. الصفحة بتختفي بعد إعادة بناء الموقع (دقيقة–دقيقتين).", "ok");
   $("delSlug").value = "";
+}
+
+/* ---------- site pages: list, open, edit, save ---------- */
+let pagesIndex = [];
+let openPagePath = "";
+
+async function ghContents(path){
+  const token = await githubToken();
+  if (!token) throw new Error("no-token");
+  const url = "https://api.github.com/repos/" + REPO + "/contents/" + path + "?ref=main&v=" + Date.now();
+  const response = await fetch(url, {headers:ghHeaders(token), cache:"no-store"});
+  if (!response.ok) throw new Error("http-" + response.status);
+  return response.json();
+}
+
+async function loadPages(){
+  const box = $("pagesState");
+  state(box, "بنجيب قائمة الصفحات من GitHub…", "");
+  try {
+    const [root, sermons] = await Promise.all([ghContents(""), ghContents("_sermons")]);
+    pagesIndex = [];
+    for (const item of root) {
+      if (item.type === "file" && /\.html$/.test(item.name) && item.name !== "404.html") {
+        pagesIndex.push({path:item.name, label:item.name, size:item.size, kind:"صفحة"});
+      }
+    }
+    for (const item of sermons) {
+      if (item.type === "file" && /\.md$/.test(item.name)) {
+        pagesIndex.push({path:"_sermons/" + item.name, label:item.name.replace(/\.md$/, ""), size:item.size, kind:"خطبة"});
+      }
+    }
+    pagesIndex.sort((a, b) => a.path.localeCompare(b.path));
+    state(box, pagesIndex.length + " صفحة. دوس على أي واحدة تفتحها.", "ok");
+    renderPages();
+  } catch (error) {
+    const why = String(error.message || error);
+    state(box, why === "no-token" ? "محتاج توكن محفوظ عشان نجيب القائمة." : "مش قادر أجيب القائمة (" + why + ").", "bad");
+  }
+}
+
+function renderPages(){
+  const host = $("pagesList");
+  if (!host) return;
+  const filter = ($("pageFilter").value || "").trim().toLowerCase();
+  const rows = pagesIndex.filter(item => !filter || item.path.toLowerCase().indexOf(filter) >= 0);
+  host.innerHTML = "";
+  if (!rows.length) { host.innerHTML = '<p class="hint">مفيش صفحة بالاسم ده.</p>'; return; }
+  for (const item of rows.slice(0, 300)) {
+    const row = document.createElement("div");
+    row.className = "pagerow";
+    const name = document.createElement("div");
+    name.innerHTML = "<b style=\"font-size:13px\">" + escapeHtml(item.label) + "</b><br><span>" + item.kind + " · " + Math.round((item.size || 0) / 1024) + " كيلوبايت</span>";
+    const button = document.createElement("button");
+    button.textContent = "فتح";
+    button.onclick = () => openPage(item.path);
+    row.appendChild(name); row.appendChild(button);
+    host.appendChild(row);
+  }
+  if (rows.length > 300) {
+    const more = document.createElement("p");
+    more.className = "hint";
+    more.textContent = "بيظهر أول 300. ضيّق البحث بالاسم.";
+    host.appendChild(more);
+  }
+}
+
+async function openPage(path){
+  const box = $("pageSaveState");
+  state(box, "بنفتح الملف…", "");
+  try {
+    const file = await ghContents(path);
+    const text = new TextDecoder("utf-8").decode(Uint8Array.from(atob((file.content || "").replace(/\n/g, "")), c => c.charCodeAt(0)));
+    openPagePath = path;
+    $("pageEditorTitle").textContent = "تعديل: " + path;
+    $("pageEditorPath").textContent = "الحجم " + Math.round((file.size || 0) / 1024) + " كيلوبايت. الحفظ بيحدّث الموقع بعد دقيقة–دقيقتين.";
+    $("pageBody").value = text;
+    $("pageEditor").classList.remove("hidden");
+    $("pageEditor").dataset.sha = file.sha;
+    state(box, "الملف مفتوح. عدّل وبعدين احفظ.", "ok");
+    $("pageEditor").scrollIntoView({block:"start"});
+  } catch (error) {
+    state(box, "مش قادر أفتح الملف (" + String(error.message || error) + ").", "bad");
+  }
+}
+
+async function savePage(){
+  const box = $("pageSaveState");
+  const path = openPagePath;
+  const sha = $("pageEditor").dataset.sha;
+  if (!path) return state(box, "مفيش ملف مفتوح.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ.", "bad");
+  const text = $("pageBody").value;
+  if (!text.trim()) return state(box, "النص فاضي. مش هحفظ ملف فاضي.", "bad");
+  state(box, "بنحفظ على GitHub…", "");
+  const url = "https://api.github.com/repos/" + REPO + "/contents/" + path;
+  const payload = JSON.stringify({message:"تعديل من اللوحة: " + path, content:b64utf8(text), sha, branch:"main"});
+  try {
+    const response = await fetch(url, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, ghHeaders(token)), body:payload});
+    if (!response.ok) {
+      const detail = await response.text();
+      return state(box, "فشل الحفظ (HTTP " + response.status + "). " + String(detail).slice(0,140), "bad");
+    }
+    const info = await response.json();
+    $("pageEditor").dataset.sha = info.content.sha;
+    state(box, "اتحفظ. الموقع بيتحدّث خلال دقيقة–دقيقتين.", "ok");
+  } catch (error) {
+    state(box, "الاتصال اتقطع وقت الحفظ. راجع GitHub قبل ما تعيد.", "bad");
+  }
+}
+
+function setupPages(){
+  const load = $("pagesLoad");
+  if (!load) return;
+  load.onclick = loadPages;
+  $("pageFilter").oninput = renderPages;
+  $("pageSave").onclick = savePage;
+  $("pageCancel").onclick = () => { $("pageEditor").classList.add("hidden"); openPagePath = ""; };
+  loadPages();
 }
 
 $("publishBtn").onclick = handoff;
