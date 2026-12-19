@@ -152,6 +152,23 @@ button:disabled{opacity:.55}
 </section>
 
 <section class="card">
+  <h2>صفحة جديدة</h2>
+  <p class="hint">بتتنشر بنفس قالب الموقع (الناڤبار والتنسيق والفوتر)، ومش بتتربط بأي مكان غير لما تحب.</p>
+  <label for="newPageTitle">عنوان الصفحة</label>
+  <input id="newPageTitle" placeholder="مثال: صفحة تعريفية عن الموقع">
+  <label for="newPageSlug">اسم الملف على الموقع</label>
+  <input id="newPageSlug" placeholder="about-new" autocomplete="off" spellcheck="false">
+  <label for="newPageSummary">سطر تعريفي (يظهر في نتائج البحث)</label>
+  <input id="newPageSummary" placeholder="سطر قصير يوصف الصفحة">
+  <label for="newPageBody">نص الصفحة (يدعم ### للعناوين و- للقوايم)</label>
+  <textarea id="newPageBody" placeholder="### عنوان فرعي&#10;نص الفقرة…"></textarea>
+  <button id="newPageCreate">إنشاء الصفحة على الموقع</button>
+  <button class="ghost" id="newPageDelete">حذف الصفحة بالاسم</button>
+  <div id="newPageState" class="state hidden"></div>
+  <p class="hint"><a id="newPageUrl" href="#" target="_blank" rel="noopener"></a></p>
+</section>
+
+<section class="card">
   <h2>آخر ما نُشر</h2>
   <p class="hint" id="lastPub">لم يُنشر شيء من هذا المتصفح بعد.</p>
   <button class="ghost" id="lockBtn">قفل الصفحة</button>
@@ -221,6 +238,7 @@ function openApp(){
   loadDownloads();
   setupToken();
   setupPages();
+  setupNewPage();
 }
 
 function fill(d){
@@ -765,6 +783,75 @@ function setupPages(){
   $("pageSave").onclick = savePage;
   $("pageCancel").onclick = () => { $("pageEditor").classList.add("hidden"); openPagePath = ""; };
   loadPages();
+}
+
+/* ---------- create a new page from the site template ---------- */
+async function createPage(){
+  const box = $("newPageState");
+  const title = ($("newPageTitle").value || "").trim();
+  const slug = ($("newPageSlug").value || "").trim().toLowerCase().replace(/\.html$/, "");
+  const summary = ($("newPageSummary").value || "").trim();
+  const body = ($("newPageBody").value || "").trim();
+  if (!title) return state(box, "العنوان مطلوب.", "bad");
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(slug)) return state(box, "اسم الملف لازم حروف إنجليزي صغيرة وأرقام وشُرَط، من 3 لـ60 حرف.", "bad");
+  if (!body) return state(box, "نص الصفحة مطلوب.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ.", "bad");
+  const path = slug + ".html";
+  const api = "https://api.github.com/repos/" + REPO + "/contents/" + path;
+  const headers = ghHeaders(token);
+  state(box, "بنتأكد إن الاسم مش مستخدم…", "");
+  let head;
+  try { head = await fetch(api + "?ref=main", {headers, cache:"no-store"}); }
+  catch (error) { return state(box, "مش قادر أوصل GitHub. مفيش حاجة اتنشرت.", "bad"); }
+  if (head.ok) return state(box, "في صفحة بنفس الاسم: " + path + ". غيّر الاسم.", "bad");
+  if (head.status !== 404) return state(box, "GitHub رفض القراءة (" + head.status + ").", "bad");
+  const sermon = {title, summary:summary || title, topic:"المناسبات", minutes:1, slug, body};
+  const html = buildPage(sermon, [slug]);
+  const payload = JSON.stringify({message:"صفحة جديدة من اللوحة: " + title, content:b64utf8(html), branch:"main"});
+  state(box, "بننشر الصفحة…", "");
+  let put;
+  try { put = await fetch(api, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, headers), body:payload}); }
+  catch (error) { return state(box, "الاتصال اتقطع وقت النشر.", "bad"); }
+  if (!put.ok) {
+    const detail = await put.text();
+    return state(box, "فشل الإنشاء (HTTP " + put.status + "). " + String(detail).slice(0,140), "bad");
+  }
+  const url = SITE + path;
+  $("newPageUrl").textContent = url;
+  $("newPageUrl").href = url;
+  state(box, "اتنشرت. بنستنى الصفحة تفتح (دقيقة–دقيقتين)…", "");
+  for (let attempt = 0; attempt < 25; attempt++) {
+    await new Promise(done => setTimeout(done, 6000));
+    try {
+      const live = await fetch(url + "?v=" + Date.now(), {cache:"no-store"});
+      if (live.ok) { $("pagesLoad").click(); return state(box, "الصفحة شغالة: " + url, "ok"); }
+    } catch (error) {}
+  }
+  state(box, "اتحفظت على GitHub، بس الصفحة لسه ما فتحتش بعد دقيقتين: " + url, "bad");
+}
+
+async function deletePage(){
+  const box = $("newPageState");
+  const slug = ($("newPageSlug").value || "").trim().toLowerCase().replace(/\.html$/, "");
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(slug)) return state(box, "اكتب اسم الملف من غير .html.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ.", "bad");
+  const api = "https://api.github.com/repos/" + REPO + "/contents/" + slug + ".html";
+  const headers = ghHeaders(token);
+  const found = await fetch(api + "?ref=main", {headers, cache:"no-store"});
+  if (!found.ok) return state(box, "مفيش صفحة بالاسم ده (" + found.status + ").", "bad");
+  const meta = await found.json();
+  const gone = await fetch(api, {method:"DELETE", headers:Object.assign({"Content-Type":"application/json"}, headers), body:JSON.stringify({message:"حذف صفحة: " + slug, sha:meta.sha, branch:"main"})});
+  if (!gone.ok) return state(box, "فشل الحذف (HTTP " + gone.status + ").", "bad");
+  state(box, "اتحذفت الصفحة من الريبو. بتختفي بعد إعادة بناء الموقع.", "ok");
+}
+
+function setupNewPage(){
+  const save = $("newPageCreate");
+  if (!save) return;
+  save.onclick = createPage;
+  $("newPageDelete").onclick = deletePage;
 }
 
 $("publishBtn").onclick = handoff;
