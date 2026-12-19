@@ -99,7 +99,10 @@ button:disabled{opacity:.55}
   <textarea id="body" placeholder="### الخطبة الأولى&#10;&#10;الحمد لله…"></textarea>
   <button class="ghost" id="previewBtn">معاينة</button>
   <button class="ghost" id="draftBtn">حفظ مسودة</button>
+  <label for="slug">رابط الخطبة على الموقع (حروف إنجليزي صغيرة وأرقام وشُرَط)</label>
+  <input id="slug" placeholder="khutba-example-title" autocomplete="off" spellcheck="false">
   <button id="publishBtn">إرسال الخطبة إلى المسؤول</button>
+  <button id="publishNow">نشر مباشر على الموقع</button>
   <div id="pubState" class="state hidden"></div>
   <div id="preview" class="preview hidden"></div>
   <label for="fbPost">منشور فيسبوك جاهز للنسخ</label>
@@ -118,6 +121,10 @@ button:disabled{opacity:.55}
   <button class="ghost" id="tokenTest">اختبار التوكن</button>
   <button class="ghost" id="tokenClear">حذف التوكن من هذا المتصفح</button>
   <div id="tokenState" class="state hidden"></div>
+  <label for="delSlug">حذف ملف خطبة من الريبو (بالرابط، للتصحيح فقط)</label>
+  <input id="delSlug" placeholder="khutba-example-title" autocomplete="off" spellcheck="false">
+  <button class="ghost" id="deleteSermon">حذف الملف</button>
+  <div id="delState" class="state hidden"></div>
 </section>
 
 <section class="card">
@@ -497,7 +504,104 @@ function setupToken(){
   $("tokenSave").onclick = saveToken;
   $("tokenTest").onclick = () => tokenStatus(true);
   $("tokenClear").onclick = clearToken;
+  $("publishNow").onclick = publishNow;
+  $("deleteSermon").onclick = deleteSermon;
   tokenStatus(false);
+}
+
+/* ---------- publishing straight to GitHub (uses the encrypted token) ---------- */
+function b64utf8(text){
+  const bytes = new TextEncoder().encode(text);
+  let out = "";
+  for (const byte of bytes) out += String.fromCharCode(byte);
+  return btoa(out);
+}
+
+function frontMatter(sermon){
+  const date = sermon.date || new Date().toISOString().slice(0,10);
+  const lines = ["---", "layout: sermon"];
+  lines.push("title: " + JSON.stringify(sermon.title));
+  lines.push("topic: " + JSON.stringify(sermon.topic));
+  lines.push("summary: " + JSON.stringify(sermon.summary || ""));
+  lines.push("minutes: " + (Number(sermon.minutes) || 20));
+  lines.push("source: " + JSON.stringify(sermon.source || "تامر نبوي"));
+  lines.push("published: " + JSON.stringify(date));
+  lines.push("related: \"\"");
+  lines.push("related_label: \"\"");
+  lines.push("---");
+  return lines.join("\n") + "\n";
+}
+
+async function githubToken(){
+  try { return await readToken(); } catch (error) { return null; }
+}
+
+function ghHeaders(token){
+  return {Authorization:"Bearer " + token, Accept:"application/vnd.github+json"};
+}
+
+function cleanSlug(value){
+  return String(value || "").trim().toLowerCase().replace(/^khutba-/, "");
+}
+
+async function publishNow(){
+  const box = $("pubState");
+  const sermon = collect();
+  const slug = cleanSlug($("slug").value);
+  if (!sermon.title || !sermon.body) return state(box, "العنوان ونص الخطبة مطلوبان قبل النشر.", "bad");
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(slug)) return state(box, "الرابط لازم حروف إنجليزي صغيرة وأرقام وشُرَط، من 3 لـ60 حرف.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ، أو الصفحة مش مفتوحة بالرمز السري.", "bad");
+  const path = "_sermons/" + slug + ".md";
+  const api = "https://api.github.com/repos/" + REPO + "/contents/" + path;
+  const headers = ghHeaders(token);
+  state(box, "بنتأكد إن الرابط مش مستخدم…", "");
+  let head;
+  try { head = await fetch(api + "?ref=main", {headers, cache:"no-store"}); }
+  catch (error) { return state(box, "مش قادر أوصل GitHub دلوقتي. مفيش حاجة اتنشرت.", "bad"); }
+  if (head.ok) return state(box, "الرابط مستخدم بالفعل: " + slug + ". غيّر الرابط.", "bad");
+  if (head.status !== 404) return state(box, "GitHub رفض القراءة (" + head.status + "). مفيش حاجة اتنشرت.", "bad");
+  const text = frontMatter(sermon) + "\n" + sermon.body.replace(/\r\n/g, "\n").trim() + "\n";
+  const payload = JSON.stringify({message:"نشر خطبة: " + sermon.title, content:b64utf8(text), branch:"main"});
+  state(box, "بنشر الملف على GitHub…", "");
+  let put;
+  try { put = await fetch(api, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, headers), body:payload}); }
+  catch (error) { return state(box, "الاتصال اتقطع وقت النشر. راجع GitHub قبل ما تعيد.", "bad"); }
+  if (!put.ok) {
+    const detail = await put.text();
+    return state(box, "فشل النشر (HTTP " + put.status + "). " + String(detail).slice(0,140), "bad");
+  }
+  const url = SITE + "khutba-" + slug + ".html";
+  $("lastPub").textContent = "نُشر: " + sermon.title + " — " + url;
+  state(box, "اتحفظ على GitHub. بنستنى الصفحة تفتح (دقيقة–دقيقتين)…", "");
+  for (let attempt = 0; attempt < 25; attempt++) {
+    await new Promise(done => setTimeout(done, 6000));
+    try {
+      const live = await fetch(url + "?v=" + Date.now(), {cache:"no-store"});
+      if (live.ok) return state(box, "تم النشر والصفحة شغالة: " + url, "ok");
+    } catch (error) {}
+  }
+  state(box, "اتحفظ على GitHub، بس الصفحة لسه ما فتحتش بعد دقيقتين. جرّب الرابط بعد شوية: " + url, "bad");
+}
+
+async function deleteSermon(){
+  const box = $("delState");
+  const slug = cleanSlug($("delSlug").value);
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(slug)) return state(box, "اكتب رابط الخطبة من غير .html.", "bad");
+  const token = await githubToken();
+  if (!token) return state(box, "مفيش توكن محفوظ.", "bad");
+  const path = "_sermons/" + slug + ".md";
+  const api = "https://api.github.com/repos/" + REPO + "/contents/" + path;
+  const headers = ghHeaders(token);
+  state(box, "بندوّر على الملف…", "");
+  const found = await fetch(api + "?ref=main", {headers, cache:"no-store"});
+  if (!found.ok) return state(box, "مفيش ملف بالرابط ده (" + found.status + ").", "bad");
+  const meta = await found.json();
+  const body = JSON.stringify({message:"حذف ملف خطبة: " + slug, sha:meta.sha, branch:"main"});
+  const gone = await fetch(api, {method:"DELETE", headers:Object.assign({"Content-Type":"application/json"}, headers), body});
+  if (!gone.ok) return state(box, "فشل الحذف (HTTP " + gone.status + ").", "bad");
+  state(box, "اتحذف الملف من الريبو. الصفحة بتختفي بعد إعادة بناء الموقع (دقيقة–دقيقتين).", "ok");
+  $("delSlug").value = "";
 }
 
 $("publishBtn").onclick = handoff;
