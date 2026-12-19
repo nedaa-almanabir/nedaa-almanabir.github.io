@@ -50,9 +50,11 @@ button:disabled{opacity:.55}
   <p class="hint" id="gateHint">أول مرة تفتح الصفحة: اكتب رمزًا سريًا من اختيارك، وهو الذي ستستخدمه بعد ذلك. الرمز يُحفظ مشفّرًا في هذا المتصفح فقط.</p>
   <label for="pass">الرمز السري</label>
   <input id="pass" type="password" autocomplete="new-password" inputmode="text">
+  <p class="hint">ده رمز اللوحة بتاعك، مش كود جيتهاب.</p>
   <label for="pass2" id="pass2Label">أعد كتابة الرمز</label>
   <input id="pass2" type="password" autocomplete="new-password" inputmode="text">
   <button id="gateBtn">دخول</button>
+  <button class="ghost" id="forgotPin">نسيت الرمز</button>
   <div id="gateState" class="state hidden"></div>
 </section>
 
@@ -116,6 +118,7 @@ button:disabled{opacity:.55}
   <h2>توكن النشر على GitHub</h2>
   <p class="hint">التوكن بيتخزّن مشفّرًا في هذا المتصفح وحده، بمفتاح مشتق من رمزك السري. مش بيتبعت لأي حد ومش بيظهر في الصفحة ولا في أي رسالة.</p>
   <label for="ghToken">الصق التوكن هنا (مرة واحدة)</label>
+  <p class="hint">الكود الطويل اللي بيبدأ بـ ghp_ أو github_pat_ من جيتهاب يتلزق هنا.</p>
   <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… أو ghp_…">
   <button class="ghost" id="tokenSave">حفظ التوكن مشفّرًا</button>
   <button class="ghost" id="tokenTest">اختبار التوكن</button>
@@ -168,6 +171,8 @@ async function setupGate(){
     $("gateHint").textContent = "اكتب الرمز السري الذي اخترته.";
     $("pass2Label").classList.add("hidden"); $("pass2").classList.add("hidden");
   }
+  const forgot = $("forgotPin");
+  if (forgot) forgot.onclick = forgotPin;
   $("gateBtn").onclick = async () => {
     const pass = $("pass").value.trim();
     if (pass.length < 4) return state($("gateState"), "الرمز قصير جدًا، أربعة أحرف على الأقل.", "bad");
@@ -496,6 +501,23 @@ async function saveToken(){
 function clearToken(){
   localStorage.removeItem(LS_TOKEN);
   state($("tokenState"), "اتمسح التوكن من هذا المتصفح. تقدر تلزق واحد جديد في أي وقت.", "");
+}
+
+function forgotPin(){
+  localStorage.removeItem(LS.pass);
+  localStorage.removeItem(LS.salt);
+  localStorage.removeItem(LS_TOKEN);
+  sessionPin = "";
+  $("app").classList.add("hidden");
+  $("gate").classList.remove("hidden");
+  $("gateTitle").textContent = "رمز الدخول";
+  $("gateHint").textContent = "أول مرة تفتح الصفحة: اكتب رمزًا سريًا من اختيارك، وهو الذي ستستخدمه بعد ذلك. الرمز يُحفظ مشفّرًا في هذا المتصفح فقط.";
+  $("pass2Label").classList.remove("hidden");
+  $("pass2").classList.remove("hidden");
+  $("pass").value = "";
+  $("pass2").value = "";
+  state($("gateState"), "اتمسح رمز اللوحة والتوكن من هذا المتصفح وحده. مفيش أي حاجة اتغيرت على الموقع. اكتب رمزًا جديدًا.", "");
+  $("pass").focus();
 }
 
 function setupToken(){
