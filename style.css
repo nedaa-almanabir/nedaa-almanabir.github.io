@@ -250,3 +250,7 @@ h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margi
 main>h1{font-family:"NM Amiri",serif;font-weight:700;color:var(--g);font-size:1.8rem;line-height:1.5;margin:26px 0 8px;position:relative;padding-bottom:6px}
 main>h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
 @media print{main>h1{font-size:1.35rem}}
+
+/* series navigation (prev / next) */
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:1.2rem 0}
+.pn a{text-decoration:none}
