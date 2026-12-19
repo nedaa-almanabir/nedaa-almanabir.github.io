@@ -335,7 +335,7 @@ function show(value){ const n = num(value); return n === null ? "—" : ar(n); }
 
 // تحميلات GitHub: مجموع download_count لكل أصول كل الإصدارات، مجمّعة بالـtag.
 async function ghDownloads(){
-  const response = await fetch("https://api.github.com/repos/nedaa-almanabir/nedaa-almanabir.com/releases?per_page=100", {cache:"no-store"});
+  const response = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100", {cache:"no-store"});
   if (!response.ok) throw new Error("releases");
   const releases = await response.json();
   const byTag = {};
