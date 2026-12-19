@@ -110,6 +110,17 @@ button:disabled{opacity:.55}
 </section>
 
 <section class="card">
+  <h2>توكن النشر على GitHub</h2>
+  <p class="hint">التوكن بيتخزّن مشفّرًا في هذا المتصفح وحده، بمفتاح مشتق من رمزك السري. مش بيتبعت لأي حد ومش بيظهر في الصفحة ولا في أي رسالة.</p>
+  <label for="ghToken">الصق التوكن هنا (مرة واحدة)</label>
+  <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_… أو ghp_…">
+  <button class="ghost" id="tokenSave">حفظ التوكن مشفّرًا</button>
+  <button class="ghost" id="tokenTest">اختبار التوكن</button>
+  <button class="ghost" id="tokenClear">حذف التوكن من هذا المتصفح</button>
+  <div id="tokenState" class="state hidden"></div>
+</section>
+
+<section class="card">
   <h2>آخر ما نُشر</h2>
   <p class="hint" id="lastPub">لم يُنشر شيء من هذا المتصفح بعد.</p>
   <button class="ghost" id="lockBtn">قفل الصفحة</button>
@@ -123,6 +134,8 @@ const REPO = "nedaa-almanabir/nedaa-almanabir.github.io";
 const SITE = "https://nedaa-almanabir.com/";
 const TOPIC_SLUGS = {"المناسبات":"munasabat","الأخلاق":"akhlaq","الإيمان":"iman","الأسرة":"usra"};
 const LS = {pass:"nm_admin_pass", salt:"nm_admin_salt", draft:"nm_admin_draft"};
+const LS_TOKEN = "nm_gh_token";
+let sessionPin = "";
 
 const $ = id => document.getElementById(id);
 const enc = new TextEncoder();
@@ -156,10 +169,11 @@ async function setupGate(){
       const salt = randomSalt();
       localStorage.setItem(LS.salt, salt);
       localStorage.setItem(LS.pass, await digest(pass, salt));
+      sessionPin = pass;
       openApp();
       return;
     }
-    if (await digest(pass, localStorage.getItem(LS.salt)) === localStorage.getItem(LS.pass)) openApp();
+    if (await digest(pass, localStorage.getItem(LS.salt)) === localStorage.getItem(LS.pass)) { sessionPin = pass; openApp(); }
     else state($("gateState"), "الرمز غير صحيح.", "bad");
   };
 }
@@ -172,6 +186,7 @@ function openApp(){
   if (!$("date").value) $("date").value = new Date().toISOString().slice(0,10);
   loadStats();
   loadDownloads();
+  setupToken();
 }
 
 function fill(d){
@@ -416,6 +431,75 @@ $("previewBtn").onclick = () => {
   $("preview").classList.remove("hidden");
   $("preview").innerHTML = "<h3>" + escapeHtml(sermon.title) + "</h3><p><em>" + escapeHtml(sermon.summary) + "</em></p>" + markdownToHtml(sermon.body);
 };
+/* ---------- GitHub token: stored encrypted in this browser only ---------- */
+async function tokenKey(pin, saltB64, usage){
+  const salt = Uint8Array.from(atob(saltB64), c => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:150000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, usage);
+}
+
+function b64(bytes){ return btoa(String.fromCharCode(...new Uint8Array(bytes))); }
+function unb64(text){ return Uint8Array.from(atob(text), c => c.charCodeAt(0)); }
+
+async function readToken(){
+  const stored = localStorage.getItem(LS_TOKEN);
+  if (!stored || !sessionPin) return null;
+  const data = JSON.parse(stored);
+  const key = await tokenKey(sessionPin, data.salt, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv: unb64(data.iv)}, key, unb64(data.ct));
+  return new TextDecoder().decode(plain);
+}
+
+async function tokenStatus(verify){
+  const box = $("tokenState");
+  if (!box) return;
+  if (!localStorage.getItem(LS_TOKEN)) return state(box, "مفيش توكن محفوظ على هذا المتصفح. النشر المباشر مقفول لحد ما تحفظ توكن.", "");
+  let token = null;
+  try { token = await readToken(); }
+  catch (error) { return state(box, "في توكن محفوظ بس مش بيفك بالرمز الحالي. امسحه والصق توكن جديد.", "bad"); }
+  if (!token) return state(box, "في توكن محفوظ ومشفّر. اكتب الرمز السري أولًا عشان يتفك.", "");
+  if (!verify) return state(box, "توكن محفوظ ومشفّر وجاهز للاستخدام.", "ok");
+  try {
+    const response = await fetch("https://api.github.com/user", {headers:{Authorization:"Bearer " + token}, cache:"no-store"});
+    if (response.ok) {
+      const me = await response.json();
+      return state(box, "التوكن شغّال ومربوط بحساب " + me.login + ".", "ok");
+    }
+    return state(box, "التوكن محفوظ بس GitHub رفضه (HTTP " + response.status + "). امسحه والصق واحد جديد.", "bad");
+  } catch (error) {
+    return state(box, "مش قادر أوصل GitHub دلوقتي. التوكن محفوظ زي ما هو.", "bad");
+  }
+}
+
+async function saveToken(){
+  const box = $("tokenState");
+  const raw = ($("ghToken").value || "").trim();
+  if (!raw) return state(box, "الصق التوكن الأول.", "bad");
+  if (!/^(ghp_|github_pat_)[A-Za-z0-9_]{10,}$/.test(raw)) return state(box, "شكل التوكن مش متوقع. انسخه كامل من GitHub من غير مسافات.", "bad");
+  if (!sessionPin) return state(box, "لازم تدخل بالرمز السري الأول.", "bad");
+  const salt = randomSalt();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await tokenKey(sessionPin, salt, ["encrypt"]);
+  const cipher = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, enc.encode(raw));
+  localStorage.setItem(LS_TOKEN, JSON.stringify({v:1, salt, iv:b64(iv), ct:b64(cipher)}));
+  $("ghToken").value = "";
+  await tokenStatus(true);
+}
+
+function clearToken(){
+  localStorage.removeItem(LS_TOKEN);
+  state($("tokenState"), "اتمسح التوكن من هذا المتصفح. تقدر تلزق واحد جديد في أي وقت.", "");
+}
+
+function setupToken(){
+  const box = $("tokenState");
+  if (!box) return;
+  $("tokenSave").onclick = saveToken;
+  $("tokenTest").onclick = () => tokenStatus(true);
+  $("tokenClear").onclick = clearToken;
+  tokenStatus(false);
+}
+
 $("publishBtn").onclick = handoff;
 
 function facebookPost(){
