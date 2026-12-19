@@ -183,6 +183,20 @@ button:disabled{opacity:.55}
 </section>
 
 <section class="card">
+  <h2>حالة الموقع</h2>
+  <p class="hint">أرقام من فحص آلي بيتولّد على GitHub كل ٦ ساعات.</p>
+  <div class="stats">
+    <div class="stat"><b id="statusPages">—</b><span>صفحة</span></div>
+    <div class="stat"><b id="statusSermons">—</b><span>خطبة</span></div>
+    <div class="stat"><b id="statusSitemap">—</b><span>رابط في الخريطة</span></div>
+    <div class="stat"><b id="statusBroken">—</b><span>لينك مكسور</span></div>
+  </div>
+  <p class="hint">آخر فحص: <span id="statusWhen">—</span></p>
+  <button class="ghost" id="statusRefresh">تحديث الحالة</button>
+  <div id="statusState" class="state hidden"></div>
+</section>
+
+<section class="card">
   <h2>آخر ما نُشر</h2>
   <p class="hint" id="lastPub">لم يُنشر شيء من هذا المتصفح بعد.</p>
   <button class="ghost" id="lockBtn">قفل الصفحة</button>
@@ -254,6 +268,7 @@ function openApp(){
   setupPages();
   setupNewPage();
   setupNews();
+  setupStatus();
 }
 
 function fill(d){
@@ -950,6 +965,33 @@ function setupNews(){
   $("newsAdd").onclick = addNews;
   $("newsSave").onclick = saveNews;
   loadNews();
+}
+
+/* ---------- site status.json ---------- */
+async function loadStatus(){
+  const box = $("statusState");
+  state(box, "بنجيب حالة الموقع…", "");
+  try {
+    const response = await fetch(SITE + "status.json?v=" + Date.now(), {cache:"no-store"});
+    if (!response.ok) return state(box, "لسه مفيش status.json على الموقع (بيتولد تلقائيًا كل ٦ ساعات).", "");
+    const data = await response.json();
+    $("statusPages").textContent = data.pages == null ? "—" : data.pages;
+    $("statusSermons").textContent = data.sermons == null ? "—" : data.sermons;
+    $("statusSitemap").textContent = data.sitemap_urls == null ? "—" : data.sitemap_urls;
+    $("statusBroken").textContent = data.broken == null ? "—" : data.broken;
+    $("statusWhen").textContent = data.generated_at ? new Date(data.generated_at).toLocaleString("ar-EG") : "—";
+    const ok = (data.broken || 0) === 0;
+    state(box, ok ? "الموقع سليم: صفر لينك مكسور في آخر فحص." : "في " + data.broken + " لينك مكسور في آخر فحص.", ok ? "ok" : "bad");
+  } catch (error) {
+    state(box, "مش قادر أقرأ status.json دلوقتي.", "bad");
+  }
+}
+
+function setupStatus(){
+  const button = $("statusRefresh");
+  if (!button) return;
+  button.onclick = loadStatus;
+  loadStatus();
 }
 
 $("publishBtn").onclick = handoff;
