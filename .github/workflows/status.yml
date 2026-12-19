@@ -13,46 +13,7 @@ jobs:
       - name: write-status
         run: |
           set -e
-          python3 - <<'PY'
-          import json, os, re, glob, urllib.request, datetime
-          root = "."
-          pages = len(glob.glob("*.html"))
-          sermons = len(glob.glob("_sermons/*.md"))
-          locs = []
-          try:
-              xml = open("sitemap.xml", encoding="utf-8").read()
-              locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-          except Exception:
-              pass
-          broken = []
-          checked = 0
-          for url in locs[:60]:
-              try:
-                  req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "status-bot"})
-                  code = urllib.request.urlopen(req, timeout=15).status
-                  checked += 1
-                  if code >= 400:
-                      broken.append({"url": url, "code": code})
-              except Exception as exc:
-                  code = getattr(exc, "code", None)
-                  checked += 1
-                  if code and code < 400:
-                      continue
-                  broken.append({"url": url, "code": code or "error"})
-          data = {
-              "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-              "pages": pages,
-              "sermons": sermons,
-              "sitemap_urls": len(locs),
-              "checked": checked,
-              "broken": len(broken),
-              "broken_list": broken[:20],
-          }
-          with open("status.json", "w", encoding="utf-8") as fh:
-              json.dump(data, fh, ensure_ascii=False, indent=1)
-              fh.write("\n")
-          print(json.dumps(data, ensure_ascii=False)[:400])
-          PY
+          python3 .github/status_build.py
           git config user.name "status-bot"
           git config user.email "status-bot@users.noreply.github.com"
           git add status.json
