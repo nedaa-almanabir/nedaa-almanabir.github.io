@@ -1,0 +1,91 @@
+---
+layout: default
+title: "امتحان شامل في التوحيد — الثاني الثانوي الأزهري"
+description: "امتحان شامل في التوحيد لطلاب الصف الثاني الثانوي الأزهري: ٣٠ سؤالًا في الإلهيات والنبوات والسمعيات، مع التصحيح وبيان سبب الصواب."
+permalink: /twh2-exam.html
+---
+
+<div class="page-card">
+<h1>امتحان شامل في التوحيد</h1>
+<p><span style="background:#1b6b52;color:#f9edc0;padding:4px 14px;border-radius:20px;font-weight:bold">أداة من الموقع</span></p>
+<p>ثلاثون سؤالًا على المقرر كله: من دلائل وجود الله إلى موقف أهل السنة من الفرق. وهي أسئلة تقيس فهمك للمسألة، لا حفظك للألفاظ.</p>
+<p>اقرأ السؤال مرتين. في العقيدة كثير من الأخطاء يكون من سوء التصور لا من الجهل، فمن تصور المسألة تصورًا صحيحًا عرف الجواب.</p>
+<p>وبعد التصحيح ارجع إلى بابك الذي أخطأت فيه، فالمقرر مبني بعضه على بعض.</p>
+
+<table><tr><th>عدد الأسئلة</th><td>٣٠ سؤالًا</td></tr><tr><th>الدرجة</th><td>من ٣٠، ولكل سؤال درجة واحدة</td></tr><tr><th>الزمن المقترح</th><td>٤٠ دقيقة</td></tr><tr><th>المقرر</th><td>مقرر التوحيد للصف الثاني الثانوي</td></tr></table>
+
+<h2>قبل أن تبدأ</h2>
+<ul>
+<li>اختر إجابة واحدة لكل سؤال، ولا تترك سؤالًا بلا إجابة إن قدرت.</li>
+<li>لا تصحّح سؤالًا بسؤال؛ سلّم الورقة كاملة ثم راجع الأخطاء.</li>
+<li>الامتحان بلا مؤقت إجباري، والزمن المقترح أعلاه للتدريب على وقت الامتحان.</li>
+<li>الدرجة من ٣٠، ويظهر بعد التصحيح سبب الصواب في كل سؤال.</li>
+</ul>
+
+<div id="nmExam">
+<div id="nmQs"></div>
+<p style="text-align:center;margin:1.5em 0">
+<button type="button" id="nmSubmit" class="btn dark" style="cursor:pointer">صحّح الامتحان</button>
+<button type="button" id="nmReset" class="btn" style="cursor:pointer">امتحان من الأول</button>
+</p>
+<div id="nmResult"></div>
+</div>
+<noscript><p>تحتاج هذه الصفحة إلى تفعيل JavaScript في المتصفح.</p></noscript>
+
+<h2>عن الامتحان</h2>
+<ul>
+<li>ثلاثون سؤالًا موزعة على أبواب المقرر العشرة، ثلاثة من كل باب.</li>
+<li>أربع إجابات لكل سؤال، وواحدة صحيحة، والتعليل يظهر بعد التصحيح.</li>
+<li>لا فتوى في هذه الصفحة: المسائل الشخصية تُرجع إلى أهل العلم.</li>
+<li>الأسئلة من إعداد الموقع على المقرر، وليست أسئلة الامتحان الرسمي.</li>
+</ul>
+<p>الشرح والتدريب درسًا درسًا على المقرر نفسه: <a href="twh2-mudarrib.html">مدرب التوحيد</a> · <a href="azhar.html">صفحة طالب الأزهر الثانوي</a> · <a href="index.html">الرئيسية</a></p>
+<p class="note">وجدت سؤالًا تراه خطأً في ضبط أو إعراب أو نسبة؟ اكتب لنا على <a href="https://www.facebook.com/nda.almnabr/" rel="noopener">صفحة نداء المنابر على فيسبوك</a> وسنراجعه ونصححه.</p>
+<div class="rights" style="border:1px solid #c9a24b;background:#f7f4ec;border-radius:10px;padding:10px 16px;margin:1.5em 0;font-size:.95em;line-height:2"><b>حقوق الموقع:</b> الأسئلة وطريقة تنظيمها في هذه الصفحة من إعداد فريق نداء المنابر (ديسمبر 2026)، وهي وقف لوجه الله: مجانية للطلاب والمعلمين للدراسة الشخصية والتدريس والمشاركة مع ذكر المصدر «نداء المنابر». ولا يجوز إعادة نشرها في مواقع أو منصات أخرى، ولا استعمالها تجاريًا أو بيعها، دون إذن. الكتب المقررة ملك للأزهر الشريف ونكتفي بالرابط إليها دون استضافتها.</div>
+</div>
+
+<script src="twh2-exam-data.js"></script>
+<script>
+(function(){
+var X=window.NM_EXAM;if(!X)return;
+var AR=['أ','ب','ج','د','هـ'];
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]})}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var qs=X.qs,box=document.getElementById('nmQs'),out=document.getElementById('nmResult'),
+    sub=document.getElementById('nmSubmit'),rst=document.getElementById('nmReset'),warned=false,done=false;
+var html='';
+for(var i=0;i<qs.length;i++){
+  html+='<div class="xq" id="xq'+i+'" style="border:1px solid #e2d9c2;border-radius:10px;padding:12px 16px;margin:0 0 14px;background:#fdfcf8">'+
+   '<p style="font-weight:bold;line-height:2;margin:0 0 6px"><span style="color:#1b6b52">'+ar(i+1)+'.</span> '+esc(qs[i].q)+'</p>';
+  for(var j=0;j<qs[i].o.length;j++){
+    html+='<label style="display:block;padding:6px 8px;border:1px solid transparent;border-radius:8px;cursor:pointer;line-height:1.9"><input type="radio" name="q'+i+'" value="'+j+'" style="margin-inline-end:8px"> <span>'+AR[j]+') '+esc(qs[i].o[j])+'</span></label>';
+  }
+  html+='<div class="xfb" id="xfb'+i+'" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;line-height:1.9"></div></div>';
+}
+box.innerHTML=html;
+sub.onclick=function(){
+  if(done)return;
+  var ans=[],blank=0,i;
+  for(i=0;i<qs.length;i++){var r=document.querySelector('input[name="q'+i+'"]:checked');if(!r)blank++;ans.push(r?+r.value:-1)}
+  if(blank>0&&!warned){warned=true;out.innerHTML='<div style="background:#fdf7e6;border:1px solid #c9a24b;border-radius:12px;padding:12px 16px;margin:1em 0;line-height:1.9">باقي '+ar(blank)+' سؤالًا بلا إجابة. لو انتهيت اضغط «صحّح الامتحان» مرة أخرى، وسنحسب غير المجاب خطأً.</div>';return}
+  done=true;sub.disabled=true;sub.style.opacity=.6;
+  var score=0;
+  for(i=0;i<qs.length;i++){
+    var el=document.getElementById('xq'+i),fb=document.getElementById('xfb'+i),labels=el.querySelectorAll('label');
+    labels[qs[i].a].style.background='#e8f5ec';labels[qs[i].a].style.border='1px solid #1b6b52';
+    if(ans[i]===qs[i].a){score++;fb.innerHTML='<b style="color:#1b6b52">إجابة صحيحة.</b> '+esc(qs[i].e);fb.style.background='#eef7f1';fb.style.border='1px solid #bcdcc7'}
+    else{
+      if(ans[i]>=0){labels[ans[i]].style.background='#fdecea';labels[ans[i]].style.border='1px solid #c0392b'}
+      fb.innerHTML='<b style="color:#a33">الصواب: '+AR[qs[i].a]+') '+esc(qs[i].o[qs[i].a])+'.</b> '+esc(qs[i].e);
+      fb.style.background='#fdf3f1';fb.style.border='1px solid #e8c4bd';
+    }
+    fb.style.display='block';
+    var ins=el.querySelectorAll('input');for(var k=0;k<ins.length;k++){ins[k].disabled=true}
+  }
+  var msg=score>=27?'ممتاز، المقرر ثابت عندك. راجع فقط ما أخطأت فيه ليثبت.':score>=21?'جيد. عندك أساس، والأخطاء تدل على الأبواب التي تحتاج مراجعة.':score>=15?'تحتاج مراجعة. ابدأ بالأبواب التي أخطأت فيها، ثم أعد الامتحان.':'ارجع إلى الشرح درسًا درسًا، ثم أعد الامتحان بعد المراجعة.';
+  out.innerHTML='<div style="background:#f3f8f4;border:1px solid #1b6b52;border-radius:12px;padding:14px 18px;margin:1em 0"><p style="font-size:1.25em;font-weight:bold;margin:0 0 6px">درجتك: '+ar(score)+' من '+ar(qs.length)+'</p><p style="margin:0;line-height:1.9">'+msg+'</p></div>';
+  if(out.scrollIntoView)out.scrollIntoView({behavior:'smooth',block:'start'});
+};
+rst.onclick=function(){location.reload()};
+})();
+</script>
