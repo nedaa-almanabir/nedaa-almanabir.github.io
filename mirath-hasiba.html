@@ -86,7 +86,7 @@
   <p><button type="button" id="calc" class="btn dark">احسب</button></p>
 </form>
 <div id="out" role="status" aria-live="polite"></div>
-<p class="note" style="border:1px solid #e3c878;background:#fdf8e6;padding:10px;border-radius:12px"><b>الحاسبة استرشادية — للأحكام القاطعة ارجع لأهل العلم أو المحكمة.</b> والمسائل الخلافية (الجد مع الإخوة، وذوو الأرحام، والمناسخات) تُظهر «غير مدعومة — ارجع لدار الإفتاء» ولا تُعطي رقمًا. والوصايا والدَّين تُخرج قبل القسمة.</p>
+<p class="note" style="border:1px solid #e3c878;background:#fdf8e6;padding:10px;border-radius:12px"><b>الحاسبة استرشادية — للأحكام القاطعة ارجع لأهل العلم أو المحكمة.</b> والمسائل الخلافية (أي مسألة فيها جد، أو المشتركة، أو الجدة مع الأب، أو ذوو الأرحام، والمناسخات) تُظهر «غير مدعومة — ارجع لدار الإفتاء» ولا تُعطي رقمًا. والوصايا والدَّين تُخرج قبل القسمة.</p>
 <script>
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
 function lcm(a,b){return a/gcd(a,b)*b;}
@@ -115,6 +115,9 @@ function solve(input){
   const gfather=(h.grandfather>0 && !father)?1:0;
   const gmother=(h.grandmother>0 && !mother)?1:0;
   let brothers=h.fullBrothers, sisters=h.fullSisters, maternal=h.maternalSiblings;
+  // عدد الإخوة كما أُدخلوا قبل الحجب: جمع الإخوة يحجب الأم من الثلث إلى السدس
+  // حتى لو حجبهم الأب، وهو ما عليه دار الإفتاء المصرية.
+  const sibAllEntered = h.fullBrothers + h.fullSisters + h.maternalSiblings;
 
   // حجب
   if(hasSon){ brothers=0; sisters=0; maternal=0; }
@@ -123,8 +126,14 @@ function solve(input){
   if(gfather>0) maternal=0;           // ويحجبهم الجد
   const sibCount=brothers+sisters+maternal;
 
-  if(gfather>0 && (brothers>0||sisters>0)){
-    out.ok=false; out.unsupported='غير مدعومة — ارجع لدار الإفتاء. هذه المسألة (الجد مع الإخوة/المقاسمة) خارج نطاق الأداة.'; return out;
+  if(h.grandfather>0){
+    out.ok=false; out.unsupported='غير مدعومة — ارجع لدار الإفتاء. أي مسألة فيها جد خارج نطاق هذه الأداة (المقاسمة والأكدرية والغراء وما يختلف فيه الحساب).'; return out;
+  }
+  if(h.grandmother>0 && father>0){
+    out.ok=false; out.unsupported='غير مدعومة — ارجع لدار الإفتاء. مسألة الجدة مع الأب من المسائل الخلافية، ولا تعرض الأداة فيها رقمًا.'; return out;
+  }
+  if(h.maternalSiblings>0 && (h.fullBrothers>0 || h.fullSisters>0)){
+    out.ok=false; out.unsupported='غير مدعومة — ارجع لدار الإفتاء. اجتماع الإخوة لأم مع الإخوة الأشقاء (المشتركة) مسألة خلافية بين الفقهاء، ولا تعرض الأداة فيها رقمًا.'; return out;
   }
 
   const shares={};
@@ -134,7 +143,7 @@ function solve(input){
   if(h.wives>0) put('wives', R(1, hasDesc?8:4));
   if(father>0) put('father', R(1,6));
   if(gfather>0) put('grandfather', R(1,6));
-  if(mother>0) put('mother', R(1, (hasDesc||sibCount>=2)?6:3));
+  if(mother>0) put('mother', R(1, (hasDesc||sibAllEntered>=2)?6:3));
   if(gmother>0) put('grandmother', R(1,6));
   if(!hasSon && hasDtr) put('daughters', dtrs===1?R(1,2):R(2,3));
   const sistersAsaba = (!hasSon && brothers===0 && sisters>0 && hasDtr); // عصبة مع الغير
@@ -142,7 +151,7 @@ function solve(input){
   if(maternal>0) put('maternalSiblings', maternal===1?R(1,6):R(1,3));
 
   // العمريتان
-  if(mother>0 && father>0 && !hasDesc && sibCount<2 && (h.husband>0||h.wives>0)){
+  if(mother>0 && father>0 && !hasDesc && sibAllEntered<2 && (h.husband>0||h.wives>0)){
     const spouse = h.husband>0 ? R(1,2) : R(1,4);
     shares['mother']=mulR(subR(R(1,1),spouse), R(1,3));
   }
