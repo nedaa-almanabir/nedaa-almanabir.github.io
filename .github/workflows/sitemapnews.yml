@@ -1,0 +1,62 @@
+name: sitemapnews
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          cat > /tmp/p.b64 <<'B64EOF'
+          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
+          B64EOF
+          python3 -c "import base64,gzip,json;d=json.loads(gzip.decompress(base64.b64decode(open('/tmp/p.b64').read())).decode());[open(f,'w',encoding='utf-8').write(base64.b64decode(b).decode('utf-8')) for f,b in d.items()];print('wrote',len(d))"
+          rm -f .github/workflows/sitemapnews.yml
+          git add -A
+          if git diff --cached --quiet; then echo NOTHING; exit 0; fi
+          git commit -q -m "خريطة الموقع: إضافة عدد أخبار 20 ديسمبر"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git fetch -q origin main && git rebase origin/main || true
+            sleep 8
+          done
+          exit 1
