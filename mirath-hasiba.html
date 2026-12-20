@@ -154,6 +154,7 @@ function solve(input){
   if(mother>0 && father>0 && !hasDesc && sibAllEntered<2 && (h.husband>0||h.wives>0)){
     const spouse = h.husband>0 ? R(1,2) : R(1,4);
     shares['mother']=mulR(subR(R(1,1),spouse), R(1,3));
+    out.omariya=true;
   }
 
   // عصبة
@@ -203,6 +204,39 @@ function solve(input){
   });
   out.total=sum;
   out.sumIsOne = (sum===base);
+
+  // أسباب الأنصبة: جملة واحدة لكل وارث تشرح لماذا أخذ هذا النصيب
+  var why={};
+  why.husband = hasDesc? 'الربع فرضًا لوجود الفرع الوارث' : 'النصف فرضًا لعدم الفرع الوارث';
+  why.wives = hasDesc? 'الثمن فرضًا لوجود الفرع الوارث' : 'الربع فرضًا لعدم الفرع الوارث';
+  if(mother>0){
+    if(out.omariya) why.mother='ثلث الباقي بعد نصيب الزوج أو الزوجة، وهي مسألة العمريتين';
+    else if(hasDesc) why.mother='السدس فرضًا لوجود الفرع الوارث';
+    else if(sibAllEntered>=2) why.mother='السدس فرضًا لوجود جمع من الإخوة، ولو كانوا محجوبين بالأب';
+    else why.mother='الثلث فرضًا لعدم الفرع الوارث وعدم جمع الإخوة';
+  }
+  if(gmother>0) why.grandmother='السدس فرضًا لعدم الأم';
+  if(father>0) why.father = hasSon? 'السدس فرضًا مع وجود الابن، والباقي للابن تعصيبًا' : 'السدس فرضًا، والباقي له تعصيبًا';
+  if(sons>0) why.sons = (dtrs>0? 'الباقي تعصيبًا، وللذكر مثل حظ الأنثيين' : 'الباقي تعصيبًا بعد أصحاب الفروض');
+  if(dtrs>0) why.daughters = hasSon? 'تعصيبًا مع الابن، وللأنثى نصف نصيب الذكر' : (dtrs===1? 'النصف فرضًا' : 'الثلثان فرضًا');
+  if(brothers>0) why.fullBrothers = (sisters>0? 'الباقي تعصيبًا، وللذكر مثل حظ الأنثيين' : 'الباقي تعصيبًا بعد أصحاب الفروض');
+  if(sisters>0) why.fullSisters = sistersAsaba? 'عصبة مع الغير: الباقي بعد فرض البنت' : (brothers>0? 'تعصيبًا مع الأخ الشقيق، وللأنثى نصف نصيب الذكر' : (sisters===1? 'النصف فرضًا' : 'الثلثان فرضًا'));
+  if(maternal>0) why.maternalSiblings = (maternal===1? 'السدس فرضًا' : 'الثلث فرضًا يقسم بينهم بالتساوي');
+
+  Object.keys(why).forEach(function(k){
+    if(out.radd && k!=='husband' && k!=='wives') why[k]+='، وزِيد له بالرد على قدر فرضه';
+    if(out.awl) why[k]+='، ثم نقص بالعول';
+  });
+
+  var steps=[];
+  steps.push('تحديد الفروض: لكل وارث فرضه المقدّر أو تعصيبه، على ما هو مبيّن في عمود السبب.');
+  steps.push('أصل المسألة: '+base+'، وهو المضاعف المشترك لجميع الفروض.');
+  if(out.awl) steps.push('زاد مجموع السهام على أصل المسألة، فعالت المسألة إلى '+out.total+'، أي زاد أصلها ونقص نصيب كل وارث بنسبته.');
+  if(out.radd) steps.push('بقي بعد الفروض جزء، ولم يوجد عاصب، فرُدّ على أصحاب الفروض بنسبة فروضهم، ولا يُرد على الزوج ولا الزوجة.');
+  if(out.bayt) steps.push('بقي جزء، ولم يوجد عاصب ولا من يُرد عليه، فهو لبيت المال.');
+  if(!out.awl && !out.radd && !out.bayt) steps.push('استغرقت الفروض والتعصيب التركة كلها، فلا عول ولا رد.');
+  out.steps=steps;
+  out.why=why;
   return out;
 }
 
@@ -222,20 +256,58 @@ function solve(input){
     var rows=r.rows.map(function(x){
       var pct=(x.num/x.den*100), amt=amount*x.num/x.den;
       var each=(x.count>1)?fmt(amt/x.count):'—';
-      return '<tr><td style="border:1px solid #cfdcd3;padding:6px">'+x.name+(x.count>1?' ('+x.count+')':'')+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+x.num+'/'+x.den+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+pct.toFixed(2)+'%</td><td style="border:1px solid #cfdcd3;padding:6px">'+fmt(amt)+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+each+'</td></tr>';
+      var whyTxt=(r.why&&r.why[x.key])?r.why[x.key]:'';
+      return '<tr><td style="border:1px solid #cfdcd3;padding:6px">'+x.name+(x.count>1?' ('+x.count+')':'')+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+x.num+'/'+x.den+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+pct.toFixed(2)+'%</td><td style="border:1px solid #cfdcd3;padding:6px">'+fmt(amt)+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+each+'</td><td style="border:1px solid #cfdcd3;padding:6px;font-size:.92em">'+whyTxt+'</td></tr>';
     }).join('');
     var notes=[];
     if(r.awl) notes.push('المسألة فيها عول: رُفعت إلى '+r.base+' لزيادة السهام.');
     if(r.radd) notes.push('المسألة فيها رد: الباقي رُدّ على أصحاب الفروض، ولا يُرد على الزوج أو الزوجة.');
     if(r.bayt) notes.push('الباقي لبيت المال، لعدم وجود عصبة ولا من يُرد عليه.');
     out.innerHTML='<p><b>أصل المسألة:</b> '+r.base+' · <b>مجموع السهام:</b> '+r.total+' من '+r.base+'</p>'+
-      '<table style="width:100%;border-collapse:collapse;margin:8px 0"><tr style="background:#eef4ef"><th style="border:1px solid #cfdcd3;padding:6px">الوارث</th><th style="border:1px solid #cfdcd3;padding:6px">النصيب</th><th style="border:1px solid #cfdcd3;padding:6px">النسبة</th><th style="border:1px solid #cfdcd3;padding:6px">المبلغ</th><th style="border:1px solid #cfdcd3;padding:6px">للفرد</th></tr>'+rows+'</table>'+
+      '<h3 style="margin:14px 0 6px">خطوات الحل</h3><ol style="line-height:2;margin:0 0 10px">'+(r.steps||[]).map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol>'+
+      '<table style="width:100%;border-collapse:collapse;margin:8px 0"><tr style="background:#eef4ef"><th style="border:1px solid #cfdcd3;padding:6px">الوارث</th><th style="border:1px solid #cfdcd3;padding:6px">النصيب</th><th style="border:1px solid #cfdcd3;padding:6px">النسبة</th><th style="border:1px solid #cfdcd3;padding:6px">المبلغ</th><th style="border:1px solid #cfdcd3;padding:6px">للفرد</th><th style="border:1px solid #cfdcd3;padding:6px">ليه خد النصيب ده؟</th></tr>'+rows+'</table>'+
       (notes.length?'<p class="note">'+notes.join(' ')+'</p>':'');
   }
   document.getElementById('calc').addEventListener('click',render);
   render();
 })();
 </script>
+
+
+<h2>أمثلة محلولة</h2>
+<p>هذه أمثلة اخترناها لتوضيح أكثر ما يسأل عنه الناس، وكتبنا شرحها بكلامنا. اضغط على المسألة لترى الحل والتعليل.</p>
+
+<details><summary>١) رجل مات عن زوجة وأم وأب وأخوين شقيقين</summary>
+<p><b>الحل:</b> للزوجة الربع (١/٤) لعدم الفرع الوارث، وللأم السدس (١/٦)، والباقي للأب (٧/١٢)، ولا شيء للأخوين.</p>
+<p><b>لماذا:</b> الأخوان محجوبان بالأب فلا يرثان، لكن وجودهما — وهو جمع من الإخوة — يحجب الأم من الثلث إلى السدس، لأن الحجب هنا بالنوع لا بالميراث. وهذا أدق ما يخطئ فيه الناس.</p></details>
+
+<details><summary>٢) رجل مات عن أب وأم وبنت</summary>
+<p><b>الحل:</b> للبنت النصف (١/٢)، وللأم السدس (١/٦)، وللأب السدس فرضًا والباقي تعصيبًا، فيصير له الثلث (١/٣).</p>
+<p><b>لماذا:</b> البنت من أهل الفرض، والأب يرث بالفرض والتعصيب معًا عند وجود الفرع الوارث، فيأخذ السدس ويأخذ ما بقي بعد الفروض.</p></details>
+
+<details><summary>٣) امرأة ماتت عن زوج وأم</summary>
+<p><b>الحل:</b> للزوج النصف (١/٢)، وللأم النصف الباقي.</p>
+<p><b>لماذا:</b> الأم من أهل الفرض، ولم يوجد عاصب، فيُرد عليها الباقي بعد نصيب الزوج، ولا يُرد على الزوج لأنه ليس من أهل الرد.</p></details>
+
+<details><summary>٤) رجل مات عن زوجة وابن وبنت</summary>
+<p><b>الحل:</b> للزوجة الثمن (١/٨)، والباقي بين الابن والبنت للذكر مثل حظ الأنثيين: للابن ٧/١٢ وللبنت ٧/٢٤.</p>
+<p><b>لماذا:</b> الزوجة من أهل الفرض، والابنان وأختهما عصبة، فيأخذون ما بقي على قاعدة «للذكر مثل حظ الأنثيين».</p></details>
+
+<details><summary>٥) رجل مات عن أم وأختين شقيقتين</summary>
+<p><b>الحل:</b> للأم السدس فرضًا، وللأختين الثلثان، ثم يُرد الباقي عليهما بنسبة فروضهما: للأم ١/٥ وللأختين ٤/٥.</p>
+<p><b>لماذا:</b> لا يوجد عاصب، والباقي يُرد على أصحاب الفروض، فيزيد نصيب كل واحد بمقدار فرضه.</p></details>
+
+<details><summary>٦) رجل مات عن زوج وأم وأختين شقيقتين</summary>
+<p><b>الحل:</b> المسألة تعول إلى ثمانية: للزوج ٣/٨، وللأم ١/٨، وللأختين ٤/٨.</p>
+<p><b>لماذا:</b> الفروض هنا النصف والسدس والثلثان، ومجموعها أكثر من واحد، فترتفع أصل المسألة من ستة إلى ثمانية، وينقص نصيب كل وارث بنسبته، ولا يُحرم أحد.</p></details>
+
+<details><summary>٧) رجل مات عن بنت وأخت شقيقة</summary>
+<p><b>الحل:</b> للبنت النصف (١/٢)، وللأخت الشقيقة الباقي (١/٢).</p>
+<p><b>لماذا:</b> الأخت الشقيقة مع البنت تصير عصبة مع الغير، فترث الباقي بعد فرض البنت، ولو كانت أنثى.</p></details>
+
+<details><summary>٨) ميت عن جد وأخ شقيق (مثال على حدود الأداة)</summary>
+<p><b>الحل:</b> لا تعرض الحاسبة رقمًا، وتقول: «غير مدعومة — ارجع لدار الإفتاء».</p>
+<p><b>لماذا:</b> مسألة الجد مع الإخوة من المسائل الخلافية الكبيرة، وفيها المقاسمة والأكدرية وغيرها، والأمان أن يتوقف الحساب وتُراجع الجهة المختصة.</p></details>
 
 </main>
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
