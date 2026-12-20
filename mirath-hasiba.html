@@ -213,14 +213,14 @@ function solve(input){
     var rows=r.rows.map(function(x){
       var pct=(x.num/x.den*100), amt=amount*x.num/x.den;
       var each=(x.count>1)?fmt(amt/x.count):'—';
-      return '<tr><td>'+x.name+(x.count>1?' ('+x.count+')':'')+'</td><td>'+x.num+'/'+x.den+'</td><td>'+pct.toFixed(2)+'%</td><td>'+fmt(amt)+'</td><td>'+each+'</td></tr>';
+      return '<tr><td style="border:1px solid #cfdcd3;padding:6px">'+x.name+(x.count>1?' ('+x.count+')':'')+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+x.num+'/'+x.den+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+pct.toFixed(2)+'%</td><td style="border:1px solid #cfdcd3;padding:6px">'+fmt(amt)+'</td><td style="border:1px solid #cfdcd3;padding:6px">'+each+'</td></tr>';
     }).join('');
     var notes=[];
     if(r.awl) notes.push('المسألة فيها عول: رُفعت إلى '+r.base+' لزيادة السهام.');
     if(r.radd) notes.push('المسألة فيها رد: الباقي رُدّ على أصحاب الفروض، ولا يُرد على الزوج أو الزوجة.');
     if(r.bayt) notes.push('الباقي لبيت المال، لعدم وجود عصبة ولا من يُرد عليه.');
     out.innerHTML='<p><b>أصل المسألة:</b> '+r.base+' · <b>مجموع السهام:</b> '+r.total+' من '+r.base+'</p>'+
-      '<table style="width:100%;border-collapse:collapse"><tr><th>الوارث</th><th>النصيب</th><th>النسبة</th><th>المبلغ</th><th>للفرد</th></tr>'+rows+'</table>'+
+      '<table style="width:100%;border-collapse:collapse;margin:8px 0"><tr style="background:#eef4ef"><th style="border:1px solid #cfdcd3;padding:6px">الوارث</th><th style="border:1px solid #cfdcd3;padding:6px">النصيب</th><th style="border:1px solid #cfdcd3;padding:6px">النسبة</th><th style="border:1px solid #cfdcd3;padding:6px">المبلغ</th><th style="border:1px solid #cfdcd3;padding:6px">للفرد</th></tr>'+rows+'</table>'+
       (notes.length?'<p class="note">'+notes.join(' ')+'</p>':'');
   }
   document.getElementById('calc').addEventListener('click',render);
