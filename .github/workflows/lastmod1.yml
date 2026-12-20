@@ -1,0 +1,62 @@
+name: lastmod1
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          cat > /tmp/p.b64 <<'B64EOF'
+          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
+          B64EOF
+          python3 -c "import base64,gzip,json;d=json.loads(gzip.decompress(base64.b64decode(open('/tmp/p.b64').read())).decode());[open(f,'w',encoding='utf-8').write(base64.b64decode(b).decode('utf-8')) for f,b in d.items()];print('wrote',len(d))"
+          rm -f .github/workflows/lastmod1.yml
+          git add -A
+          if git diff --cached --quiet; then echo NOTHING; exit 0; fi
+          git commit -q -m "خريطة الموقع: تحديث lastmod صفحة الخطبة القادمة"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git fetch -q origin main && git rebase origin/main || true
+            sleep 8
+          done
+          exit 1
