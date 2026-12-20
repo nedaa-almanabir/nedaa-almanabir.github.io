@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-<title>حاسبة الميراث (قيد المراجعة) | نداء المنابر</title>
-<meta name="description" content="حاسبة الميراث متوقفة مؤقتًا للمراجعة والتصحيح. ويبقى باب المواريث متاحًا للقراءة.">
+<title>حاسبة الميراث | نداء المنابر</title>
+<meta name="description" content="حاسبة ميراث تعليمية: أصل المسألة، ونصيب كل وارث بالكسر والنسبة والمبلغ، والعول والرد، مع تنبيه أن الأداة للتعليم.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nedaa-almanabir.com/mirath-hasiba.html">
 <link rel="alternate" type="application/rss+xml" title="نداء المنابر — RSS" href="https://nedaa-almanabir.com/feed.xml">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="نداء المنابر">
-<meta property="og:title" content="حاسبة الميراث (قيد المراجعة)">
-<meta property="og:description" content="حاسبة الميراث متوقفة مؤقتًا للمراجعة والتصحيح. ويبقى باب المواريث متاحًا للقراءة.">
+<meta property="og:title" content="حاسبة الميراث">
+<meta property="og:description" content="حاسبة ميراث تعليمية: أصل المسألة، ونصيب كل وارث بالكسر والنسبة والمبلغ، والعول والرد، مع تنبيه أن الأداة للتعليم.">
 <meta property="og:url" content="https://nedaa-almanabir.com/mirath-hasiba.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://nedaa-almanabir.com/og-image.png">
@@ -56,7 +56,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4056190640878444" crossorigin="anonymous"></script>
 <script src="/ticker.js" defer></script>
 <link rel="manifest" href="/manifest.json">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "حاسبة الميراث (قيد المراجعة)", "inLanguage": "ar", "mainEntityOfPage": "https://nedaa-almanabir.com/mirath-hasiba.html", "author": {"@type": "Organization", "name": "نداء المنابر", "url": "https://nedaa-almanabir.com/"}, "publisher": {"@type": "Organization", "name": "نداء المنابر", "url": "https://nedaa-almanabir.com/"}, "image": "https://nedaa-almanabir.com/og-image.png", "description": "حاسبة الميراث متوقفة مؤقتًا للمراجعة والتصحيح. ويبقى باب المواريث متاحًا للقراءة."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "حاسبة الميراث", "inLanguage": "ar", "mainEntityOfPage": "https://nedaa-almanabir.com/mirath-hasiba.html", "author": {"@type": "Organization", "name": "نداء المنابر", "url": "https://nedaa-almanabir.com/"}, "publisher": {"@type": "Organization", "name": "نداء المنابر", "url": "https://nedaa-almanabir.com/"}, "image": "https://nedaa-almanabir.com/og-image.png", "description": "حاسبة ميراث تعليمية: أصل المسألة، ونصيب كل وارث بالكسر والنسبة والمبلغ، والعول والرد، مع تنبيه أن الأداة للتعليم."}</script>
 </head>
 <body>
 <div class="card">
@@ -66,11 +66,167 @@
 <main>
 <h1>حاسبة الميراث</h1>
 <p class="meta"><a href="hadith.html">الحديث والفقه</a> › <a href="fiqh.html">الفقه</a> › <a href="fiqh-mawarith.html">المواريث</a> › الحاسبة</p>
-<h2>الحاسبة قيد المراجعة</h2>
-<p class="note" style="border:1px solid #e3c878;background:#fdf8e6;padding:14px;border-radius:12px"><b>الحاسبة غير متاحة مؤقتًا.</b> راجعنا نتائجها ووجدنا خطأ في حساب بعض المسائل، فوقفناها حتى تصحح وتُختبر. ولن تُعرض أي نتيجة حتى يتم ذلك.</p>
-<p>وأنت الآن تستطيع قراءة باب المواريث كاملًا: أصحاب الفروض، والعصبة، والحجب، والعول والرد، والمسائل المشهورة، وأمثلة محلولة خطوة بخطوة.</p>
-<p><a class="btn dark" href="fiqh-mawarith.html">افتح باب المواريث</a></p>
-<p class="note">وللمسائل الفعلية، يُرجع إلى أهل العلم والقضاء، ومعهم يُراعى الدين والوصية قبل القسمة.</p>
+<h2>بيانات المسألة</h2>
+<p class="note">أدخل المبلغ وعدد الورثة. الحاسبة تخرج أصل المسألة ومجموع السهام، ونصيب كل وارث بالكسر والنسبة والمبلغ، ونصيب الفرد الواحد عند التعدد، والعول والرد إن حصلا. وهي أداة تعليمية.</p>
+<form id="mform" style="background:#f7faf7;border:1px solid #dfe7dd;border-radius:16px;padding:16px;margin:0 0 16px">
+  <p><label>المبلغ: <input id="amount" type="number" min="0" step="1" value="100000" style="width:150px;padding:6px"></label></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">
+    <label>الزوج <input id="husband" type="number" min="0" max="1" value="0" style="width:60px"></label>
+    <label>الزوجات <input id="wives" type="number" min="0" max="4" value="0" style="width:60px"></label>
+    <label>الأب <input id="father" type="number" min="0" max="1" value="0" style="width:60px"></label>
+    <label>الأم <input id="mother" type="number" min="0" max="1" value="0" style="width:60px"></label>
+    <label>الجد <input id="grandfather" type="number" min="0" max="1" value="0" style="width:60px"></label>
+    <label>الجدة <input id="grandmother" type="number" min="0" max="1" value="0" style="width:60px"></label>
+    <label>الأبناء <input id="sons" type="number" min="0" value="0" style="width:60px"></label>
+    <label>البنات <input id="daughters" type="number" min="0" value="0" style="width:60px"></label>
+    <label>الأشقاء الذكور <input id="fullBrothers" type="number" min="0" value="0" style="width:60px"></label>
+    <label>الأخوات الشقيقات <input id="fullSisters" type="number" min="0" value="0" style="width:60px"></label>
+    <label>الإخوة لأم <input id="maternalSiblings" type="number" min="0" value="0" style="width:60px"></label>
+  </div>
+  <p><button type="button" id="calc" class="btn dark">احسب</button></p>
+</form>
+<div id="out" role="status" aria-live="polite"></div>
+<p class="note" style="border:1px solid #e3c878;background:#fdf8e6;padding:10px;border-radius:12px"><b>تنبيه:</b> الأداة للتعليم، والمسائل المعقدة والوصايا والدَّين ترجع لأهل العلم. والمسألة غير المدعومة تظهر برسالة صريحة ولا تُعطي نتيجة.</p>
+<script>
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+const R=(n,d)=>{if(d<0){n=-n;d=-d;} const g=gcd(n,d)||1; return {n:n/g,d:d/g};};
+const addR=(a,b)=>R(a.n*b.d+b.n*a.d, a.d*b.d);
+const mulR=(a,b)=>R(a.n*b.n, a.d*b.d);
+const subR=(a,b)=>R(a.n*b.d-b.n*a.d, a.d*b.d);
+const cmpR=(a,b)=>a.n*b.d-b.n*a.d;
+
+const KEYS=['husband','wives','father','mother','grandfather','grandmother','sons','daughters','fullBrothers','fullSisters','maternalSiblings'];
+const NAMES={husband:'الزوج',wives:'الزوجة',father:'الأب',grandfather:'الجد',mother:'الأم',grandmother:'الجدة',
+             sons:'الابن',daughters:'البنت',fullBrothers:'الأخ الشقيق',fullSisters:'الأخت الشقيقة',maternalSiblings:'الأخ لأم'};
+
+function solve(input){
+  const out={ok:true, rows:[], base:0, awl:false, radd:false, bayt:false, error:'', unsupported:''};
+  const h={}; KEYS.forEach(k=>{ const v=input[k]===undefined?0:Number(input[k]); h[k]=(isFinite(v)&&v>0)?Math.floor(v):0; });
+
+  // validation
+  if(h.husband>1) { out.ok=false; out.error='لا يمكن أن يكون للميت أكثر من زوج واحد.'; return out; }
+  if(h.wives>4) { out.ok=false; out.error='لا يمكن أن يكون للميت أكثر من أربع زوجات في وقت واحد.'; return out; }
+  if(h.husband>0 && h.wives>0) { out.ok=false; out.error='لا يصح اجتماع زوج وزوجة في مسألة واحدة، فالميت إما رجل وإما امرأة.'; return out; }
+  if(KEYS.every(k=>h[k]===0)) { out.ok=false; out.error='لم تُدخل أي وارث.'; return out; }
+
+  const sons=h.sons, dtrs=h.daughters, father=h.father, mother=h.mother;
+  const hasSon=sons>0, hasDtr=dtrs>0, hasDesc=hasSon||hasDtr;
+  const gfather=(h.grandfather>0 && !father)?1:0;
+  const gmother=(h.grandmother>0 && !mother)?1:0;
+  let brothers=h.fullBrothers, sisters=h.fullSisters, maternal=h.maternalSiblings;
+
+  // حجب
+  if(hasSon){ brothers=0; sisters=0; maternal=0; }
+  if(father>0){ brothers=0; sisters=0; maternal=0; }
+  if(hasDesc) maternal=0;             // الإخوة لأم يحجبهم الولد مطلقا
+  if(gfather>0) maternal=0;           // ويحجبهم الجد
+  const sibCount=brothers+sisters+maternal;
+
+  if(gfather>0 && (brothers>0||sisters>0)){
+    out.ok=false; out.unsupported='الجد مع الإخوة (المقاسمة) غير مدعومة في هذه الأداة.'; return out;
+  }
+
+  const shares={};
+  const put=(k,r)=>{ if(!r||r.n===0) return; shares[k]=shares[k]?addR(shares[k],r):r; };
+
+  if(h.husband>0) put('husband', R(1, hasDesc?4:2));
+  if(h.wives>0) put('wives', R(1, hasDesc?8:4));
+  if(father>0) put('father', R(1,6));
+  if(gfather>0) put('grandfather', R(1,6));
+  if(mother>0) put('mother', R(1, (hasDesc||sibCount>=2)?6:3));
+  if(gmother>0) put('grandmother', R(1,6));
+  if(!hasSon && hasDtr) put('daughters', dtrs===1?R(1,2):R(2,3));
+  const sistersAsaba = (!hasSon && brothers===0 && sisters>0 && hasDtr); // عصبة مع الغير
+  if(!hasSon && brothers===0 && sisters>0 && !hasDtr) put('fullSisters', sisters===1?R(1,2):R(2,3));
+  if(maternal>0) put('maternalSiblings', maternal===1?R(1,6):R(1,3));
+
+  // العمريتان
+  if(mother>0 && father>0 && !hasDesc && sibCount<2 && (h.husband>0||h.wives>0)){
+    const spouse = h.husband>0 ? R(1,2) : R(1,4);
+    shares['mother']=mulR(subR(R(1,1),spouse), R(1,3));
+  }
+
+  // عصبة
+  let asaba=null;
+  if(hasSon) asaba=[{key:'sons',count:sons,weight:2}].concat(hasDtr?[{key:'daughters',count:dtrs,weight:1}]:[]);
+  else if(father>0) asaba=[{key:'father',count:1,weight:1}];
+  else if(gfather>0) asaba=[{key:'grandfather',count:1,weight:1}];
+  else if(brothers>0) asaba=[{key:'fullBrothers',count:brothers,weight:2}].concat(sisters>0?[{key:'fullSisters',count:sisters,weight:1}]:[]);
+  else if(sistersAsaba) asaba=[{key:'fullSisters',count:sisters,weight:1}];
+
+  let total=R(0,1);
+  Object.keys(shares).forEach(k=>{ total=addR(total,shares[k]); });
+
+  if(cmpR(total,R(1,1))>0){
+    out.awl=true;
+    Object.keys(shares).forEach(k=>{ shares[k]=mulR(shares[k], R(total.d,total.n)); });
+  } else if(cmpR(total,R(1,1))<0){
+    const res=subR(R(1,1), total);
+    if(asaba){
+      const w=asaba.reduce((a,x)=>a+x.count*x.weight,0);
+      asaba.forEach(x=>{
+        const part=mulR(res, R(x.count*x.weight, w));
+        shares[x.key]=shares[x.key]?addR(shares[x.key],part):part;
+      });
+    } else {
+      const elig=Object.keys(shares).filter(k=>k!=='husband'&&k!=='wives');
+      if(elig.length){
+        out.radd=true;
+        const tot=elig.reduce((a,k)=>addR(a,shares[k]), R(0,1));
+        elig.forEach(k=>{
+          const part=mulR(res, R(shares[k].n*tot.d, shares[k].d*tot.n));
+          shares[k]=addR(shares[k], part);
+        });
+      } else { out.bayt=true; }
+    }
+  }
+
+  let base=1;
+  Object.keys(shares).forEach(k=>{ base=lcm(base, shares[k].d); });
+  out.base=base;
+  let sum=0;
+  KEYS.forEach(k=>{
+    if(!shares[k]) return;
+    const num=shares[k].n*(base/shares[k].d);
+    sum+=num;
+    out.rows.push({key:k,name:NAMES[k],count:h[k]||1,num:num,den:base});
+  });
+  out.total=sum;
+  out.sumIsOne = (sum===base);
+  return out;
+}
+
+
+(function(){
+  var keys=['husband','wives','father','mother','grandfather','grandmother','sons','daughters','fullBrothers','fullSisters','maternalSiblings'];
+  function val(id){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?0:v;}
+  function fmt(n){try{return Math.round(n).toLocaleString('ar-EG');}catch(e){return String(Math.round(n));}}
+  function render(){
+    var amount=val('amount'), h={};
+    keys.forEach(function(k){h[k]=val(k);});
+    var out=document.getElementById('out');
+    if(!(amount>=0)){ out.innerHTML='<p style="color:#8a1c1c"><b>أدخل مبلغًا صحيحًا.</b></p>'; return; }
+    var r=solve(h);
+    if(!r.ok){ out.innerHTML='<p style="color:#8a1c1c"><b>'+(r.error||r.unsupported)+'</b></p>'; return; }
+    if(!r.sumIsOne){ out.innerHTML='<p style="color:#8a1c1c"><b>تعذر التحقق من هذه المسألة، فلم تُعرض نتيجة. راجع أهل العلم.</b></p>'; return; }
+    var rows=r.rows.map(function(x){
+      var pct=(x.num/x.den*100), amt=amount*x.num/x.den;
+      var each=(x.count>1)?fmt(amt/x.count):'—';
+      return '<tr><td>'+x.name+(x.count>1?' ('+x.count+')':'')+'</td><td>'+x.num+'/'+x.den+'</td><td>'+pct.toFixed(2)+'%</td><td>'+fmt(amt)+'</td><td>'+each+'</td></tr>';
+    }).join('');
+    var notes=[];
+    if(r.awl) notes.push('المسألة فيها عول: رُفعت إلى '+r.base+' لزيادة السهام.');
+    if(r.radd) notes.push('المسألة فيها رد: الباقي رُدّ على أصحاب الفروض، ولا يُرد على الزوج أو الزوجة.');
+    if(r.bayt) notes.push('الباقي لبيت المال، لعدم وجود عصبة ولا من يُرد عليه.');
+    out.innerHTML='<p><b>أصل المسألة:</b> '+r.base+' · <b>مجموع السهام:</b> '+r.total+' من '+r.base+'</p>'+
+      '<table style="width:100%;border-collapse:collapse"><tr><th>الوارث</th><th>النصيب</th><th>النسبة</th><th>المبلغ</th><th>للفرد</th></tr>'+rows+'</table>'+
+      (notes.length?'<p class="note">'+notes.join(' ')+'</p>':'');
+  }
+  document.getElementById('calc').addEventListener('click',render);
+  render();
+})();
+</script>
 
 </main>
 <p class="foot">﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</p>
