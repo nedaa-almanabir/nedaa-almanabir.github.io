@@ -99,12 +99,40 @@ jobs:
               kept[u] = b.strip()
           
           def date_for(path):
+              # last commit that really changed the file, ignoring automation commits (Auto:)
+              out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--invert-grep', '--grep=^Auto:', '--', path],
+                                   capture_output=True, text=True).stdout.strip()
+              if out:
+                  return out
               return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path],
                                     capture_output=True, text=True).stdout.strip()
           
           def block(u, d):
               return '<url><loc>%s</loc>%s</url>' % (u, '<lastmod>%s</lastmod>' % d if d else '')
           
+          def refresh_lastmod(u):
+              rel = u[len(base):] if u.startswith(base) else ''
+              rel = rel.split('#')[0].split('?')[0]
+              cands = [rel] if rel else []
+              if rel.endswith('.html'):
+                  cands.append(rel[:-5] + '.md')
+                  mk = re.match(r'khutba-(.+)\.html$', rel)
+                  if mk:
+                      cands.append('_sermons/%s.md' % mk.group(1))
+              src = next((c for c in cands if c and os.path.exists(c)), None)
+              if not src:
+                  return None
+              return date_for(src) or None
+
+          refreshed = 0
+          for u in list(kept):
+              d = refresh_lastmod(u)
+              if d:
+                  nb = block(u, d)
+                  if nb != kept[u]:
+                      refreshed += 1
+                  kept[u] = nb
+
           added = 0
           for fn in sorted(os.listdir('.')):
               if not fn.endswith('.html') or fn in DROP:
@@ -178,7 +206,7 @@ jobs:
               for k in ('khutab', 'pages', 'series'):
                   f.write('<sitemap><loc>%ssitemap-%s.xml</loc></sitemap>\n' % (base, k))
               f.write('</sitemapindex>\n')
-          sys.stderr.write('URLS=%d ADDED=%d %s\n' % (len(kept), added, counts))
+          sys.stderr.write('URLS=%d ADDED=%d REFRESHED=%d %s\n' % (len(kept), added, refreshed, counts))
           if len(kept) < 250:
               sys.exit('refusing: too few urls')
           for k, v in counts.items():
