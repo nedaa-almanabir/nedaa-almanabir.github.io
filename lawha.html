@@ -134,6 +134,15 @@ small.hint{display:block;color:#5b6d65;font-size:12px;margin-top:4px}
       <span class="badge" id="wordCount">٠ كلمة</span>
     </div>
     <div class="msg" id="sermonMsg"></div>
+    <div id="draftBox" class="hide" style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#f9fbf9">
+      <b style="color:var(--g)">المسودة جاهزة</b>
+      <p style="margin:6px 0;font-size:14px;color:#5b6d65">من غير مفتاح: ابعت المسودة لنداء المنابر وهي تنشرها وترد عليك باللينك. طريقتان:</p>
+      <div class="row" style="margin-top:0">
+        <a class="act" id="mailBtn" style="text-decoration:none;display:inline-block" href="#">ابعت المسودة بالبريد</a>
+        <button class="ghost" id="copyBtn">انسخ المسودة للشات</button>
+      </div>
+      <textarea id="draftText" class="ar" style="min-height:160px;margin-top:10px" readonly></textarea>
+    </div>
   </div>
 </section>
 
@@ -179,6 +188,10 @@ small.hint{display:block;color:#5b6d65;font-size:12px;margin-top:4px}
       <button class="ghost" id="testToken">اختبار</button>
       <button class="danger" id="clearToken">حذف المفتاح من المتصفح</button>
     </div>
+    <label for="mailto2" style="margin-top:16px">بريد استلام المسودات</label>
+    <input id="mailto2" dir="ltr" placeholder="tamrnbwy33@gmail.com">
+    <small class="hint">المسودة تُرسل إلى هذا العنوان من غير مفتاح، وتنشرها نداء المنابر وترد عليك باللينك.</small>
+    <div class="row"><button class="ghost" id="saveMail">حفظ البريد</button></div>
     <div class="msg" id="settingsMsg"></div>
     <p style="font-size:13px;color:#5b6d65;margin-top:14px">المستودع: <span dir="ltr">nedaa-almanabir/nedaa-almanabir.github.io</span> · الفرع: <span dir="ltr">main</span></p>
   </div>
@@ -190,7 +203,8 @@ small.hint{display:block;color:#5b6d65;font-size:12px;margin-top:4px}
 <script>
 const OWNER='nedaa-almanabir', REPO='nedaa-almanabir.github.io', BRANCH='main';
 const API='https://api.github.com';
-const LS={pass:'nm_pass_v1', salt:'nm_salt_v1', token:'nm_token_v1'};
+const LS={pass:'nm_pass_v1', salt:'nm_salt_v1', token:'nm_token_v1', mail:'nm_mail_v1'};
+const DEFMAIL='tamrnbwy33@gmail.com';
 const $=s=>document.querySelector(s);
 const enc=new TextEncoder();
 
@@ -332,6 +346,11 @@ $('#previewBtn').onclick=()=>{
 
 /* ---------- sermons ---------- */
 const toAr=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+$('#copyBtn').onclick=async()=>{
+  const t=$('#draftText').value;
+  try{ await navigator.clipboard.writeText(t); msg('#sermonMsg','ok','اتنسخت. افتح شات نداء المنابر والصقها وأرسل.'); }
+  catch(e){ $('#draftText').select(); msg('#sermonMsg','info','اضغط مطولًا على النص وانسخه ثم الصقه في الشات.'); }
+};
 $('#sBody').oninput=()=>{
   const w=$('#sBody').value.trim().split(/\s+/).filter(Boolean).length;
   $('#wordCount').textContent=toAr(w)+' كلمة';
@@ -341,12 +360,22 @@ $('#pubBtn').onclick=async()=>{
         minutes=$('#sMinutes').value, summary=$('#sSummary').value.trim(), body=$('#sBody').value.trim();
   if(!title||!slug||!summary||!body){ msg('#sermonMsg','err','العنوان والرابط والملخص والنص مطلوبة.'); return; }
   if(!/^[a-z0-9-]+$/.test(slug)){ msg('#sermonMsg','err','الرابط بحروف إنجليزية صغيرة وأرقام وشرطات فقط.'); return; }
-  if(!tok()){ msg('#sermonMsg','err','لا يوجد مفتاح نشر. أضفه من «الإعدادات».'); return; }
+  if(!tok()){
+    const draft='طلب نشر خطبة على نداء المنابر\nالعنوان: '+title+'\nالرابط: '+slug+'\nالموضوع: '+topic+'\nالمدة: '+(minutes||22)+'\nالملخص: '+summary+'\n---\n'+body;
+    $('#draftText').value=draft;
+    $('#draftBox').classList.remove('hide');
+    const mail=localStorage.getItem(LS.mail)||DEFMAIL;
+    $('#mailBtn').href='mailto:'+encodeURIComponent(mail)+'?subject='+encodeURIComponent('نشر خطبة: '+slug)+'&body='+encodeURIComponent(draft);
+    msg('#sermonMsg','info','جهزت المسودة — ابعتها بالبريد أو انسخها في الشات، مفيش مفتاح مطلوب.');
+    $('#draftBox').scrollIntoView({behavior:'smooth'});
+    return;
+  }
   const wc=body.split(/\s+/).filter(Boolean).length;
   const fm=`---\nlayout: sermon\ntitle: "${title.replace(/"/g,'\\"')}"\ntopic: "${topic}"\nsummary: "${summary.replace(/"/g,'\\"')}"\nminutes: ${minutes||22}\n---\n`;
   msg('#sermonMsg','info','جارٍ النشر…');
   try{
     await putFile(`_sermons/${slug}.md`, fm+body+'\n', 'خطبة جديدة: '+title, null);
+    $('#draftBox').classList.add('hide');
     msg('#sermonMsg','ok','نُشرت الخطبة: '+toAr(wc)+' كلمة. الرابط بعد دقيقة: /khutba-'+slug+'.html — لا تنسَ طلب الفهرسة في Search Console.');
     $('#sTitle').value=''; $('#sSlug').value=''; $('#sSummary').value=''; $('#sBody').value=''; $('#wordCount').textContent='٠ كلمة';
   }catch(e){ msg('#sermonMsg','err','فشل النشر: '+e.message); }
@@ -414,19 +443,26 @@ async function loadApps(){
 /* ---------- numbers ---------- */
 async function loadNumbers(){
   msg('#numbersMsg','info','جارٍ القراءة…');
+  let visits='';
+  try{
+    const c=await Promise.all(['TOTAL','tahmil-alkhutab.html','index.html'].map(p=>
+      fetch(`https://nedaa-almanabir.goatcounter.com/counter/${p}.json`,{cache:'no-store'}).then(r=>r.json()).catch(()=>null)));
+    if(c[0]) visits=`<div><b>${c[0].count||'—'}</b><span>زيارة للموقع</span></div>`;
+    if(c[1]) visits+=`<div><b>${c[1].count||'—'}</b><span>زيارة لصفحة الخطب</span></div>`;
+    if(c[2]) visits+=`<div><b>${c[2].count||'—'}</b><span>زيارة للرئيسية</span></div>`;
+  }catch(e){}
   try{
     const r=await fetch('/status.json?ts='+Date.now(), {cache:'no-store'});
     const j=await r.json();
-    $('#kpis').innerHTML=`
+    $('#kpis').innerHTML=visits+`
       <div><b>${toAr(j.pages||0)}</b><span>صفحة على الموقع</span></div>
       <div><b>${toAr(j.sermons||0)}</b><span>خطبة</span></div>
       <div><b>${toAr(j.sitemap_urls||0)}</b><span>رابط في الخريطة</span></div>
-      <div><b>${toAr(j.checked||0)}</b><span>رابط مفحوص</span></div>
       <div><b style="color:${(j.broken||0)>0?'#b71c1c':'#1b6b52'}">${toAr(j.broken||0)}</b><span>رابط مكسور</span></div>
       <div><b style="font-size:13px">${(j.generated_at||'').replace('T',' ').slice(0,16)}</b><span>آخر تحديث</span></div>`;
     msg('#numbersMsg','ok','تم.');
     setTimeout(()=>$('#numbersMsg').className='msg',1200);
-  }catch(e){ msg('#numbersMsg','err','تعذّر قراءة الأرقام: '+e.message); }
+  }catch(e){ $('#kpis').innerHTML=visits; msg('#numbersMsg','err','تعذّر قراءة أرقام الموقع: '+e.message); }
 }
 
 /* ---------- alerts ---------- */
@@ -468,6 +504,8 @@ $('#testToken').onclick=async()=>{
   }catch(e){ msg('#settingsMsg','err','المفتاح لا يعمل: '+e.message); }
 };
 $('#clearToken').onclick=()=>{ localStorage.removeItem(LS.token); $('#token').value=''; msg('#settingsMsg','ok','حُذف من هذا المتصفح.'); };
+$('#mailto2').value=localStorage.getItem(LS.mail)||DEFMAIL;
+$('#saveMail').onclick=()=>{ const v=$('#mailto2').value.trim(); if(!v){ msg('#settingsMsg','err','البريد فارغ.'); return; } localStorage.setItem(LS.mail,v); msg('#settingsMsg','ok','حُفظ بريد المسودات.'); };
 
 /* ---------- init ---------- */
 let started=false;
