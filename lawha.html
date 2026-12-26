@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0f4d3a">
+<title>لوحة تحكم نداء المنابر</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--g:#0f4d3a;--g2:#1b6b52;--gold:#b8913a;--cream:#f8f2e2;--ink:#20302a;--line:#dfe7dd;--warn:#b71c1c;--ok:#1b6b52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+header{background:var(--g);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:17px}
+header button{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:19}
+.tabs button{flex:0 0 auto;border:0;background:#eef3ef;color:var(--g);padding:10px 14px;border-radius:12px;font-size:14px}
+.tabs button.on{background:var(--g);color:#fff;font-weight:700}
+main{padding:12px;max-width:900px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 10px;font-size:17px;color:var(--g)}
+label{display:block;font-size:13px;color:#5b6d65;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cdd8d2;border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left}
+textarea.ar{direction:rtl;text-align:right;font-family:inherit;font-size:15px}
+button.act{background:var(--g);color:#fff;border:0;border-radius:11px;padding:12px 16px;font-size:15px;font-weight:700}
+button.ghost{background:#fff;color:var(--g);border:1px solid var(--g);border-radius:11px;padding:11px 15px;font-size:14px}
+button.danger{background:#fff;color:var(--warn);border:1px solid var(--warn);border-radius:11px;padding:11px 15px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.list{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.list a{display:block;padding:12px;border-bottom:1px solid #eef3ef;color:var(--ink);text-decoration:none;font-size:14px}
+.list a:last-child{border-bottom:0}
+.list a b{color:var(--g);display:block;font-size:13px;direction:ltr;text-align:left;font-weight:600}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px;display:none}
+.msg.ok{display:block;background:#e7f4ec;color:#14503a;border:1px solid #b9dfc9}
+.msg.err{display:block;background:#fdecec;color:#8c1a1a;border:1px solid #f3c2c2}
+.msg.info{display:block;background:#eef3ef;color:#20443a;border:1px solid #cdd8d2}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi div{background:#f4f7f4;border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:22px;color:var(--g)}
+.kpi span{font-size:12px;color:#5b6d65}
+small.hint{display:block;color:#5b6d65;font-size:12px;margin-top:4px}
+.gate{max-width:420px;margin:8vh auto;padding:0 14px}
+.badge{display:inline-block;background:#eef3ef;color:var(--g);border-radius:8px;padding:2px 8px;font-size:12px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="card">
+    <h2>لوحة تحكم نداء المنابر</h2>
+    <p id="gateIntro" style="margin:0 0 8px;font-size:14px;color:#5b6d65">أول مرة: اختر رقمًا سريًا. بعد كده يُطلب منك عند كل فتح.</p>
+    <label for="pass">الرقم السري</label>
+    <input id="pass" type="password" inputmode="numeric" autocomplete="current-password">
+    <label for="pass2" id="pass2Label">تأكيد الرقم السري</label>
+    <input id="pass2" type="password" inputmode="numeric" autocomplete="new-password">
+    <div class="row"><button class="act" id="gateBtn">دخول</button></div>
+    <div class="msg" id="gateMsg"></div>
+    <small class="hint">الرقم السري محفوظ في هذا المتصفح وحده، ولا يُرسل لأي مكان.</small>
+  </div>
+</div>
+
+<div id="app" class="hide">
+<header>
+  <b>لوحة التحكم</b>
+  <div>
+    <button id="lockBtn">قفل</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-t="content" class="on">المحتوى</button>
+  <button data-t="sermons">الخطب</button>
+  <button data-t="apps">التطبيقات</button>
+  <button data-t="numbers">الأرقام</button>
+  <button data-t="alerts">التنبيهات</button>
+  <button data-t="settings">الإعدادات</button>
+</nav>
+<main>
+
+<section id="t-content">
+  <div class="card">
+    <h2>المحتوى</h2>
+    <input id="q" placeholder="ابحث باسم الصفحة أو مسارها…">
+    <div class="row">
+      <button class="ghost" id="loadTree">تحديث القائمة</button>
+      <button class="ghost" id="newPageBtn">صفحة جديدة</button>
+      <span class="badge" id="treeCount"></span>
+    </div>
+    <div class="list" id="tree"></div>
+  </div>
+  <div class="card hide" id="editorCard">
+    <h2 id="editorTitle">تعديل صفحة</h2>
+    <label for="path">المسار</label>
+    <input id="path" dir="ltr">
+    <label for="body">النص</label>
+    <textarea id="body" dir="ltr"></textarea>
+    <label for="cmsg">وصف الحفظ</label>
+    <input id="cmsg" placeholder="مثال: تصحيح عنوان الصفحة">
+    <div class="row">
+      <button class="act" id="saveBtn">حفظ ونشر</button>
+      <button class="ghost" id="previewBtn">معاينة</button>
+      <button class="danger" id="archiveBtn">أرشفة</button>
+      <button class="ghost" id="closeEditor">إغلاق</button>
+    </div>
+    <div class="msg" id="editorMsg"></div>
+    <div id="previewBox" class="hide" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff"></div>
+  </div>
+</section>
+
+<section id="t-sermons" class="hide">
+  <div class="card">
+    <h2>نشر خطبة</h2>
+    <label for="sTitle">العنوان (كما يظهر في الصفحة)</label>
+    <input id="sTitle" placeholder="خطبة الجمعة: …">
+    <small class="hint" id="titleHint">يجب أن يبقى العنوان قصيرًا: بعد «خطبة جمعة عن » في عنوان البحث لا يزيد على ٦٠ حرفًا.</small>
+    <label for="sSlug">الرابط (حروف إنجليزية وأرقام وشرطات)</label>
+    <input id="sSlug" dir="ltr" placeholder="hijra-ghayr-shariyya">
+    <label for="sTopic">الموضوع</label>
+    <select id="sTopic">
+      <option>الأخلاق</option><option>الإيمان</option><option>المجتمع</option><option>الأسرة</option>
+      <option>العبادات</option><option>المعاملات</option><option>السيرة</option><option>المناسبات</option>
+      <option>أسماء الله الحسنى</option><option>القرآن وعلومه</option>
+    </select>
+    <label for="sMinutes">المدة بالدقائق</label>
+    <input id="sMinutes" type="number" value="22" min="10" max="40">
+    <label for="sSummary">الملخص</label>
+    <textarea id="sSummary" class="ar" style="min-height:90px"></textarea>
+    <label for="sBody">نص الخطبة</label>
+    <textarea id="sBody" class="ar" style="min-height:340px"></textarea>
+    <div class="row">
+      <button class="act" id="pubBtn">نشر الخطبة</button>
+      <span class="badge" id="wordCount">٠ كلمة</span>
+    </div>
+    <div class="msg" id="sermonMsg"></div>
+  </div>
+</section>
+
+<section id="t-apps" class="hide">
+  <div class="card">
+    <h2>التطبيقات</h2>
+    <p style="margin:0 0 10px;font-size:14px;color:#5b6d65">تغيير رقم الإصدار أو ملف التحميل يعدّل صفحة التطبيق نفسها وينشرها.</p>
+    <div id="appsBox"></div>
+    <div class="msg" id="appsMsg"></div>
+  </div>
+</section>
+
+<section id="t-numbers" class="hide">
+  <div class="card">
+    <h2>الأرقام</h2>
+    <div class="kpi" id="kpis"></div>
+    <div class="row">
+      <button class="ghost" id="loadNumbers">تحديث</button>
+      <a class="ghost" style="text-decoration:none;display:inline-block" href="https://nedaa-almanabir.goatcounter.com" target="_blank" rel="noopener">زيارات الموقع (GoatCounter)</a>
+      <a class="ghost" style="text-decoration:none;display:inline-block" href="https://search.google.com/search-console?resource_id=sc-domain%3Anedaa-almanabir.com" target="_blank" rel="noopener">الصفحات المفهرسة (Search Console)</a>
+    </div>
+    <div class="msg" id="numbersMsg"></div>
+  </div>
+</section>
+
+<section id="t-alerts" class="hide">
+  <div class="card">
+    <h2>التنبيهات</h2>
+    <div id="alertsBox"></div>
+    <div class="row"><button class="ghost" id="loadAlerts">تحديث</button></div>
+    <div class="msg" id="alertsMsg"></div>
+  </div>
+</section>
+
+<section id="t-settings" class="hide">
+  <div class="card">
+    <h2>الإعدادات</h2>
+    <label for="token">مفتاح النشر (GitHub token)</label>
+    <input id="token" type="password" dir="ltr" placeholder="github_pat_… أو ghp_…">
+    <small class="hint">يُحفظ في هذا المتصفح فقط، ويُستخدم للكتابة في مستودع الموقع.</small>
+    <div class="row">
+      <button class="act" id="saveToken">حفظ المفتاح</button>
+      <button class="ghost" id="testToken">اختبار</button>
+      <button class="danger" id="clearToken">حذف المفتاح من المتصفح</button>
+    </div>
+    <div class="msg" id="settingsMsg"></div>
+    <p style="font-size:13px;color:#5b6d65;margin-top:14px">المستودع: <span dir="ltr">nedaa-almanabir/nedaa-almanabir.github.io</span> · الفرع: <span dir="ltr">main</span></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const OWNER='nedaa-almanabir', REPO='nedaa-almanabir.github.io', BRANCH='main';
+const API='https://api.github.com';
+const LS={pass:'nm_pass_v1', salt:'nm_salt_v1', token:'nm_token_v1'};
+const $=s=>document.querySelector(s);
+const enc=new TextEncoder();
+
+/* ---------- passcode ---------- */
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+async function hashPass(pass, saltB64){
+  const salt=Uint8Array.from(atob(saltB64), c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:120000, hash:'SHA-256'}, key, 256);
+  return b64(bits);
+}
+const hasPass=()=>!!localStorage.getItem(LS.pass);
+function gateInit(){
+  if(hasPass()){ $('#gateIntro').textContent='أدخل الرقم السري لفتح اللوحة.'; $('#pass2Label').classList.add('hide'); $('#pass2').classList.add('hide'); }
+  $('#gateBtn').onclick=async()=>{
+    const p=$('#pass').value.trim(); const m=$('#gateMsg');
+    if(p.length<4){ m.className='msg err'; m.textContent='الرقم السري أربعة أرقام على الأقل.'; return; }
+    if(!hasPass()){
+      const p2=$('#pass2').value.trim();
+      if(p!==p2){ m.className='msg err'; m.textContent='الرقمان غير متطابقين.'; return; }
+      const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+      localStorage.setItem(LS.salt, salt);
+      localStorage.setItem(LS.pass, await hashPass(p, salt));
+      open();
+    } else {
+      const h=await hashPass(p, localStorage.getItem(LS.salt));
+      if(h===localStorage.getItem(LS.pass)) open();
+      else { m.className='msg err'; m.textContent='الرقم السري غير صحيح.'; }
+    }
+  };
+  $('#pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gateBtn').click()});
+  $('#pass2').addEventListener('keydown',e=>{if(e.key==='Enter')$('#gateBtn').click()});
+}
+function open(){ $('#gate').classList.add('hide'); $('#app').classList.remove('hide'); init(); }
+$('#lockBtn').onclick=()=>{ $('#app').classList.add('hide'); $('#gate').classList.remove('hide'); $('#pass').value=''; $('#gateMsg').className='msg'; };
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  ['content','sermons','apps','numbers','alerts','settings'].forEach(t=>$('#t-'+t).classList.toggle('hide', t!==b.dataset.t));
+});
+
+/* ---------- github ---------- */
+const tok=()=>localStorage.getItem(LS.token)||'';
+function msg(el, cls, text){ const m=$(el); m.className='msg '+cls; m.textContent=text; }
+async function gh(path, opts={}){
+  const r=await fetch(API+path, {...opts, headers:{'Accept':'application/vnd.github+json', ...(tok()?{'Authorization':'Bearer '+tok()}:{}), ...(opts.headers||{})}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error((j.message||('HTTP '+r.status))+(j.documentation_url?'':''));
+  return j;
+}
+async function getFile(path){
+  const j=await gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}?ref=${BRANCH}`);
+  const content=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')), c=>c.charCodeAt(0)));
+  return {content, sha:j.sha};
+}
+async function putFile(path, content, message, sha){
+  const body={message, content:b64(enc.encode(content)), branch:BRANCH};
+  if(sha) body.sha=sha;
+  return gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}`, {method:'PUT', body:JSON.stringify(body), headers:{'Content-Type':'application/json'}});
+}
+async function delFile(path, message, sha){
+  return gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}`, {method:'DELETE', body:JSON.stringify({message, sha, branch:BRANCH}), headers:{'Content-Type':'application/json'}});
+}
+
+/* ---------- content ---------- */
+let TREE=[];
+async function loadTree(){
+  msg('#editorMsg','info','جارٍ تحميل قائمة الصفحات…');
+  try{
+    const j=await gh(`/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
+    TREE=j.tree.filter(f=>f.type==='blob' && /\.(html|md)$/.test(f.path) && !f.path.startsWith('.github/'));
+    $('#treeCount').textContent=TREE.length+' ملفًا';
+    renderTree();
+    msg('#editorMsg','ok','تم التحميل.');
+    setTimeout(()=>$('#editorMsg').className='msg',1500);
+  }catch(e){ msg('#editorMsg','err','تعذّر التحميل: '+e.message); }
+}
+function renderTree(){
+  const q=($('#q').value||'').trim().toLowerCase();
+  const items=TREE.filter(f=>!q || f.path.toLowerCase().includes(q)).slice(0,400);
+  $('#tree').innerHTML=items.map(f=>`<a href="#" data-path="${f.path}"><b>${f.path}</b></a>`).join('');
+  document.querySelectorAll('#tree a').forEach(a=>a.onclick=async ev=>{
+    ev.preventDefault();
+    await openFile(a.dataset.path);
+  });
+}
+$('#q').oninput=renderTree;
+$('#loadTree').onclick=loadTree;
+$('#newPageBtn').onclick=()=>{
+  $('#editorCard').classList.remove('hide');
+  $('#editorTitle').textContent='صفحة جديدة';
+  $('#path').value=''; $('#body').value=''; $('#cmsg').value=''; $('#path').focus();
+  $('#editorCard').scrollIntoView({behavior:'smooth'});
+};
+let curSha=null;
+async function openFile(path){
+  $('#editorCard').classList.remove('hide');
+  $('#editorTitle').textContent='تعديل: '+path;
+  $('#path').value=path; $('#body').value='جارٍ التحميل…'; $('#cmsg').value='';
+  try{
+    const f=await getFile(path);
+    curSha=f.sha; $('#body').value=f.content;
+    $('#editorCard').scrollIntoView({behavior:'smooth'});
+  }catch(e){ $('#body').value=''; msg('#editorMsg','err','تعذّر فتح الملف: '+e.message); }
+}
+$('#saveBtn').onclick=async()=>{
+  const path=$('#path').value.trim(); const content=$('#body').value; const note=$('#cmsg').value.trim();
+  if(!path){ msg('#editorMsg','err','اكتب مسار الصفحة أولًا.'); return; }
+  if(!tok()){ msg('#editorMsg','err','لا يوجد مفتاح نشر. أضفه من «الإعدادات».'); return; }
+  msg('#editorMsg','info','جارٍ الحفظ…');
+  try{
+    let sha=curSha;
+    if(!sha){ try{ sha=(await getFile(path)).sha; }catch(_){ sha=null; } }
+    await putFile(path, content, note||('تحديث '+path), sha);
+    msg('#editorMsg','ok','تم الحفظ والنشر. الصفحة تظهر بعد دقيقة تقريبًا.');
+  }catch(e){ msg('#editorMsg','err','فشل الحفظ: '+e.message); }
+};
+$('#archiveBtn').onclick=async()=>{
+  const path=$('#path').value.trim();
+  if(!path || !curSha){ msg('#editorMsg','err','افتح ملفًا موجودًا أولًا.'); return; }
+  if(!confirm('أرشفة '+path+'؟ يُنقل إلى مجلد _archive ويخرج من الموقع.')) return;
+  if(!tok()){ msg('#editorMsg','err','لا يوجد مفتاح نشر.'); return; }
+  try{
+    const f=await getFile(path);
+    await putFile('_archive/'+path, f.content, 'أرشفة: '+path, null);
+    await delFile(path, 'أرشفة: '+path, f.sha);
+    msg('#editorMsg','ok','تمت الأرشفة. الملف الآن في _archive/.');
+  }catch(e){ msg('#editorMsg','err','فشلت الأرشفة: '+e.message); }
+};
+$('#closeEditor').onclick=()=>$('#editorCard').classList.add('hide');
+$('#previewBtn').onclick=()=>{
+  const box=$('#previewBox'); box.classList.toggle('hide');
+  const raw=$('#body').value;
+  const text=raw.replace(/^---[\s\S]*?---/,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  box.textContent=text.slice(0,1500)+(text.length>1500?'…':'');
+};
+
+/* ---------- sermons ---------- */
+const toAr=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+$('#sBody').oninput=()=>{
+  const w=$('#sBody').value.trim().split(/\s+/).filter(Boolean).length;
+  $('#wordCount').textContent=toAr(w)+' كلمة';
+};
+$('#pubBtn').onclick=async()=>{
+  const title=$('#sTitle').value.trim(), slug=$('#sSlug').value.trim(), topic=$('#sTopic').value,
+        minutes=$('#sMinutes').value, summary=$('#sSummary').value.trim(), body=$('#sBody').value.trim();
+  if(!title||!slug||!summary||!body){ msg('#sermonMsg','err','العنوان والرابط والملخص والنص مطلوبة.'); return; }
+  if(!/^[a-z0-9-]+$/.test(slug)){ msg('#sermonMsg','err','الرابط بحروف إنجليزية صغيرة وأرقام وشرطات فقط.'); return; }
+  if(!tok()){ msg('#sermonMsg','err','لا يوجد مفتاح نشر. أضفه من «الإعدادات».'); return; }
+  const wc=body.split(/\s+/).filter(Boolean).length;
+  const fm=`---\nlayout: sermon\ntitle: "${title.replace(/"/g,'\\"')}"\ntopic: "${topic}"\nsummary: "${summary.replace(/"/g,'\\"')}"\nminutes: ${minutes||22}\n---\n`;
+  msg('#sermonMsg','info','جارٍ النشر…');
+  try{
+    await putFile(`_sermons/${slug}.md`, fm+body+'\n', 'خطبة جديدة: '+title, null);
+    msg('#sermonMsg','ok','نُشرت الخطبة: '+toAr(wc)+' كلمة. الرابط بعد دقيقة: /khutba-'+slug+'.html — لا تنسَ طلب الفهرسة في Search Console.');
+    $('#sTitle').value=''; $('#sSlug').value=''; $('#sSummary').value=''; $('#sBody').value=''; $('#wordCount').textContent='٠ كلمة';
+  }catch(e){ msg('#sermonMsg','err','فشل النشر: '+e.message); }
+};
+
+/* ---------- apps ---------- */
+const APPS=[
+  {name:'الخطيب', page:'khatib-app.html', apkPage:'khatib/dl.html', apk:/khatib-[\d.]+\.apk/},
+  {name:'الذكر والمنبر', page:'zikr-app.html', apkPage:'zikr/dl.html', apk:/zikr-wa-minbar-[\d.]+\.apk/},
+  {name:'رفيق الأزهري', page:'rafiq-alazhari.html', apkPage:'rafiq-alazhari.html', apk:/rafiq-alazhari-[\d.]+\.apk/}
+];
+async function loadApps(){
+  const box=$('#appsBox'); box.innerHTML='<div class="msg info">جارٍ التحميل…</div>';
+  let out='';
+  for(const a of APPS){
+    let ver='—', apk='—';
+    try{
+      const f=await getFile(a.page);
+      const v=f.content.match(/إصدار\s*([\d.]+)/); ver=v?v[1].replace(/\.+$/,''):'—';
+      const g=await getFile(a.apkPage);
+      const m=g.content.match(a.apk); apk=m?m[0]:'—';
+    }catch(e){}
+    out+=`<div class="card" style="background:#f9fbf9">
+      <h2 style="font-size:15px">${a.name} <span class="badge">${a.page}</span></h2>
+      <div class="kpi" style="margin-bottom:8px">
+        <div><b>${ver}</b><span>الإصدار الحالي</span></div>
+        <div><b style="font-size:14px;direction:ltr">${apk}</b><span>ملف التحميل</span></div>
+      </div>
+      <div class="row">
+        <input placeholder="رقم الإصدار الجديد" data-ver="${a.page}" style="flex:1;min-width:120px">
+        <input placeholder="اسم ملف APK الجديد" data-apk="${a.page}" dir="ltr" style="flex:1;min-width:160px">
+        <button class="act" data-save="${a.page}">حفظ</button>
+      </div>
+      <div class="msg" id="appmsg-${a.page.replace(/\W/g,'')}"></div>
+    </div>`;
+  }
+  box.innerHTML=out;
+  box.querySelectorAll('[data-save]').forEach(btn=>btn.onclick=async()=>{
+    const page=btn.dataset.save;
+    const v=box.querySelector(`[data-ver="${page}"]`).value.trim();
+    const nk=box.querySelector(`[data-apk="${page}"]`).value.trim();
+    const id='appmsg-'+page.replace(/\W/g,'');
+    if(!v&&!nk){ msg('#'+id,'err','اكتب رقم إصدار جديد أو اسم ملف جديد.'); return; }
+    if(!tok()){ msg('#'+id,'err','لا يوجد مفتاح نشر.'); return; }
+    msg('#'+id,'info','جارٍ الحفظ…');
+    try{
+      const a=APPS.find(x=>x.page===page);
+      const f=await getFile(page);
+      let c=f.content;
+      const oldVerM=c.match(/إصدار\s*([\d.]+)/); const oldVer=oldVerM?oldVerM[1].replace(/\.+$/,''):null;
+      if(v&&oldVer) c=c.replace(new RegExp('إصدار\\s*'+oldVer.replace(/\./g,'\\.'),'g'),'إصدار '+v);
+      if(v&&oldVer) await putFile(page,c,'إصدار تطبيق: '+a.name+' — '+v,f.sha);
+      if(nk){
+        const g=await getFile(a.apkPage);
+        const m=g.content.match(a.apk);
+        if(!m) throw new Error('لم أجد ملف APK الحالي في '+a.apkPage);
+        await putFile(a.apkPage, g.content.split(m[0]).join(nk), 'ملف تحميل جديد: '+a.name+' — '+nk, g.sha);
+      }
+      msg('#'+id,'ok','تم الحفظ.');
+      loadApps();
+    }catch(e){ msg('#'+id,'err','فشل: '+e.message); }
+  });
+}
+
+/* ---------- numbers ---------- */
+async function loadNumbers(){
+  msg('#numbersMsg','info','جارٍ القراءة…');
+  try{
+    const r=await fetch('/status.json?ts='+Date.now(), {cache:'no-store'});
+    const j=await r.json();
+    $('#kpis').innerHTML=`
+      <div><b>${toAr(j.pages||0)}</b><span>صفحة على الموقع</span></div>
+      <div><b>${toAr(j.sermons||0)}</b><span>خطبة</span></div>
+      <div><b>${toAr(j.sitemap_urls||0)}</b><span>رابط في الخريطة</span></div>
+      <div><b>${toAr(j.checked||0)}</b><span>رابط مفحوص</span></div>
+      <div><b style="color:${(j.broken||0)>0?'#b71c1c':'#1b6b52'}">${toAr(j.broken||0)}</b><span>رابط مكسور</span></div>
+      <div><b style="font-size:13px">${(j.generated_at||'').replace('T',' ').slice(0,16)}</b><span>آخر تحديث</span></div>`;
+    msg('#numbersMsg','ok','تم.');
+    setTimeout(()=>$('#numbersMsg').className='msg',1200);
+  }catch(e){ msg('#numbersMsg','err','تعذّر قراءة الأرقام: '+e.message); }
+}
+
+/* ---------- alerts ---------- */
+async function loadAlerts(){
+  msg('#alertsMsg','info','جارٍ الفحص…');
+  try{
+    const r=await fetch('/status.json?ts='+Date.now(), {cache:'no-store'});
+    const j=await r.json();
+    const rows=[];
+    rows.push({ok:(j.broken||0)===0, t:(j.broken||0)===0?'لا رابط مكسور في آخر فحص':'روابط مكسورة: '+toAr(j.broken)});
+    rows.push({ok:(j.sitemap_urls||0)>=(j.pages||0)-60, t:'الخريطة فيها '+toAr(j.sitemap_urls||0)+' رابط مقابل '+toAr(j.pages||0)+' صفحة'});
+    const age=j.generated_at? (Date.now()-new Date(j.generated_at).getTime())/3600000 : 999;
+    rows.push({ok:age<12, t:'آخر فحص للروابط قبل '+toAr(Math.round(age))+' ساعة'});
+    $('#alertsBox').innerHTML=rows.map(x=>`<div class="card" style="background:${x.ok?'#f2f9f4':'#fdf2f2'};border-color:${x.ok?'#b9dfc9':'#f3c2c2'}">
+      <b style="color:${x.ok?'#1b6b52':'#b71c1c'}">${x.ok?'✓':'!'}</b> ${x.t}</div>`).join('');
+    if(Array.isArray(j.broken_list)&&j.broken_list.length){
+      $('#alertsBox').innerHTML+='<div class="list">'+j.broken_list.map(u=>`<a href="${u}" target="_blank" rel="noopener" dir="ltr">${u}</a>`).join('')+'</div>';
+    }
+    msg('#alertsMsg','ok','تم الفحص.');
+    setTimeout(()=>$('#alertsMsg').className='msg',1200);
+  }catch(e){ msg('#alertsMsg','err','تعذّر الفحص: '+e.message); }
+}
+$('#loadNumbers').onclick=loadNumbers;
+$('#loadAlerts').onclick=loadAlerts;
+
+/* ---------- settings ---------- */
+$('#token').value=tok();
+$('#saveToken').onclick=()=>{
+  const v=$('#token').value.trim();
+  if(!v){ msg('#settingsMsg','err','المفتاح فارغ.'); return; }
+  localStorage.setItem(LS.token,v); msg('#settingsMsg','ok','حُفظ المفتاح في هذا المتصفح.');
+};
+$('#testToken').onclick=async()=>{
+  msg('#settingsMsg','info','جارٍ الاختبار…');
+  try{
+    const u=await gh('/user');
+    const r=await gh(`/repos/${OWNER}/${REPO}`);
+    msg('#settingsMsg','ok','المفتاح يعمل للحساب '+u.login+' وله صلاحية على '+r.full_name+'.');
+  }catch(e){ msg('#settingsMsg','err','المفتاح لا يعمل: '+e.message); }
+};
+$('#clearToken').onclick=()=>{ localStorage.removeItem(LS.token); $('#token').value=''; msg('#settingsMsg','ok','حُذف من هذا المتصفح.'); };
+
+/* ---------- init ---------- */
+let started=false;
+function init(){
+  if(started) return; started=true;
+  $('#token').value=tok();
+  loadTree(); loadNumbers(); loadAlerts(); loadApps();
+}
+gateInit();
+</script>
+</body>
+</html>
