@@ -1,0 +1,100 @@
+name: sermon-links
+on:
+  push:
+    paths:
+      - '_sermons/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sermon-links
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: |
+          set -e
+          git config user.name "links-bot"
+          git config user.email "links-bot@users.noreply.github.com"
+          if git log -1 --format=%s | grep -q '^Auto: sermon links'; then echo "skip: own commit"; exit 0; fi
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then echo "not main"; exit 0; fi
+          cat > /tmp/links.py <<'PY'
+          import glob, io, os, re, subprocess
+
+          def sh(*a):
+              return subprocess.run(a, capture_output=True, text=True).stdout.strip()
+
+          def fm(path):
+              t = io.open(path, encoding='utf-8').read()
+              m = re.search(r'^---\n(.*?)\n---\n', t, re.S)
+              d = {}
+              if m:
+                  for line in m.group(1).split('\n'):
+                      if ':' in line:
+                          k, v = line.split(':', 1)
+                          d[k.strip()] = v.strip().strip('"').strip("'")
+              return d
+
+          def ar_date(path):
+              s = sh('git', 'log', '--diff-filter=A', '--format=%cs', '--', path).splitlines()
+              return s[-1] if s else sh('git', 'log', '-1', '--format=%cs', '--', path)
+
+          MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+          DAYS = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+          AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+          def nice(iso):
+              try:
+                  y, m, d = [int(x) for x in iso.split('-')]
+              except Exception:
+                  return ''
+              import datetime
+              wd = DAYS[datetime.date(y, m, d).weekday()]
+              return '%s %s %s %s' % (wd, str(d).translate(AR), MONTHS[m-1], str(y).translate(AR))
+
+          files = sorted(glob.glob('_sermons/*.md'))
+          tahmil_p = 'tahmil-alkhutab.html'
+          arsif_p = 'arsif-alkhutab.html'
+          tahmil = io.open(tahmil_p, encoding='utf-8').read()
+          arsif = io.open(arsif_p, encoding='utf-8').read()
+          add_t = []
+          add_a = []
+          for f in files:
+              slug = os.path.basename(f)[:-3]
+              d = fm(f)
+              title = d.get('title', '').strip()
+              topic = d.get('topic', '').strip()
+              if not title:
+                  continue
+              href = 'khutba-%s.html' % slug
+              if href not in tahmil:
+                  add_t.append('<li data-t="%s"><a href="%s">%s</a></li>' % (title, href, title))
+              if href not in arsif:
+                  pdf = 'downloads/%s.pdf' % slug
+                  pdflink = ' <a href="%s" download>PDF</a>' % pdf if os.path.exists(pdf) else ''
+                  add_a.append('<li data-t="%s" data-topic="%s"><a href="%s">%s</a> <span class="n">%s · %s</span>%s</li>'
+                               % (title, topic, href, title, nice(ar_date(f)), topic, pdflink))
+          anchor = '<ul class="links">'
+          changed = []
+          if add_t:
+              i = tahmil.index(anchor) + len(anchor)
+              tahmil = tahmil[:i] + ''.join(add_t) + tahmil[i:]
+              io.open(tahmil_p, 'w', encoding='utf-8').write(tahmil)
+              changed.append('tahmil+%d' % len(add_t))
+          if add_a:
+              i = arsif.index(anchor) + len(anchor)
+              arsif = arsif[:i] + ''.join(add_a) + arsif[i:]
+              io.open(arsif_p, 'w', encoding='utf-8').write(arsif)
+              changed.append('arsif+%d' % len(add_a))
+          print('linked:', ', '.join(changed) if changed else 'nothing missing')
+          PY
+          python3 /tmp/links.py
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git add -A
+          git commit -m "Auto: sermon links"
+          git push
