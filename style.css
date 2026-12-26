@@ -254,3 +254,11 @@ main>h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;
 /* series navigation (prev / next) */
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:1.2rem 0}
 .pn a{text-decoration:none}
+
+/* Mobile thumb targets: links in index lists and the top nav reach ~40px on phones only */
+@media(max-width:600px){
+.links li{padding:3px 0}
+.links li>a{display:inline-block;padding:8px 2px;min-height:40px}
+.links li>a+a{min-height:32px;padding:4px 2px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+}
