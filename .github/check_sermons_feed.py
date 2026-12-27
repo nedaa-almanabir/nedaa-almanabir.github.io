@@ -24,7 +24,14 @@ for path in glob.glob('_sermons/*.md'):
     head = open(path, encoding='utf-8').read()[:800]
     if 'app: false' in head and name in ids:
         problems.append('%s is app: false but is in the feed' % name)
-    found = re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(path))
+    fm = re.match(r'---\n(.*?)\n---', open(path, encoding='utf-8').read(), re.S)
+    dfield = ''
+    if fm:
+        for line in fm.group(1).splitlines():
+            if line.strip().startswith('date:'):
+                dfield = line.split(':', 1)[1].strip().strip('"\'')
+    # the frontmatter date wins over the file name, exactly as build_sermons_json.py does
+    found = re.search(r'(\d{4}-\d{2}-\d{2})', dfield) or re.search(r'(\d{4}-\d{2}-\d{2})', os.path.basename(path))
     if found and found.group(1) > today and name in ids:
         problems.append('%s is dated in the future but is already in the feed' % name)
 js = open('zikr/sermons.js', encoding='utf-8').read()
