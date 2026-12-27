@@ -1,0 +1,302 @@
+# عناوين وأوصاف ميتا فريدة + ٣ روابط قريبة الموضوع لكل خطبة
+# يُقرأ في _layouts/default.html و _layouts/sermon.html — لا يغيّر نص الخطبة
+al3amal-alhur:
+  title: "العمل الحر: وقتك رأس مالك"
+  description: "خطبة عن العمل الحر والمقاولات: كيف يحاسب صاحب العمل نفسه على وقته، وأثر تضييع وقت الشغل في بركة الرزق، وحق من دفع أجره."
+  related:
+    - href: "khutba-aldaman-walkafala.html"
+      label: "الضمان والكفالة.. حين يقف الرجل مكان غيره"
+    - href: "khutba-alqard-alhasan.html"
+      label: "القرض الحسن.. حين تقرض الله"
+    - href: "khutba-itqan-alalam.html"
+      label: "إتقان العمل.. عبادة يحاسب عليها الصانع والعامل"
+alawwal-alakhir:
+  title: "الأول والآخر: حين تعرف أنك راجع"
+  description: "خطبة في اسمي الأول والآخر: أزلية الله وبقاؤه وفناء الخلق، وأثر ذلك في الزهد في الدنيا والاستعداد للرحيل، وترك طول الأمل."
+  related:
+    - href: "khutba-alhayy-alqayyum.html"
+      label: "الحي القيوم.. حين تعلم أنك قائم به لا بنفسك"
+    - href: "khutba-alghani-almughni.html"
+      label: "الغني المغني.. غنى القلب قبل غنى اليد"
+    - href: "khutba-tul-alamal.html"
+      label: "طول الأمل.. يفسد العمل ويقسو القلب"
+aldaman-walkafala:
+  title: "الضمان والكفالة: حين يقف الرجل مكان غيره"
+  description: "خطبة عن الضمان والكفالة: الفرق بين الضامن والكفيل والوكيل، ومتى يكون الضمان قربة ومتى يكون تهورا، وأدب الكفيل والمضمون، والصلح في الدين."
+  related:
+    - href: "khutba-alkafala.html"
+      label: "الكفالة.. حين تحمل دين غيرك"
+    - href: "khutba-alsharik.html"
+      label: "الشريك.. أمانة وحساب"
+    - href: "khutba-alqard-alhasan.html"
+      label: "القرض الحسن.. حين تقرض الله"
+alghira:
+  title: "الغيرة بين الزوجين: المحمود والمذموم"
+  description: "خطبة عن الغيرة في البيت: التفريق بين الغيرة على العرض والدين، والغيرة التي تفسد البيوت بالتجسس وسوء الظن، وكيف يعود الحوار بين الزوجين."
+  related:
+    - href: "khutba-alhiwar-fi-albayt.html"
+      label: "الحوار في البيت.. حين يسكت الكلام"
+    - href: "khutba-husn-almuashara.html"
+      label: "حسن المعاشرة بين الزوجين"
+    - href: "khutba-alkhilaf-amam-alabna.html"
+      label: "الخلاف أمام الأبناء.. حين يتعلمون ما لا نقصد"
+alghusl:
+  title: "الغسل: طهارة الجسد وطهارة القلب"
+  description: "خطبة عن الغسل من الجنابة: مشروعيته، وصفته عن النبي صلى الله عليه وسلم، وأثره في القلب، وأخطاء الناس فيه، وما يظنونه واجبا وليس بواجب."
+  related:
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-sujud-alsahw.html"
+      label: "سجود السهو.. حين ينسى القلب"
+    - href: "khutba-qada-alsiyam.html"
+      label: "قضاء الصيام.. دين الله لا يضيع"
+alhamid:
+  title: "الحميد: الحمد في السراء والضراء"
+  description: "خطبة في اسم الله الحميد: معنى الحمد، وحمد الله في الرخاء والشدة، وشكر الناس، وأثر الحمد في القلب وسعة الرزق."
+  related:
+    - href: "khutba-al-alim.html"
+      label: "العليم.. يعلم ما تخفي الصدور"
+    - href: "khutba-alwakil.html"
+      label: "الوكيل.. وكفى بالله وكيلا"
+    - href: "khutba-alghani-almughni.html"
+      label: "الغني المغني.. غنى القلب قبل غنى اليد"
+alhashr:
+  title: "الحشر: حين يقف الخلق صفا واحدا"
+  description: "خطبة عن الحشر: حقيقته وكيفيته، وأثره في ترك الظلم والتواضع، والاستعداد له بالقلب السليم والعمل الصالح."
+  related:
+    - href: "khutba-sahifat-alaamal.html"
+      label: "صحائف الأعمال.. حين يقرأ الكتاب"
+    - href: "khutba-aljinn-walshayateen.html"
+      label: "الجن والشياطين.. عالم الغيب الذي لا نراه"
+    - href: "khutba-tul-alamal.html"
+      label: "طول الأمل.. يفسد العمل ويقسو القلب"
+alitidhar:
+  title: "الاعتذار: كلمة تعيد القلوب"
+  description: "خطبة عن الاعتذار: أدبه وعبادته، وصوره الصادقة وصوره الكاذبة، وأثره في إصلاح القلوب وقطع الخصام، ومتى يكون الاعتذار واجبا."
+  related:
+    - href: "khutba-almazah.html"
+      label: "المزاح.. ما يضحك وما يجرح"
+    - href: "khutba-kalimat-alhaqq.html"
+      label: "كلمة الحق.. حين تخاف"
+    - href: "khutba-imatat-aladha.html"
+      label: "إماطة الأذى.. صدقة في الطريق"
+alkalam-an-almali:
+  title: "الكلام عن المال أمام الناس"
+  description: "خطبة عما يفعله ذكر المال في المجالس من شكوى وفخر وتطلع، وأدب المؤمن في حديثه عن ماله ومال غيره، وأثره في القلوب والرزق."
+  related:
+    - href: "khutba-naminah-nar-almajalis.html"
+      label: "النميمة نار المجالس"
+    - href: "khutba-almawaid.html"
+      label: "المواعيد.. عهد صغير يهدم الثقة"
+    - href: "khutba-altaswif.html"
+      label: "التسويف.. سارق الأعمار"
+alkhilaf-amam-alabna:
+  title: "الخلاف أمام الأبناء: ما يتعلمونه منا"
+  description: "خطبة عن خصام الزوجين أمام الأولاد: ما يتعلمه الولد من غير قصد، وحدود الكلام أمامه، وكيف يصلح الوالدان ما أفسداه."
+  related:
+    - href: "khutba-alhiwar-fi-albayt.html"
+      label: "الحوار في البيت.. حين يسكت الكلام"
+    - href: "khutba-aladl-baynalawlad.html"
+      label: "العدل بين الأولاد.. أساس البيت المتوازن"
+    - href: "khutba-alghira.html"
+      label: "الغيرة بين الزوجين.. بين المحمود والمذموم"
+alruh:
+  title: "الروح: سر من أمر الله"
+  description: "خطبة عن الروح: أنها سر من أمر الله لا يدرك كنهه، وتربية الروح بالعبادة والذكر، والكف عن الخوض فيما لا يعلمه البشر."
+  related:
+    - href: "khutba-aliman-bilghayb.html"
+      label: "الإيمان بالغيب.. أساس العبودية"
+    - href: "khutba-alhashr.html"
+      label: "الحشر.. حين يقف الخلق صفًا واحدًا"
+    - href: "khutba-tawba.html"
+      label: "التوبة باب مفتوح"
+alsadaka-alqadima:
+  title: "الصداقة القديمة: حق الصحبة الطويلة"
+  description: "خطبة عن حق الصديق القديم: وفاء الصحبة الطويلة، وأثرها في الشدائد، وتقصير الناس فيمن عرفوه زمنا، وكيف تعود الصلة."
+  related:
+    - href: "khutba-ikhtiyar-assadiq.html"
+      label: "اختيار الصديق"
+    - href: "khutba-alukhuwa-fillah.html"
+      label: "الأخوة في الله.. رابطة أقوى من النسب"
+    - href: "khutba-husn-alkhuluq.html"
+      label: "حسن الخلق"
+aludhiya-altakaful:
+  title: "الأضحية والتكافل: من يصل إليه اللحم؟"
+  description: "خطبة عن الأضحية كشعيرة اجتماعية: من يصل إليه اللحم فعلا، وأدب التوزيع، والفرق بين من يذبح عن نفسه وعن غيره، وأثرها في القرى والبيوت."
+  related:
+    - href: "khutba-aludhiya-ahkamuha-wa-akhtauha.html"
+      label: "الأضحية.. أحكامها وأخطاؤها"
+    - href: "khutba-alzakah-haqq-alfaqir-filmal.html"
+      label: "الزكاة.. حق الفقير في المال"
+    - href: "khutba-attakaful-rif.html"
+      label: "التكافل والزكاة.. حق الزرع والثمر والأنعام (نسخة الريف)"
+alwakil:
+  title: "الوكيل: وكفى بالله وكيلا"
+  description: "خطبة في اسم الله الوكيل: معنى الوكالة والكفاية، والفرق بين الوكيل والكافي والولي، ووكالة الله لنبيه وأوليائه، وأثرها في التوكل."
+  related:
+    - href: "khutba-alhamid.html"
+      label: "الحميد.. الحمد في السراء والضراء"
+    - href: "khutba-alghani-almughni.html"
+      label: "الغني المغني.. غنى القلب قبل غنى اليد"
+    - href: "khutba-alqawiy-almateen.html"
+      label: "القوي المتين.. قوة تطلب من الله لا من العضلات"
+alziraa:
+  title: "الزراعة: عمل وعبادة"
+  description: "خطبة عن الزرع والغرس: فضلهما في السنة، وحقوق الفقير والجار والعامل في الأرض، وأثر الزراعة في الرزق والنفس."
+  related:
+    - href: "khutba-alqard-alhasan.html"
+      label: "القرض الحسن.. حين تقرض الله"
+    - href: "khutba-mal-alyatim.html"
+      label: "مال اليتيم.. نار في البطن"
+    - href: "khutba-alsharik.html"
+      label: "الشريك.. أمانة وحساب"
+asmaa-allah-fil-ibada:
+  title: "أسماء الله في العبادة: حين تدعو به"
+  description: "خطبة عن أسماء الله وصفاته أصلا للعبادة: كيف يدخل العبد إلى الله من باب اسمه، وكيف تربي الأسماء قلبه في الخوف والرجاء والتوكل."
+  related:
+    - href: "khutba-alawwal-alakhir.html"
+      label: "الأول والآخر.. حين تعرف أنك إلى الله راجع"
+    - href: "khutba-al-fattah.html"
+      label: "الفتاح.. حين تغلق الأبواب"
+    - href: "khutba-alhayy-alqayyum.html"
+      label: "الحي القيوم.. حين تعلم أنك قائم به لا بنفسك"
+awqaf-2027-01-01-amal-jadid:
+  title: "عام جديد وآمال جديدة في رحاب الإسراء"
+  description: "خطبة جمعة ١ يناير ٢٠٢٧ في ذكرى الإسراء والمعراج على عتبة عام جديد: كيف يولد الأمل بعد الشدة، ومقام العبودية، والصلاة التي هي معراج كل يوم."
+  related:
+    - href: "khutba-occasion-isra.html"
+      label: "خطبة الإسراء والمعراج ومكانة الصلاة"
+    - href: "khutba-ashhur-hurum-rajab.html"
+      label: "خطبة الجمعة عن شهر رجب: حرمة الشهر والاستعداد لرمضان"
+    - href: "khutba-istiqbal-ramadan-barnamaj.html"
+      label: "استقبال رمضان.. برنامج عملي لا شعارات"
+maqasid-alsalat:
+  title: "مقاصد الصلاة: لماذا نقف بين يدي الله"
+  description: "خطبة عن مقاصد الصلاة وأسرارها: لماذا فرضها الله، وكيف تنهى عن الفحشاء والمنكر، وكيف تربي القلب على الصدق والطاعة والانضباط."
+  related:
+    - href: "khutba-adhkar-alhayat.html"
+      label: "أذكار النوم والسفر والطعام.. ذكر في كل حال"
+    - href: "khutba-sujud-alsahw.html"
+      label: "سجود السهو.. حين ينسى القلب"
+    - href: "khutba-alsalat-ala-alnnabi.html"
+      label: "الصلاة على النبي.. مودة تتجدد كل يوم"
+qada-alsiyam:
+  title: "قضاء الصيام: دين الله لا يضيع"
+  description: "خطبة عن قضاء ما فات من الصيام وكفارة التفريط: رحمة الله في الرخص، وخطر التسويف، وكيف يبرئ العبد ذمته قبل أن يدركه رمضان."
+  related:
+    - href: "khutba-siyam-alsunnah.html"
+      label: "صيام التطوع.. أبواب أجر لا تُغلق"
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-altaswif.html"
+      label: "التسويف.. سارق الأعمار"
+siyam-alsunnah:
+  title: "صيام التطوع: أبواب أجر لا تُغلق"
+  description: "خطبة عن صيام التطوع بعد رمضان: أبوابه وفضله، وكيف يعتاده العبد، وأثره في تربية النفس وكسر سلطان الشهوة."
+  related:
+    - href: "khutba-qada-alsiyam.html"
+      label: "قضاء الصيام.. دين الله لا يضيع"
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-alistighfar-miftah-alfaraj.html"
+      label: "الاستغفار.. مفتاح الفرج"
+sujud-alsahw:
+  title: "سجود السهو: حين ينسى القلب"
+  description: "خطبة عن سجود السهو: كيف جبر الله النقص في الصلاة، وأحكامه اليسيرة، وأثره في تعليم العبد التواضع واليقظة."
+  related:
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-alghusl.html"
+      label: "الغسل.. طهارة القلب قبل الجسد"
+    - href: "khutba-qada-alsiyam.html"
+      label: "قضاء الصيام.. دين الله لا يضيع"
+adab-altaam:
+  title: "آداب الطعام: نعمة تُشكر"
+  description: "خطبة عن آداب الطعام: التسمية والحمد، والأكل باليمين ومما يلي، وترك عيب الطعام، وحق الفقير في المائدة، وإكرام الضيف."
+  related:
+    - href: "khutba-adab-almasjid.html"
+      label: "آداب المسجد"
+    - href: "khutba-adab-almajlis.html"
+      label: "آداب المجلس.. أمانة الصحبة وحرمة الخصوصية"
+    - href: "khutba-alzakah-haqq-alfaqir-filmal.html"
+      label: "الزكاة.. حق الفقير في المال"
+adhkar-alhayat:
+  title: "أذكار النوم والسفر والطعام"
+  description: "خطبة عن أذكار الحياة اليومية: أذكار النوم والاستيقاظ والسفر والطعام، وأثرها في مراقبة القلب وبركة اليوم وسكينة النفس."
+  related:
+    - href: "khutba-aladhkar-sabah.html"
+      label: "أذكار الصباح والمساء.. حصن العبد في يومه"
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-alsalat-ala-alnnabi.html"
+      label: "الصلاة على النبي.. مودة تتجدد كل يوم"
+akhlaq-alnabi-fi-baytihi:
+  title: "أخلاق النبي في بيته: رحمة في الدار"
+  description: "خطبة عن أخلاق النبي صلى الله عليه وسلم في بيته: رحمته بأهله، وخدمته لهم، ورفقه بالأولاد والخدم، وربط ذلك ببيوتنا اليوم."
+  related:
+    - href: "khutba-husn-almuashara.html"
+      label: "حسن المعاشرة بين الزوجين"
+    - href: "khutba-alhiwar-fi-albayt.html"
+      label: "الحوار في البيت.. حين يسكت الكلام"
+    - href: "khutba-wafat-alnnabi-dars-alfaqd.html"
+      label: "وفاة النبي صلى الله عليه وسلم.. درس الفقد والثبات"
+al-alim:
+  title: "العليم: يعلم ما تخفي الصدور"
+  description: "خطبة في اسم الله العليم: إحاطة علمه بالسر والعلن، وأثر ذلك في مراقبة القلب والخلوة والأمانة، وترك الرياء."
+  related:
+    - href: "khutba-alhamid.html"
+      label: "الحميد.. الحمد في السراء والضراء"
+    - href: "khutba-al-samad.html"
+      label: "الصمد.. كل الخلق إليه فقراء"
+    - href: "khutba-almalik-almalik.html"
+      label: "الملك المالك.. من بيده ملكوت كل شيء"
+al-fattah:
+  title: "الفتاح: حين تغلق الأبواب"
+  description: "خطبة في اسم الله الفتاح: انغلاق الأسباب وانفتاح باب الله، ومفاتيح الفرج في الطاعة والاستغفار، والتحذير من طرق أبواب غير الله."
+  related:
+    - href: "khutba-alwakil.html"
+      label: "الوكيل.. وكفى بالله وكيلا"
+    - href: "khutba-asmaa-allah-fil-ibada.html"
+      label: "أسماء الله في العبادة.. حين تدعو به"
+    - href: "khutba-alhayy-alqayyum.html"
+      label: "الحي القيوم.. حين تعلم أنك قائم به لا بنفسك"
+al-samad:
+  title: "الصمد: كل الخلق إليه فقراء"
+  description: "خطبة في اسم الله الصمد: افتقار الخلق إليه، وسقوط التعلق بالمخلوقين، وتوحيد القلب في الحاجات، وأثر ذلك في الدعاء."
+  related:
+    - href: "khutba-alghani-almughni.html"
+      label: "الغني المغني.. غنى القلب قبل غنى اليد"
+    - href: "khutba-alhayy-alqayyum.html"
+      label: "الحي القيوم.. حين تعلم أنك قائم به لا بنفسك"
+    - href: "khutba-al-alim.html"
+      label: "العليم.. يعلم ما تخفي الصدور"
+aladhkar-sabah:
+  title: "أذكار الصباح والمساء: حصن اليوم"
+  description: "خطبة عن أذكار الصباح والمساء: لماذا اختار الله طرفي النهار للذكر، وما يفعله الذكر في القلب، وكيف يجعله العبد عادة لا موسمًا."
+  related:
+    - href: "khutba-adhkar-alhayat.html"
+      label: "أذكار النوم والسفر والطعام.. ذكر في كل حال"
+    - href: "khutba-maqasid-alsalat.html"
+      label: "مقاصد الصلاة.. لماذا نقف بين يدي الله"
+    - href: "khutba-alduaa-takhkhur.html"
+      label: "الدعاء.. لماذا تأخر الجواب"
+himayat-alnafs:
+  title: "حماية النفس: فريضة ومسؤولية"
+  description: "خطبة عن حماية النفس البشرية: النفس أمانة عند صاحبها، وحرمة الدم، وحق الجسد والصحة، والتحذير من اليأس ومن الكلمة التي تكسر."
+  related:
+    - href: "khutba-alghira.html"
+      label: "الغيرة بين الزوجين.. بين المحمود والمذموم"
+    - href: "khutba-alghira.html"
+      label: "الغيرة بين الزوجين.. بين المحمود والمذموم"
+    - href: "khutba-alkalam-an-almali.html"
+      label: "الحديث عن المال أمام الناس"
+awqaf-2026-12-11-alihmal-wattahawwur:
+  title: "الإهمال والتهور: استهانة بالإنسان"
+  description: "خطبة على موضوع وزارة الأوقاف لجمعة ١١ ديسمبر ٢٠٢٦: خطورة الإهمال والتهور في قيادة المركبات، وفضل شهر رجب، وأثر التفريط في الأنفس."
+  related:
+    - href: "khutba-awqaf-2026-12-04-adab-attariq.html"
+      label: "آداب الطريق والمسؤولية الشرعية عن السلوكيات المرورية الخاطئة"
+    - href: "khutba-rajab-2026-12-11.html"
+      label: "رجب.. فضل الشهر وحسن الاستقبال (١١ ديسمبر ٢٠٢٦)"
+    - href: "khutba-intabih-anta-fi-shahr-rajab.html"
+      label: "انتبه أنت في شهر رجب"
