@@ -13,6 +13,7 @@
 {% if ttl.size > 60 %}{% assign t2 = ttl | remove: brand %}{% if t2.size < ttl.size %}{% assign ttl = t2 %}{% endif %}{% endif %}
 {% if ttl.size > 60 %}{% assign ws = ttl | split: " " %}{% assign acc = "" %}{% for w in ws %}{% assign cand = acc | append: " " | append: w %}{% if cand.size > 60 %}{% break %}{% endif %}{% assign acc = cand %}{% endfor %}{% assign ttl = acc | strip %}{% endif %}
 {% if d.size > 160 %}{% assign ws = d | split: " " %}{% assign acc = "" %}{% for w in ws %}{% assign cand = acc | append: " " | append: w %}{% if cand.size > 157 %}{% break %}{% endif %}{% assign acc = cand %}{% endfor %}{% assign d = acc | strip | append: "…" %}{% endif %}
+{% assign mmeta = site.data.sermon_meta[page.slug] %}{% if mmeta %}{% if mmeta.title %}{% assign ttl = mmeta.title | append: brand %}{% endif %}{% if mmeta.description %}{% assign d = mmeta.description %}{% endif %}{% endif %}
 <title>{{ ttl }}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
 {% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
