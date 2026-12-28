@@ -45,8 +45,12 @@
   <url><loc>https://nedaa-almanabir.com/book-khutab-alsadiq.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/book-nahhas.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/book-nasiha.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/book-nubata.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/books.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/bukhari.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/contact.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/content-policy.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/dalil-albahith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/dars-akhta-alminbar.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/dars-aljumhur-alsaab.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/dars-alkhutba-inda-alnawazil.html</loc><lastmod>2026-12-12</lastmod></url>
@@ -66,6 +70,7 @@
   <url><loc>https://nedaa-almanabir.com/dars-sinaat-alkhutba.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/dars-tahqiq-almusadir.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/dawrat-alkhatib.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/dirasat-sabiqa.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/diwan-alminbar.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/duas-nabawiya-lilkhateeb.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/e3tirad-athna-alkhutba.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -78,21 +83,44 @@
   <url><loc>https://nedaa-almanabir.com/fath-misr.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fath-quds.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fath-yarmouk.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fihris-ayat-ahadith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-atima.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-ayman.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fiqh-exam.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-hajj.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-jinayat.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-mawarith.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-muamalat.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fiqh-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-salah.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-siyam.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-taharah.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-usra.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh-zakah.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/fiqh.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh2-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh2-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3h-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3h-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3m-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3m-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3s-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/fqh3s-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/frq2-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/frq2-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith-alyawm.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith-books.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/hadith-sayyid-alistighfar.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith-search.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hadith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/halaat-aljumhur.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/hasibat-waqt-alkhutba.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hds2-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hds2-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hds3-exam.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/hds3-mudarrib.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/i3dad-alkhutba.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/iftitah-alkhutba.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/ihsaat-alkhutab.html</loc><lastmod>2026-12-18</lastmod></url>
@@ -100,6 +128,7 @@
   <url><loc>https://nedaa-almanabir.com/ikhtabir-maelumatak.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/imkaniyat-alwusul.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/imsakiya.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/imtihanat-azhar.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/intiqalat-alkhutba.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/jahhiz-khutbatak.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/kalimat-azaa.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -122,9 +151,12 @@
   <url><loc>https://nedaa-almanabir.com/khutab-alsadiq.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/khutbat-aljumua-alqadima.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/khutbati.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/khutwat-alrissala.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/madha-law-akhta-alkhateeb.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/maharat-albahith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/manhaj-almawqi.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/maqati-mukhtara.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://nedaa-almanabir.com/masadir-albahith.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/masna-alkhutba.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/matn-abushuja.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://nedaa-almanabir.com/matn-risala.html</loc><lastmod>2026-12-24</lastmod></url>
