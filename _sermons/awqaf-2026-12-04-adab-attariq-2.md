@@ -1,6 +1,4 @@
 ---
-noindex: true
-sitemap: false
 layout: sermon
 title: "خطبة الجمعة: آداب الطريق (رواية ثانية) - حق الطريق وأمانة القيادة"
 topic: "الأخلاق"
