@@ -209,7 +209,9 @@ jobs:
               f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
               f.write('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
               for k in ('khutab', 'pages', 'series'):
-                  f.write('<sitemap><loc>%ssitemap-%s.xml</loc></sitemap>\n' % (base, k))
+                  _ds = re.findall(r'<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>', '\n'.join(groups.get(k, [])))
+                  _lm = ('<lastmod>%s</lastmod>' % max(_ds)) if _ds else ''
+                  f.write('<sitemap><loc>%ssitemap-%s.xml</loc>%s</sitemap>\n' % (base, k, _lm))
               f.write('</sitemapindex>\n')
           sys.stderr.write('URLS=%d ADDED=%d REFRESHED=%d %s\n' % (len(kept), added, refreshed, counts))
           if len(kept) < 250:
