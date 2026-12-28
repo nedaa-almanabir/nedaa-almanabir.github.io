@@ -1,0 +1,58 @@
+---
+layout: default
+title: "خطبة للأطفال في ٣ دقائق: حوّل موضوع الجمعة إلى حكاية بسيطة"
+description: "أداة للأب والمعلم والخطيب: اكتب موضوع خطبة الجمعة واختر عمر الطفل، فتحصل على هيكل حكاية بسيطة في ثلاث دقائق بأسئلة ونشاط عملي، دون نصوص منسوبة بغير توثيق."
+permalink: /khutba-lilatfal.html
+---
+<h2>خطبة للأطفال في ٣ دقائق</h2>
+<p>موضوع الجمعة واحد، لكن لغة الطفل غير لغة المنبر. اكتب الموضوع واختر العمر، وستحصل على هيكل حكاية قصيرة: سؤال يفتح الانتباه، موقف من حياة الطفل، معنى واحد فقط، ونشاط يفعله هذا الأسبوع. الأداة تعطيك الهيكل والأسئلة، وأنت تملأ المعنى من الخطبة الأصلية؛ لا تنسب للطفل حديثًا أو قصة لم تتحقق منها، وخذ القصص الموثقة من <a href="qisas-hasab-almawdo.html">قصص حسب الموضوع</a>.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-box label{display:block;font-weight:bold;margin:10px 0 4px}
+.nd-box input,.nd-box select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit}
+.nd-btns button.alt{background:#fff;color:#1b6b52}
+.nd-step{background:#f4f8f6;border-right:3px solid #1b6b52;border-radius:8px;padding:10px 12px;margin:10px 0}
+.nd-step strong{color:#1b6b52}
+</style>
+
+<div class="nd-box">
+<label for="atTopic">موضوع خطبة الجمعة</label>
+<input id="atTopic" type="text" placeholder="مثال: الصدق، بر الوالدين، الأمانة">
+<label for="atAge">عمر الطفل</label>
+<select id="atAge">
+<option value="small">من ٤ إلى ٧ سنوات</option>
+<option value="mid" selected>من ٨ إلى ١١ سنة</option>
+<option value="big">من ١٢ إلى ١٥ سنة</option>
+</select>
+<div class="nd-btns">
+<button type="button" id="atGo">اصنع الحكاية</button>
+<button type="button" class="alt" id="atCopy">انسخ النص</button>
+<button type="button" class="alt" onclick="window.print()">اطبع</button>
+</div>
+<div id="atOut"></div>
+</div>
+
+<p>اقرأ أيضًا: <a href="atfal-fi-almasjid.html">الخطيب والأطفال في المسجد</a> · <a href="khatba-fi-daqiqa.html">الخطبة في دقيقة</a> · <a href="as2ila-baad-alkhutba.html">أسئلة ما بعد الخطبة</a></p>
+
+<script>
+var AT={
+small:{open:'ابدأ بسؤال يلمسه: «حصل معاك قبل كده إنك...؟» واتركه يجيب بكلماته.',story:'احكِ موقفًا واحدًا قصيرًا من يومه: في البيت أو اللعب أو المدرسة، بشخصيتين فقط ونهاية واضحة.',meaning:'معنى واحد بجملة قصيرة يرددها معك بصوت عالٍ مرتين.',act:'نشاط اليوم: فعل صغير واحد يفعله قبل النوم ويرسمه أو يحكيه لك.',ask:'اسأله في النهاية: «هتعمل إيه بكره؟» واجعله يختار بنفسه.'},
+mid:{open:'ابدأ بموقف محيّر: «لو صاحبك طلب منك... هتعمل إيه؟» ودعه يفكر قبل أن تجيب.',story:'احكِ قصة قصيرة فيها اختيار صعب ونتيجة، وتوقف قبل النهاية واسأله: «تتوقع حصل إيه؟».',meaning:'اربط المعنى بحياته: المدرسة، الأصحاب، والهاتف، بمثالين لا أكثر.',act:'تحدي الأسبوع: مهمة واحدة محددة يتابعها بنفسه ويخبرك بنتيجتها يوم الجمعة القادمة.',ask:'اختم بسؤالين: «إيه أصعب حاجة في الموضوع ده؟» و«مين يقدر يساعدك؟».'},
+big:{open:'ابدأ بسؤال حقيقي من عالمه: السوشيال ميديا، الأصحاب، أو ضغط الدراسة، دون وعظ مباشر.',story:'اعرض موقفًا واقعيًا فيه صراع بين ما يريده وما يعرف أنه صواب، وناقش البدائل معه.',meaning:'قدّم المعنى كقرار شخصي لا كأمر، وبيّن ثمرته في حياته هو لا في كلام الكبار.',act:'اتفاق أسبوعي: خطوة واحدة يختارها بنفسه وتراجعانها معًا دون محاسبة قاسية.',ask:'اختم بسؤاله: «إيه اللي مقنعك وإيه اللي مش مقنعك؟» واسمع للآخر.'}
+};
+var atPlain='';
+document.getElementById('atGo').addEventListener('click',function(){
+  var topic=document.getElementById('atTopic').value.trim()||'موضوع الجمعة';
+  var a=AT[document.getElementById('atAge').value];
+  var steps=[['١ — سؤال الافتتاح (٣٠ ثانية)',a.open],['٢ — الحكاية (دقيقة)',a.story+' اجعل بطل الموقف يواجه معنى «'+topic+'» في اختيار واضح.'],['٣ — المعنى الواحد (٣٠ ثانية)','قل له بجملة واحدة ما تعنيه «'+topic+'» في حياته، مستعينًا بخطبة الجمعة الأصلية. '+a.meaning],['٤ — النشاط العملي',a.act],['٥ — سؤال الختام',a.ask]];
+  document.getElementById('atOut').innerHTML='<h3>حكاية «'+topic+'» في ٣ دقائق</h3>'+steps.map(function(s){return '<div class="nd-step"><strong>'+s[0]+'</strong><br>'+s[1]+'</div>';}).join('');
+  atPlain='حكاية «'+topic+'» في ٣ دقائق\n'+steps.map(function(s){return s[0]+'\n'+s[1];}).join('\n\n');
+});
+document.getElementById('atCopy').addEventListener('click',function(){
+  if(!atPlain){alert('اصنع الحكاية أولًا');return;}
+  navigator.clipboard.writeText(atPlain).then(function(){alert('تم النسخ');});
+});
+</script>

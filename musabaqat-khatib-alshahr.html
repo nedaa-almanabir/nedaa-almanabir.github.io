@@ -1,0 +1,83 @@
+---
+layout: default
+title: "مسابقة خطيب الشهر: أرسل خطبتك لتُنشر باسمك"
+description: "مسابقة شهرية للخطباء في نداء المنابر: أرسل خطبة أصلية من إعدادك، وتُنشر الخطبة المختارة باسم صاحبها بعد المراجعة والتوثيق. تعرف على الشروط ومعايير الاختيار وطريقة الإرسال."
+permalink: /musabaqat-khatib-alshahr.html
+---
+<h2>مسابقة خطيب الشهر</h2>
+<p>في كل بلد خطيب يكتب خطبة تستحق أن تصل إلى غيره. أرسل خطبة أصلية من إعدادك، وكل شهر نختار خطبة واحدة ننشرها في المكتبة باسم صاحبها، بعد مراجعتها وتوثيق شواهدها. لا جوائز مالية ولا وعود؛ الجائزة هي النشر باسمك ووصول خطبتك إلى خطباء ومصلين لا تعرفهم.</p>
+
+<h3>شروط المشاركة</h3>
+<ul>
+<li>الخطبة من إعدادك أنت، ولم تُنشر من قبل في موقع آخر باسمك أو بغير اسمك.</li>
+<li>مدة الإلقاء بين ١٥ و٢٥ دقيقة تقريبًا.</li>
+<li>كل آية بذكر السورة، وكل حديث بذكر مصدره؛ الخطبة ذات الشواهد غير الموثقة لا تُختار.</li>
+<li>موضوع يمس حياة الناس، بعناصر واضحة وتطبيق عملي وخاتمة ودعاء.</li>
+<li>بإرسالك الخطبة توافق على نشرها باسمك في الموقع إن اختيرت، مع حقنا في تحرير لغوي بسيط لا يغير المعنى.</li>
+</ul>
+
+<h3>معايير الاختيار</h3>
+<ul>
+<li>وضوح الفكرة المركزية ووحدة الموضوع.</li>
+<li>توثيق الشواهد وسلامتها.</li>
+<li>قرب الأمثلة والتطبيقات من حياة المصلين.</li>
+<li>حسن البناء: مقدمة، عناصر مرتبة، خاتمة تجمع ولا تكرر.</li>
+</ul>
+<p>قبل الإرسال مرّر خطبتك على <a href="miqyas-quwwat-alkhutba.html">مقياس قوة الخطبة</a> و<a href="radar-alkhutba.html">رادار التكرار</a>.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-box label{display:block;font-weight:bold;margin:10px 0 4px}
+.nd-box input,.nd-box textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns a,.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit;text-decoration:none}
+.nd-btns button.alt{background:#fff;color:#1b6b52}
+</style>
+
+<div class="nd-box">
+<h3>أرسل خطبتك</h3>
+<p>الإرسال بالبريد الإلكتروني؛ املأ البيانات وسيُجهَّز لك بريد جاهز. إن كان نص الخطبة طويلًا، الصقه في البريد نفسه بعد فتحه.</p>
+<label for="msName">اسمك كما تحب أن يُنشر</label>
+<input id="msName" type="text" placeholder="الاسم">
+<label for="msCity">البلد أو المحافظة (اختياري)</label>
+<input id="msCity" type="text" placeholder="مثال: المنصورة، الدقهلية">
+<label for="msTitle">عنوان الخطبة</label>
+<input id="msTitle" type="text" placeholder="عنوان الخطبة">
+<label for="msTopic">موضوعها في سطر</label>
+<input id="msTopic" type="text" placeholder="مثال: أمانة التاجر في زمن الغلاء">
+<label for="msText">نص الخطبة أو بدايتها</label>
+<textarea id="msText" rows="8" placeholder="الصق نص الخطبة هنا، أو بدايتها ثم أكمل في البريد..."></textarea>
+<div class="nd-btns">
+<a id="msSend" href="#">جهّز بريد الإرسال</a>
+<button type="button" class="alt" id="msCopy">انسخ بيانات المشاركة</button>
+</div>
+</div>
+
+<p>تابع أيضًا <a href="mujtama-alkhutaba.html">مجتمع الخطباء</a> و<a href="taswit-mawdu-aljumua.html">تصويت موضوع الجمعة القادمة</a>.</p>
+
+<script>
+function msData(){
+  var name=document.getElementById('msName').value.trim();
+  var city=document.getElementById('msCity').value.trim();
+  var title=document.getElementById('msTitle').value.trim();
+  var topic=document.getElementById('msTopic').value.trim();
+  var text=document.getElementById('msText').value.trim();
+  var body='مشاركة في مسابقة خطيب الشهر\nالاسم: '+name+(city?'\nالبلد: '+city:'')+'\nعنوان الخطبة: '+title+'\nالموضوع: '+topic+'\n\nنص الخطبة:\n'+text+'\n\nأقر أن الخطبة من إعدادي، وأوافق على نشرها باسمي إن اختيرت بعد المراجعة.';
+  return {name:name,title:title,body:body};
+}
+function msUpdate(){
+  var d=msData();
+  document.getElementById('msSend').href='mailto:tamrnbwy33@gmail.com?subject='+encodeURIComponent('مسابقة خطيب الشهر: '+(d.title||'خطبة مشاركة'))+'&body='+encodeURIComponent(d.body);
+}
+['msName','msCity','msTitle','msTopic','msText'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',msUpdate);
+});
+document.getElementById('msSend').addEventListener('click',function(e){
+  var d=msData();
+  if(!d.name||!d.title){e.preventDefault();alert('اكتب اسمك وعنوان الخطبة أولًا');}
+});
+document.getElementById('msCopy').addEventListener('click',function(){
+  navigator.clipboard.writeText(msData().body).then(function(){alert('تم النسخ');});
+});
+msUpdate();
+</script>

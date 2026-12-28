@@ -1,0 +1,58 @@
+---
+layout: default
+title: "ملخص الخطبة لضعاف السمع: نقاط كبيرة واضحة للطباعة والعرض"
+description: "خدمة للمسجد والخطيب: حوّل نقاط خطبة الجمعة إلى ملخص بخط كبير وتباين واضح يطبع أو يعرض على شاشة، ليصل المعنى إلى ضعاف السمع وكبار السن ومن فاتته الخطبة."
+permalink: /mulakhas-daeef-alsam.html
+---
+<h2>ملخص الخطبة لضعاف السمع</h2>
+<p>في كل مسجد من لا يصله صوت الخطيب كاملًا. اكتب عنوان الخطبة ونقاطها الأساسية، وستحصل على ملخص بخط كبير وتباين واضح: يطبع ويوزع عند الباب، أو يعرض على شاشة المسجد، أو يرسل صورة في مجموعة الحي. خذ النقاط من <a href="khatba-fi-daqiqa.html">الخطبة في دقيقة</a>، وعلّق بجانبه <a href="qr-almasjid.html">رمز QR المسجد</a> ليفتح المصلون النص الكامل.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-box label{display:block;font-weight:bold;margin:10px 0 4px}
+.nd-box input,.nd-box textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+.nd-box textarea{min-height:130px}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit}
+.nd-btns button.alt{background:#fff;color:#1b6b52}
+#dsSheet{background:#fff;color:#000;border:3px solid #000;border-radius:12px;padding:28px 24px;margin:16px 0;line-height:1.9}
+#dsSheet h3{font-size:2em;margin:0 0 14px;text-align:center}
+#dsSheet li{font-size:1.55em;margin:14px 0;font-weight:bold}
+#dsSheet .ds-foot{text-align:center;font-size:1.1em;margin-top:18px}
+@media print{body *{visibility:hidden}#dsSheet,#dsSheet *{visibility:visible}#dsSheet{position:absolute;inset:0;border:none}}
+</style>
+
+<div class="nd-box">
+<label for="dsTitle">عنوان الخطبة</label>
+<input id="dsTitle" type="text" placeholder="مثال: الصدق منجاة">
+<label for="dsPoints">النقاط الأساسية (كل نقطة في سطر، من ٣ إلى ٦ نقاط قصيرة)</label>
+<textarea id="dsPoints" placeholder="النقطة الأولى...&#10;النقطة الثانية...&#10;النقطة الثالثة..."></textarea>
+<label for="dsAction">خطوة عملية لهذا الأسبوع (اختياري)</label>
+<input id="dsAction" type="text" placeholder="مثال: رد حقًا أو اعتذر لمن أخطأت في حقه">
+<div class="nd-btns">
+<button type="button" id="dsGo">اصنع الملخص</button>
+<button type="button" class="alt" onclick="window.print()">اطبع الملخص</button>
+</div>
+</div>
+
+<div id="dsSheet" aria-live="polite">
+<h3 id="dsSheetTitle">ملخص خطبة الجمعة</h3>
+<ol id="dsSheetList"></ol>
+<p class="ds-foot" id="dsSheetAction"></p>
+<p class="ds-foot">نداء المنابر — nedaa-almanabir.com</p>
+</div>
+
+<p>خدمات وصول أخرى في الموقع: <a href="imkaniyat-alwusul.html">إمكانية الوصول: كيف تقرأ الموقع بسهولة</a> · <a href="khutba-cards.html">بطاقات الخطب للطبع</a></p>
+
+<script>
+function dsEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+document.getElementById('dsGo').addEventListener('click',function(){
+  var title=document.getElementById('dsTitle').value.trim()||'ملخص خطبة الجمعة';
+  var points=document.getElementById('dsPoints').value.split('\n').map(function(s){return s.trim();}).filter(Boolean).slice(0,6);
+  var action=document.getElementById('dsAction').value.trim();
+  if(!points.length){alert('اكتب نقطة واحدة على الأقل');return;}
+  document.getElementById('dsSheetTitle').textContent=title;
+  document.getElementById('dsSheetList').innerHTML=points.map(function(p){return '<li>'+dsEsc(p)+'</li>';}).join('');
+  document.getElementById('dsSheetAction').textContent=action?('خطوة هذا الأسبوع: '+action):'';
+});
+</script>

@@ -1,0 +1,76 @@
+---
+layout: default
+title: "صوّت لموضوع الجمعة القادمة: ما الذي يحتاجه حيّك؟"
+description: "اختر موضوع خطبة الجمعة الذي يحتاجه الناس حولك، أو اقترح موضوعًا آخر، وسيصل اختيارك إلى إدارة نداء المنابر بالبريد ليدخل في خطة الخطب القادمة."
+permalink: /taswit-mawdu-aljumua.html
+---
+<h2>صوّت لموضوع الجمعة القادمة</h2>
+<p>أنت أعرف بحيّك: ما الموضوع الذي يحتاجه الناس حولك هذه الأسابيع؟ اختر موضوعًا أو اقترح غيره، ثم أرسل اختيارك. بصراحة ووضوح: الموقع لا يخزّن الأصوات تلقائيًا؛ اختيارك يصلنا بالبريد الإلكتروني ونقرأه ونضعه في خطة الخطب، ولا نعرض نتائج أو أرقامًا لا نملكها.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.nd-topics button{border:1px solid #1b6b52;background:#fff;color:#1b6b52;border-radius:12px;padding:14px 10px;font-size:1.05em;cursor:pointer;font-family:inherit}
+.nd-topics button.on{background:#1b6b52;color:#fff}
+.nd-box label{display:block;font-weight:bold;margin:10px 0 4px}
+.nd-box input,.nd-box textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns a,.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit;text-decoration:none}
+.nd-btns button.alt{background:#fff;color:#1b6b52}
+</style>
+
+<div class="nd-box">
+<div class="nd-topics" id="tsTopics"></div>
+<label for="tsOther">أو اقترح موضوعًا آخر</label>
+<input id="tsOther" type="text" placeholder="اكتب الموضوع الذي تقترحه">
+<label for="tsWhy">لماذا يحتاجه الناس حولك؟ (اختياري)</label>
+<textarea id="tsWhy" rows="3" placeholder="مثال: انتشار الغش في السوق، أو مشاكل أسرية متكررة..."></textarea>
+<div class="nd-btns">
+<a id="tsSend" href="#">أرسل صوتي بالبريد</a>
+<button type="button" class="alt" id="tsCopy">انسخ صوتي</button>
+</div>
+<p id="tsMsg" aria-live="polite"></p>
+</div>
+
+<p>يمكنك أيضًا <a href="contact.html">طلب خطبة بموضوع أو مناسبة</a> من صفحة التواصل، وتصفح <a href="arsif-alkhutab.html">أرشيف الخطب</a> لترى ما نُشر بالفعل.</p>
+
+<script>
+var TS=['الصدق والأمانة في المعاملات','بر الوالدين وصلة الرحم','الغلاء والصبر على ضيق الرزق','تربية الأبناء والهاتف','الغيبة وكلام الناس','التوبة وبداية جديدة','حقوق الجار','الصلاة وحضور القلب','الزواج وحسن العشرة','الشباب والفراغ'];
+var tsChoice='';
+var box=document.getElementById('tsTopics');
+TS.forEach(function(t){
+  var b=document.createElement('button');b.type='button';b.textContent=t;
+  b.addEventListener('click',function(){
+    tsChoice=t;
+    box.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');tsUpdate();
+  });
+  box.appendChild(b);
+});
+function tsText(){
+  var other=document.getElementById('tsOther').value.trim();
+  var topic=other||tsChoice;
+  var why=document.getElementById('tsWhy').value.trim();
+  return {topic:topic,text:'صوتي لموضوع الجمعة القادمة: '+topic+(why?'\nالسبب: '+why:'')};
+}
+function tsUpdate(){
+  var r=tsText();
+  var a=document.getElementById('tsSend');
+  if(r.topic){
+    a.href='mailto:tamrnbwy33@gmail.com?subject='+encodeURIComponent('تصويت موضوع الجمعة: '+r.topic)+'&body='+encodeURIComponent(r.text);
+    document.getElementById('tsMsg').textContent='اخترت: '+r.topic+' — اضغط «أرسل صوتي بالبريد» ليصلنا اختيارك.';
+  }else{
+    a.href='#';document.getElementById('tsMsg').textContent='';
+  }
+}
+document.getElementById('tsOther').addEventListener('input',tsUpdate);
+document.getElementById('tsWhy').addEventListener('input',tsUpdate);
+document.getElementById('tsSend').addEventListener('click',function(e){
+  if(!tsText().topic){e.preventDefault();alert('اختر موضوعًا أو اكتب اقتراحك أولًا');}
+});
+document.getElementById('tsCopy').addEventListener('click',function(){
+  var r=tsText();
+  if(!r.topic){alert('اختر موضوعًا أولًا');return;}
+  navigator.clipboard.writeText(r.text).then(function(){alert('تم النسخ');});
+});
+</script>

@@ -1,0 +1,76 @@
+---
+layout: default
+title: "QR المسجد: اطبع رمزًا يفتح خطبة الجمعة وملخصها للمصلين"
+description: "أداة مجانية للخطيب وإدارة المسجد: حوّل رابط خطبة الجمعة أو ملخصها أو أسئلة ما بعد الخطبة إلى رمز QR جاهز للطباعة والتعليق في المسجد، يمسحه المصلون بهواتفهم."
+permalink: /qr-almasjid.html
+---
+<h2>QR المسجد</h2>
+<p>اطبع رمز QR وعلّقه عند باب المسجد أو على لوحة الإعلانات: يمسحه المصلّي بهاتفه فيفتح خطبة الجمعة القادمة أو ملخصها أو أسئلة النقاش بعدها. اختر الصفحة الجاهزة أو الصق رابط أي خطبة من الموقع، ثم اطبع الملصق. توليد الرمز يتم داخل متصفحك، ولا يُرسل الرابط إلى أي خدمة خارجية.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-box label{display:block;font-weight:bold;margin:10px 0 4px}
+.nd-box input,.nd-box select,.nd-box textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit}
+.nd-btns button.alt{background:#fff;color:#1b6b52}
+#qrPoster{text-align:center;border:2px solid #1b6b52;border-radius:16px;padding:24px 16px;background:#fff;margin:16px 0}
+#qrPoster h3{margin:0 0 6px;font-size:1.5em;color:#1b6b52}
+#qrPoster .qrurl{direction:ltr;font-size:.85em;color:#555;word-break:break-all}
+#qrImg svg{width:260px;height:260px;max-width:80vw}
+@media print{body *{visibility:hidden}#qrPoster,#qrPoster *{visibility:visible}#qrPoster{position:absolute;inset:0;border:none}}
+</style>
+
+<div class="nd-box">
+<label for="qrChoice">اختر صفحة جاهزة</label>
+<select id="qrChoice">
+<option value="https://nedaa-almanabir.com/khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</option>
+<option value="https://nedaa-almanabir.com/khatba-fi-daqiqa.html">الخطبة في دقيقة (ملخص)</option>
+<option value="https://nedaa-almanabir.com/as2ila-baad-alkhutba.html">أسئلة ما بعد الخطبة</option>
+<option value="https://nedaa-almanabir.com/">الصفحة الرئيسية للموقع</option>
+<option value="custom">رابط خطبة أخرى ألصقه بنفسي</option>
+</select>
+<label for="qrCustom">أو الصق رابط الخطبة هنا</label>
+<input id="qrCustom" type="url" dir="ltr" placeholder="https://nedaa-almanabir.com/...">
+<label for="qrTitle">عنوان الملصق</label>
+<input id="qrTitle" type="text" value="خطبة الجمعة القادمة">
+<div class="nd-btns">
+<button type="button" id="qrMake">اصنع الرمز</button>
+<button type="button" class="alt" onclick="window.print()">اطبع الملصق</button>
+</div>
+</div>
+
+<div id="qrPoster">
+<h3 id="qrPosterTitle">خطبة الجمعة القادمة</h3>
+<p>امسح الرمز بهاتفك لقراءة الخطبة وملخصها</p>
+<div id="qrImg" aria-label="رمز QR"></div>
+<p class="qrurl" id="qrPosterUrl"></p>
+<p>نداء المنابر — nedaa-almanabir.com</p>
+</div>
+
+<p>نصيحة عملية: اطبع الملصق بحجم A4 وعلّقه على مستوى النظر عند المدخل، وجرّب مسحه بهاتفك قبل التعليق. لتجهيز محتوى يصل إليه المصلون جرّب <a href="khatba-fi-daqiqa.html">الخطبة في دقيقة</a> و<a href="as2ila-baad-alkhutba.html">أسئلة ما بعد الخطبة</a> و<a href="khutba-cards.html">بطاقات الخطب للطبع</a>.</p>
+
+<script src="qr-lib.js"></script>
+<script>
+function ndQr(){
+  var sel=document.getElementById('qrChoice').value;
+  var custom=document.getElementById('qrCustom').value.trim();
+  var url=custom||sel;
+  if(url==='custom'){alert('الصق رابط الخطبة أولًا');return;}
+  if(!/^https?:\/\//.test(url))url='https://'+url;
+  var title=document.getElementById('qrTitle').value.trim()||'خطبة الجمعة';
+  try{
+    var qr=qrcode(0,'M');qr.addData(url);qr.make();
+    document.getElementById('qrImg').innerHTML=qr.createSvgTag({cellSize:8,margin:16,scalable:true});
+  }catch(e){alert('الرابط طويل جدًا أو غير صالح، جرّب رابطًا أقصر');return;}
+  document.getElementById('qrPosterTitle').textContent=title;
+  document.getElementById('qrPosterUrl').textContent=url;
+}
+document.getElementById('qrMake').addEventListener('click',ndQr);
+document.getElementById('qrChoice').addEventListener('change',function(){
+  var t={'https://nedaa-almanabir.com/khutbat-aljumua-alqadima.html':'خطبة الجمعة القادمة','https://nedaa-almanabir.com/khatba-fi-daqiqa.html':'ملخص خطبة الجمعة في دقيقة','https://nedaa-almanabir.com/as2ila-baad-alkhutba.html':'أسئلة النقاش بعد الخطبة','https://nedaa-almanabir.com/':'موقع نداء المنابر'};
+  if(t[this.value])document.getElementById('qrTitle').value=t[this.value];
+  ndQr();
+});
+ndQr();
+</script>

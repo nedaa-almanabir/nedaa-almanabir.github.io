@@ -1,0 +1,78 @@
+---
+layout: default
+title: "تنبيه موضوع الأوقاف: لا يفوتك موضوع خطبة الجمعة"
+description: "ثلاث طرق عملية لمتابعة موضوع خطبة الجمعة من وزارة الأوقاف أولًا بأول: تذكير أسبوعي في تقويم هاتفك، وخلاصة RSS، وصفحة الخطبة القادمة في نداء المنابر."
+permalink: /tanbih-mawdu-alawqaf.html
+---
+<h2>تنبيه موضوع الأوقاف</h2>
+<p>أكثر ما يربك الخطيب أن يعرف موضوع الجمعة متأخرًا. بصراحة: لا نملك قائمة بريدية ترسل تنبيهًا تلقائيًا عند نزول الموضوع، ولن ندّعي غير ذلك. لكن هذه ثلاث طرق تعمل فعلًا من اليوم:</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns a,.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit;text-decoration:none}
+.nd-btns a.alt{background:#fff;color:#1b6b52}
+.nd-box select{padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em}
+</style>
+
+<div class="nd-box">
+<h3>١ — تذكير أسبوعي في تقويم هاتفك</h3>
+<p>نزّل ملف تقويم يضيف تذكيرًا أسبوعيًا متكررًا: «راجع موضوع خطبة الأوقاف وجهّز خطبتك»، مع رابطي الموضوع والخطبة القادمة. اختر اليوم والساعة:</p>
+<label for="tbDay">اليوم</label>
+<select id="tbDay">
+<option value="SU">الأحد</option>
+<option value="MO">الاثنين</option>
+<option value="TU" selected>الثلاثاء</option>
+<option value="WE">الأربعاء</option>
+<option value="TH">الخميس</option>
+</select>
+<label for="tbHour">الساعة</label>
+<select id="tbHour">
+<option value="09">٩ صباحًا</option>
+<option value="12">١٢ ظهرًا</option>
+<option value="18" selected>٦ مساءً</option>
+<option value="20">٨ مساءً</option>
+</select>
+<div class="nd-btns"><button type="button" id="tbGo">نزّل ملف التذكير الأسبوعي</button></div>
+</div>
+
+<div class="nd-box">
+<h3>٢ — خلاصة RSS للموقع</h3>
+<p>اشترك في خلاصة الموقع من تطبيق قراءة الخلاصات في هاتفك، وسيصلك كل جديد ننشره ومنه خطبة الجمعة القادمة:</p>
+<div class="nd-btns"><a href="feed.xml">رابط خلاصة RSS</a></div>
+</div>
+
+<div class="nd-box">
+<h3>٣ — صفحتان تحفظهما في مفضلتك</h3>
+<div class="nd-btns">
+<a href="awqaf.html">موضوع خطبة الأوقاف الأسبوعي</a>
+<a class="alt" href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a>
+<a class="alt" href="arshif-mawduat-alwazara.html">أرشيف موضوعات الوزارة</a>
+</div>
+<p>احفظ الصفحتين في مفضلة المتصفح، وافتحهما مع تذكير التقويم كل أسبوع، فلن يفوتك الموضوع.</p>
+</div>
+
+<script>
+document.getElementById('tbGo').addEventListener('click',function(){
+  var day=document.getElementById('tbDay').value;
+  var hour=document.getElementById('tbHour').value;
+  var days={SU:0,MO:1,TU:2,WE:3,TH:4};
+  var now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var add=(days[day]-d.getDay()+7)%7;
+  d.setDate(d.getDate()+add);
+  function p(n){return (n<10?'0':'')+n;}
+  var start=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+hour+'0000';
+  var end=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(parseInt(hour,10)+1)+'0000';
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//nedaa-almanabir//tanbih//AR','BEGIN:VEVENT',
+  'UID:tanbih-awqaf-'+Date.now()+'@nedaa-almanabir.com',
+  'DTSTART:'+start,'DTEND:'+end,'RRULE:FREQ=WEEKLY;BYDAY='+day,
+  'SUMMARY:راجع موضوع خطبة الأوقاف وجهّز خطبة الجمعة',
+  'DESCRIPTION:موضوع الأوقاف: https://nedaa-almanabir.com/awqaf.html\\nخطبة الجمعة القادمة: https://nedaa-almanabir.com/khutbat-aljumua-alqadima.html',
+  'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:راجع موضوع خطبة الأوقاف','END:VALARM',
+  'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='tanbih-mawdu-alawqaf.ics';
+  document.body.appendChild(a);a.click();a.remove();
+});
+</script>

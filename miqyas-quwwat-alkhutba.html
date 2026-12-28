@@ -1,0 +1,79 @@
+---
+layout: default
+title: "مقياس قوة الخطبة: قيّم خطبتك قبل المنبر في ثوانٍ"
+description: "أداة للخطيب: الصق نص خطبتك فيقيس طولها وزمن إلقائها وتكرار ألفاظها ووضوح جملها وتوازن عناصرها، ويعطيك درجة تقريبية ونصائح محددة للإصلاح قبل الجمعة."
+permalink: /miqyas-quwwat-alkhutba.html
+---
+<h2>مقياس قوة الخطبة</h2>
+<p>الصق نص خطبتك، وستحصل على درجة تقريبية من ١٠٠ مبنية على مؤشرات قابلة للقياس: زمن الإلقاء، تكرار الألفاظ، طول الجمل، الحشو، ووجود عناصر البناء (مقدمة، شواهد، تطبيق، خاتمة ودعاء). هذا مؤشر آلي يساعدك على المراجعة، ولا يحكم على صحة المحتوى الشرعي؛ توثيق الآيات والأحاديث مسؤوليتك، ويساعدك فيه <a href="ahadith-dayifa-lilkhateeb.html">باب الأحاديث الضعيفة المتداولة</a> و<a href="radar-alkhutba.html">رادار التكرار</a>.</p>
+
+<style>
+.nd-box{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:16px;margin:14px 0}
+.nd-box textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c9c2a8;border-radius:8px;font-family:inherit;font-size:1em;min-height:180px}
+.nd-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.nd-btns button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:999px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit}
+.nd-score{font-size:2.6em;font-weight:bold;color:#1b6b52;text-align:center;margin:6px 0}
+.nd-bar{height:12px;background:#eee7d2;border-radius:999px;overflow:hidden;margin:4px 0 12px}
+.nd-bar i{display:block;height:100%;background:#1b6b52}
+.nd-row{display:flex;justify-content:space-between;gap:10px}
+.nd-tips li{margin:6px 0}
+</style>
+
+<div class="nd-box">
+<label for="mqText"><strong>نص الخطبة</strong></label>
+<textarea id="mqText" placeholder="الصق نص الخطبة كاملًا هنا..."></textarea>
+<div class="nd-btns"><button type="button" id="mqGo">قيّم الخطبة</button></div>
+<div id="mqOut"></div>
+</div>
+
+<p>أدوات مكملة: <a href="hasibat-waqt-alkhutba.html">حاسبة وقت الخطبة</a> · <a href="mizan-aliqa.html">ميزان الإلقاء</a> · <a href="miqyas-mustawa-alkhatib.html">مقياس مستوى الخطيب</a> · <a href="warqat-tahdir.html">ورقة تحضير الخطبة</a></p>
+
+<script>
+var MQ_FILLER=['يعني','طبعا','طبعاً','جدا','جداً','كده','كدا','أيضا','أيضاً','كذلك','بالتالي','في الحقيقة','لا شك','مما لا شك فيه'];
+function mqCount(t,arr){var n=0;arr.forEach(function(w){n+=(t.split(w).length-1);});return n;}
+document.getElementById('mqGo').addEventListener('click',function(){
+  var t=document.getElementById('mqText').value.trim();
+  var out=document.getElementById('mqOut');
+  if(t.length<200){out.innerHTML='<p>النص قصير جدًا للقياس؛ الصق الخطبة كاملة أو جزءًا كبيرًا منها.</p>';return;}
+  var words=t.split(/\s+/).filter(Boolean);
+  var W=words.length, minutes=W/130;
+  var sentences=t.split(/[.!؟?؛\n]+/).filter(function(s){return s.trim().length>2;});
+  var avgSent=W/Math.max(sentences.length,1);
+  var freq={},stop={'في':1,'من':1,'إلى':1,'على':1,'أن':1,'إن':1,'ما':1,'لا':1,'هو':1,'هي':1,'الله':1,'قال':1,'يا':1,'أيها':1,'و':1,'ثم':1,'قد':1,'لقد':1,'كان':1,'يكون':1,'هذا':1,'هذه':1,'ذلك':1,'كل':1,'بعد':1,'عند':1,'لدى':1,'بين':1,'غير':1,'أو':1,'بل':1,'لكن':1,'إذا':1,'لو':1,'حتى':1,'مع':1,'به':1,'بها':1,'له':1,'لها':1,'فيه':1,'فيها':1,'منه':1,'منها':1,'عليه':1,'عليها':1};
+  words.forEach(function(w){w=w.replace(/[^\u0621-\u064A]/g,'');if(w.length>2&&!stop[w])freq[w]=(freq[w]||0)+1;});
+  var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,5);
+  var repTop=top.length?freq[top[0]]:0;
+  var filler=mqCount(t,MQ_FILLER);
+  var questions=(t.match(/؟|\?/g)||[]).length;
+  var evidence=mqCount(t,['قال تعالى','قال الله','قال رسول الله','قال النبي','رواه','متفق عليه','سورة']);
+  var structure=0;
+  if(/أما بعد|الحمد لله/.test(t))structure++;
+  if(/أيها|عباد الله|إخوة|أحباب/.test(t))structure++;
+  if(evidence>0)structure++;
+  if(/مثال|قصة|حدث|رأينا|في حياتنا|اليوم/.test(t))structure++;
+  if(/اللهم|ادعوا|دعاء|نسأل الله/.test(t))structure++;
+  var tips=[];
+  var sTime=minutes>=12&&minutes<=25?20:minutes>=8&&minutes<=30?14:7;
+  if(minutes>25)tips.push('الخطبة طويلة ('+minutes.toFixed(0)+' دقيقة تقريبًا)؛ اختصر عنصرًا أو قصة بدل ضغط الإلقاء.');
+  if(minutes<12)tips.push('الخطبة قصيرة ('+minutes.toFixed(0)+' دقيقة تقريبًا)؛ أضف تطبيقًا عمليًا أو شاهدًا موثقًا إن كان وقتك يسمح.');
+  var sSent=avgSent<=16?20:avgSent<=22?14:8;
+  if(avgSent>22)tips.push('جملك طويلة (متوسط '+avgSent.toFixed(0)+' كلمة)؛ قسّم الجمل الطويلة ليصل المعنى من أول مرة.');
+  var repRatio=repTop/Math.max(W,1)*100;
+  var sRep=repRatio<1.2?20:repRatio<2?14:8;
+  if(repRatio>=1.2)tips.push('لفظ «'+top[0]+'» يتكرر '+repTop+' مرة؛ نوّع أو احذف ما لا يضيف معنى.');
+  var fillerRatio=filler/Math.max(W,1)*100;
+  var sFill=fillerRatio<0.5?15:fillerRatio<1?10:5;
+  if(fillerRatio>=0.5)tips.push('ألفاظ حشو كثيرة ('+filler+')؛ احذفها وستقوى الجملة.');
+  var sStruct=structure*5;
+  if(structure<5)tips.push('عناصر بناء ناقصة؛ تأكد من: مقدمة، نداء للجمهور، شاهد موثق، تطبيق من الحياة، خاتمة ودعاء.');
+  if(questions===0)tips.push('لا أسئلة في النص؛ سؤال واحد صادق يوقظ انتباه المصلين.');
+  var score=sTime+sSent+sRep+sFill+sStruct;
+  function bar(label,val,max){return '<div class="nd-row"><span>'+label+'</span><strong>'+val+' / '+max+'</strong></div><div class="nd-bar"><i style="width:'+(val/max*100)+'%"></i></div>';}
+  var verdict=score>=80?'خطبة متماسكة، راجع التوثيق والإلقاء':score>=60?'خطبة جيدة تحتاج لمسات محددة':'الخطبة تحتاج إعادة بناء قبل المنبر';
+  out.innerHTML='<div class="nd-score">'+score+' / ١٠٠</div><p style="text-align:center"><strong>'+verdict+'</strong></p>'
+    +'<p>الكلمات: '+W+' · زمن الإلقاء التقريبي: '+minutes.toFixed(0)+' دقيقة · الجمل: '+sentences.length+' · متوسط طول الجملة: '+avgSent.toFixed(0)+' كلمة · شواهد مذكورة: '+evidence+' · أسئلة: '+questions+'</p>'
+    +bar('زمن الإلقاء',sTime,20)+bar('وضوح الجمل',sSent,20)+bar('قلة التكرار',sRep,20)+bar('قلة الحشو',sFill,15)+bar('اكتمال البناء',sStruct,25)
+    +(top.length?'<p>أكثر الألفاظ تكرارًا: '+top.map(function(w){return w+' ('+freq[w]+')';}).join('، ')+'</p>':'')
+    +(tips.length?'<h3>نصائح إصلاح محددة</h3><ul class="nd-tips"><li>'+tips.join('</li><li>')+'</li></ul>':'<p>لا ملاحظات آلية؛ راجع توثيق الشواهد بنفسك.</p>');
+});
+</script>
