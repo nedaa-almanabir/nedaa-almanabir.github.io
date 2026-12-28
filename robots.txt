@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /*.pdf$
+Disallow: /*.docx$
+Disallow: /*.apk$
 
 Sitemap: https://nedaa-almanabir.com/sitemap.xml
