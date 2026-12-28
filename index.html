@@ -59,7 +59,6 @@
       "softwareVersion": "2.2",
       "inLanguage": "ar",
       "url": "https://nedaa-almanabir.com/azhar.html",
-      "downloadUrl": "https://nedaa-almanabir.com/rafiq/rafiq-alazhari-2.2.apk",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
       "publisher": { "@id": "https://nedaa-almanabir.com/#organization" }
     }
@@ -84,9 +83,8 @@
 <p>خطب جمعة مكتوبة، مرتّبة حسب الموضوع، لكل خطبة صفحة كاملة تُقرأ من أولها إلى آخرها، مع إمكانية تكبير الخط وطباعتها وتحميلها.</p>
 <p style="text-align:center;margin:14px 0"><a href="https://www.facebook.com/nda.almnabr/" rel="noopener" style="display:inline-block;background:#1b6b52;color:#f9edc0;border:2px solid #e3c878;padding:10px 30px;border-radius:24px;font-weight:bold;text-decoration:none;font-size:1.05em">تواصل معنا: لطلب خطبة أو أي استفسار</a></p>
 <p class="stats"><b id="sermon-count">٢٩٨</b> خطبة مكتوبة في <b id="topic-count">١٠</b> موضوعات · قراءة وتحميل مجانًا</p>
+<p style="text-align:center;margin:14px 0"><a class="btn dark" href="search.html" style="font-size:1.1em;padding:12px 34px">ابحث في الخطب والموضوعات</a> <a class="btn" href="index.html#topics">تصفح حسب الموضوع</a></p>
 <p class="callout"><b>خطبة الجمعة القادمة ١ يناير ٢٠٢٧</b>: «عام جديد وآمال جديدة في رحاب ذكرى الإسراء والمعراج» — <a href="khutba-awqaf-2027-01-01-amal-jadid.html">اقرأ الخطبة كاملة</a>، أو راجع <a href="khutbat-aljumua-alqadima.html">صفحة الخطبة القادمة</a>.</p>
-<p class="callout" id="latest-news-box"><b>أخبار العالم الإسلامي</b>: <a id="latest-news-link" href="news.html">اقرأ عدد اليوم</a> — عدد جديد كل يوم.</p>
-<script>(function(){var box=document.getElementById("latest-news-box"),link=document.getElementById("latest-news-link");if(!box||!link||!window.fetch)return;function p(n){return(n<10?"0":"")+n}function ymd(d){return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}var n=0;function step(){if(n>7)return;var d=new Date(Date.now()-n*86400000);var u="news-"+ymd(d)+".html";n++;fetch(u,{method:"HEAD"}).then(function(r){if(r&&r.ok){link.href=u;box.setAttribute("data-latest",u)}else{step()}}).catch(function(){step()})}step()})();</script>
 <p class="note"><a class="btn hot" id="next-khutba" href="khutba-awqaf-2027-01-01-amal-jadid.html">اقرأ خطبة ١ يناير: عام جديد وآمال جديدة في رحاب ذكرى الإسراء والمعراج</a> <a class="btn" href="taqwim-alkhutab.html">تقويم الخطب</a></p>
 <h2 class="grp" id="g-sadiq">خُطَب الصادق</h2>
 <p class="note">سلسلة من تسع عشرة خطبة مكتوبة بأسلوب واحد: سجع وشعر وأدلة، آيات مرقمة وأحاديث مخرَّجة من مصادرها، وكل خطبة على صفحة مستقلة فيها المقدمة التحريرية ونقاط الاستخدام. <a href="khutab-alsadiq.html">فهرس السلسلة كاملًا</a>.</p>
@@ -203,22 +201,22 @@
 <span class="badge">تطبيق أندرويد</span>
 <h3>تطبيق «ذكر ومنبر»</h3>
 <p>أذكار وأدعية من القرآن والسنة، وخطب الجمعة، في تطبيق مجاني على هاتفك. لا يطلب حسابًا ولا يجمع بيانات. الإصدار 2.8.</p>
-<p><a class="btn dark" href="zikr-app.html" data-goatcounter-click="download-page" data-goatcounter-title="صفحة تحميل التطبيق">حمّل التطبيق</a> <a href="zikr/zikr-wa-minbar-2.8.apk" download data-goatcounter-click="download-apk" data-goatcounter-title="تحميل التطبيق APK">أو الملف مباشرة (APK)</a></p>
-<p class="meta">بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المصدر عند الطلب. <a href="zikr-privacy.html">سياسة الخصوصية</a></p>
+<p><a class="btn dark" href="zikr-app.html" data-goatcounter-click="download-page" data-goatcounter-title="صفحة تحميل التطبيق">حمّل التطبيق</a></p>
+<p class="meta">تفاصيل التطبيق وطريقة الحصول عليه في صفحته. <a href="zikr-privacy.html">سياسة الخصوصية</a></p>
 </section>
 <section class="featured" id="khatibapp" aria-label="تطبيق مساعد الخطيب">
 <span class="badge">تطبيق أندرويد</span>
 <h3>تطبيق «مساعد الخطيب»</h3>
 <p>اقرأ خطبتك من الشاشة بخط كبير: تمرير تلقائي بالسرعة التي تضبطها، وتظليل الكلمة التي تقرؤها، ووضع صوتي يمشي مع كلامك كلمة بكلمة. يعمل بدون إنترنت ما عدا الوضع الصوتي. الإصدار 1.7: يفتح ملفات الخطب الطويلة ‎.txt من اختيار الملفات.</p>
-<p><a class="btn dark" href="khatib-app.html" data-goatcounter-click="download-page-khatib" data-goatcounter-title="صفحة تحميل مساعد الخطيب">افتح صفحة التطبيق</a> <a href="khatib/dl.html" data-goatcounter-click="download-apk-khatib" data-goatcounter-title="تحميل مساعد الخطيب APK">أو الملف مباشرة (APK)</a></p>
-<p class="meta">يعمل في المتصفح أيضًا من صفحة التطبيق. بعد تنزيل الملف افتحه واسمح بالتثبيت من هذا المصدر عند الطلب.</p>
+<p><a class="btn dark" href="khatib-app.html" data-goatcounter-click="download-page-khatib" data-goatcounter-title="صفحة تحميل مساعد الخطيب">افتح صفحة التطبيق</a></p>
+<p class="meta">يعمل في المتصفح أيضًا من صفحة التطبيق.</p>
 </section>
 <section class="featured" id="rafiqapp" aria-label="تطبيق رفيق الأزهري">
 <span class="badge">تطبيق أندرويد</span>
 <h3>تطبيق «رفيق الأزهري»</h3>
 <p>رفيق طالب الأزهر الثانوي في تطبيق مجاني: دروس وأسئلة أصلية لمواد الصفوف الأول والثاني والثالث الثانوي الأزهري (قائمة الأزهر المعلنة للعام 2026/27 للصف الثاني)، ومصحف مع فحص التلاوة، وأذكار وسبحة، ومؤقت ومتابعة مذاكرة وتقدمك في كل مادة، ودفتر ملاحظات بتذكير، ونتيجة الشهر، وجدول حصص وامتحانات بتنبيهات حقيقية قبل الموعد، ويمكنك كتابة جدولك كله في مربع واحد ومعاينته قبل الحفظ. الإصدار 2.2.</p>
-<p><a class="btn dark" href="rafiq/rafiq-alazhari-2.2.apk" download data-goatcounter-click="download-apk-rafiq" data-goatcounter-title="تحميل رفيق الأزهري APK">حمّل التطبيق (الإصدار 2.2)</a></p>
-<p class="meta">الأذونات: الإشعارات والمنبهات الدقيقة وإعادة ضبطها بعد تشغيل الهاتف (للتنبيهات)، والإنترنت، والميكروفون لفحص التلاوة فقط. فحص التلاوة يعتمد على خدمة التعرف على الكلام في هاتفك، وقد ترسل الصوت إلى مزوّدها (مثل جوجل) بحسب إعدادات الهاتف، والتطبيق نفسه لا يسجّل صوتك ولا يحفظه ولا يرسله، ويعرض تنبيهًا بذلك قبل أول استخدام. لا اهتزاز، ولا حساب، ولا إعلانات. بعد التنزيل افتح الملف واسمح بالتثبيت من هذا المصدر عند الطلب.</p>
+<p><a class="btn dark" href="rafiq-alazhari.html">افتح صفحة التطبيق (الإصدار 2.2)</a></p>
+<p class="meta">الأذونات: الإشعارات والمنبهات الدقيقة وإعادة ضبطها بعد تشغيل الهاتف (للتنبيهات)، والإنترنت، والميكروفون لفحص التلاوة فقط. فحص التلاوة يعتمد على خدمة التعرف على الكلام في هاتفك، وقد ترسل الصوت إلى مزوّدها (مثل جوجل) بحسب إعدادات الهاتف، والتطبيق نفسه لا يسجّل صوتك ولا يحفظه ولا يرسله، ويعرض تنبيهًا بذلك قبل أول استخدام. لا اهتزاز، ولا حساب، ولا إعلانات.</p>
 </section>
 <section class="featured" id="youtube" aria-label="قناتنا على يوتيوب">
 <span class="badge">يوتيوب</span>
@@ -238,7 +236,7 @@
 <h2>مختارات من الموقع</h2>
 <ul class="links">
 <li><a href="khutbat-aljumua-alqadima.html">خطبة الجمعة القادمة</a> — موضوع الأسبوع وخطبة مكتوبة عليه.</li>
-<li><a href="tahmil-alkhutab.html">كل الخطب في مكان واحد</a> — ٢٢٤ خطبة بصيغتي Word وPDF.</li>
+<li><a href="tahmil-alkhutab.html">كل الخطب في مكان واحد</a> — قائمة التحميل فيها ٢٢٤ خطبة بصيغتي Word وPDF، من أصل خطب الموقع.</li>
 <li><a href="seerah.html">السيرة النبوية</a> — محطاتها مرتبة، وفيها الخطب المستخرجة منها.</li>
 <li><a href="qisas-anbiya.html">قصص الأنبياء</a> — من آدم إلى النبي ﷺ، بنصوص الآيات.</li>
 <li><a href="news.html">أخبار العالم الإسلامي</a> — عدد يومي، جديد كل صباح.</li>
