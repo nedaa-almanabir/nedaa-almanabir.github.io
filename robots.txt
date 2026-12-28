@@ -3,5 +3,6 @@ Allow: /
 Disallow: /*.pdf$
 Disallow: /*.docx$
 Disallow: /*.apk$
+Disallow: /search.html
 
 Sitemap: https://nedaa-almanabir.com/sitemap.xml
