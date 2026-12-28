@@ -1,0 +1,62 @@
+---
+layout: default
+title: "خطبة حسب الموقف: اختر ما حدث في بلدك وخذ الزاوية والخطب المناسبة"
+description: "أداة للخطيب: اختر الموقف الذي يعيشه الناس هذا الأسبوع — وفاة، غلاء، قحط، امتحانات، فرح، مرض — فتحصل على زاوية الخطبة المناسبة وروابط خطب جاهزة من مكتبة نداء المنابر."
+---
+<h2>خطبة حسب الموقف</h2>
+<p>أحيانًا لا يختار الخطيب موضوعه؛ الموقف يختاره له: وفاة في البلد، غلاء يضغط على البيوت، مطر محبوس، امتحانات على الأبواب. اختر الموقف الأقرب لما يعيشه مصلّوك هذا الأسبوع، وستجد الزاوية المناسبة للخطبة وخطبًا جاهزة من المكتبة تصلح نقطة بداية. الزوايا هنا توجيه عملي عام، والنصوص الشرعية تجدها موثقة داخل الخطب المرتبطة.</p>
+
+<style>
+.mw-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mw-btns button{border:1px solid #1b6b52;background:#fff;color:#1b6b52;border-radius:999px;padding:8px 16px;font-size:1em;cursor:pointer;font-family:inherit}
+.mw-btns button.on{background:#1b6b52;color:#fff}
+.mw-card{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:14px 16px;margin:12px 0}
+.mw-card h3{margin:0 0 8px}
+.mw-card .angle{background:#f4f8f6;border-right:3px solid #1b6b52;border-radius:6px;padding:8px 10px}
+</style>
+
+<div class="mw-btns" id="mwBtns"></div>
+<div id="mwOut"></div>
+
+<script>
+var MW=[
+{id:"wafah",label:"وفاة أو جنازة في البلد",title:"وفاة أو جنازة قريبة من الناس",
+angle:"الزاوية: تذكير هادئ بحقيقة الموت وحقوق الميت على الحي، دون إثارة حزن جديد. ابدأ بالمواساة، واجعل الخطبة بابًا للاستعداد لا للبكاء فقط، واختم بخطوة عملية: صلة رحم، رد حق، أو صدقة عن الميت.",
+links:[["khutba-salat-aljanaza.html","صلاة الجنازة.. حق الميت على الحي"],["khutba-dhikr-almawt.html","ذكر الموت.. هادم اللذات"],["khutba-birr-baad-almawt.html","بر الوالدين بعد موتهما"]]},
+{id:"gala",label:"غلاء وضيق رزق",title:"غلاء الأسعار وضيق الرزق",
+angle:"الزاوية: طمأنة الناس أن الرزق بيد الله، مع كشف أسباب الضيق التي بأيدينا: الغش والاحتكار والديون. لا تجعل الخطبة شكوى من الأسعار، بل خطة: توكل، وترشيد، وتكافل بين الجيران.",
+links:[["khutba-rizq-watawakkul.html","الرزق والتوكل"],["khutba-alghish-walihtikar.html","الغش والاحتكار.. أكل أموال الناس بالباطل"],["khutba-alfaqr-walghina-imtihan.html","الفقر والغنى.. امتحان في الحالين"]]},
+{id:"matar",label:"قحط أو تأخر المطر",title:"تأخر المطر والقحط",
+angle:"الزاوية: المطر نعمة تُشكر وتُطلب بالتوبة ورد الحقوق قبل الاستسقاء. اربط بين حال السماء وحال القلوب، وادعُ الناس لخطوة عملية: استغفار جماعي، وصدقة، وترك ظلم بينهم.",
+links:[["khutba-occasion-matar.html","خطبة عن المطر والاستسقاء وشكر النعمة"],["khutba-alistisqa.html","صلاة الاستسقاء"],["khutba-adam-nuzul-almatar.html","عندما يحبس المطر"]]},
+{id:"imtahan",label:"امتحانات ودراسة",title:"موسم الامتحانات والدراسة",
+angle:"الزاوية: الأمانة في الامتحان وبركة الجهد الصادق، وطمأنة الطلاب وأهاليهم أن النتيجة رزق يُطلب بالسعي لا بالغش. خاطب الطالب وولي الأمر معًا، واختم بدعاء وخطوة عملية لتنظيم الوقت.",
+links:[["khutba-alshabab-quwwa-tughtanam.html","الشباب.. قوة تُغتنم أو تنفد"],["afkar-khutab.html","أفكار خطب حسب المناسبة: مواسم الدراسة والامتحانات"],["arsif-alkhutab.html","أرشيف الخطب: ابحث بموضوع الأمانة"]]},
+{id:"farah",label:"فرح أو زواج",title:"فرح أو زواج في المجتمع",
+angle:"الزاوية: الفرح نعمة تُشكر بالطاعة لا بالمعصية، والبيت الجديد يُبنى على المودة والرحمة وحقوق واضحة. اجعل الخطبة تهنئة وتوجيهًا خفيفًا يناسب أجواء الفرح دون إطالة.",
+links:[["kalimat-munasabat-ijtimaiya.html","كلمات المناسبات الاجتماعية: كلمة في فرح"],["topic-munasabat.html","خطب جمعة عن المناسبات"],["arsif-alkhutab.html","أرشيف الخطب: ابحث بموضوع الأسرة"]]},
+{id:"marad",label:"مرض أو ابتلاء عام",title:"مرض منتشر أو ابتلاء عام",
+angle:"الزاوية: الصبر والرضا مع الأخذ بالأسباب، وزيارة المريض ومواساته حق لا فضل. تجنب تفسير الابتلاء بأنه عقاب لأشخاص بعينهم، وافتح باب الأمل والعمل.",
+links:[["khutba-sabr.html","الصبر"],["khutba-almard-rahma-fi-thawb-alam.html","المرض.. رحمة في ثوب ألم"],["dars-alkhutba-inda-alnawazil.html","الخطبة عند النوازل والأحداث"]]},
+{id:"haditha",label:"حادثة أو مصيبة في البلد",title:"حادثة أو مصيبة هزت البلد",
+angle:"الزاوية: تثبيت الناس ومنع الشائعات واللوم، والدعوة للتكافل العملي مع أهل المصاب. لا تذكر تفاصيل غير مؤكدة من على المنبر، واجعل الخطبة قصيرة مركزة تنتهي بدعاء ومساعدة محددة.",
+links:[["dars-alkhutba-inda-alnawazil.html","الخطبة عند النوازل والأحداث"],["khutba-sabr.html","الصبر"],["khutba-dhikr-almawt.html","ذكر الموت.. هادم اللذات"]]}
+];
+var btns=document.getElementById('mwBtns'),out=document.getElementById('mwOut');
+function show(m,btn){
+  var all=btns.querySelectorAll('button');for(var i=0;i<all.length;i++)all[i].className='';
+  if(btn)btn.className='on';
+  var h='<div class="mw-card"><h3>'+m.title+'</h3><p class="angle">'+m.angle+'</p><p><b>خطب وصفحات تصلح نقطة بداية:</b></p><ul>';
+  for(var j=0;j<m.links.length;j++)h+='<li><a href="'+m.links[j][0]+'">'+m.links[j][1]+'</a></li>';
+  h+='</ul><p>بعد اختيار الخطبة، جرّب <a href="mukhattit-alkhutba.html">مخطط الخطبة</a> لضبط الهيكل والوقت، و<a href="khatba-fi-daqiqa.html">خطبة في دقيقة</a> لمقارنة البدائل بسرعة.</p></div>';
+  out.innerHTML=h;
+}
+MW.forEach(function(m,i){
+  var b=document.createElement('button');b.type='button';b.textContent=m.label;
+  b.onclick=function(){show(m,b)};btns.appendChild(b);
+  if(i===0)show(m,b);
+});
+</script>
+
+<h3>كيف تستخدم الأداة؟</h3>
+<p>اختر موقفًا واحدًا هو الأقرب للناس هذا الأسبوع، واقرأ الزاوية، ثم افتح خطبة واحدة من الروابط وعدّل مقدمتها بما يناسب بلدك دون ذكر أسماء أو تفاصيل خاصة من على المنبر. إن لم تجد موقفك، فصفحة <a href="afkar-khutab.html">أفكار خطب حسب المناسبة</a> تغطي المواسم، و<a href="taqwim-alkhutab.html">تقويم الخطب</a> يغطي السنة كلها.</p>

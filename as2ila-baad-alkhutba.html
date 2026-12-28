@@ -1,0 +1,59 @@
+---
+layout: default
+title: "أسئلة ما بعد الخطبة: حوّل خطبة الجمعة إلى نقاش قصير مع الشباب"
+description: "أداة للخطيب: اكتب موضوع خطبتك واختر الجمهور، فتحصل على ثلاثة أسئلة نقاش قصيرة بعد الجمعة تثبّت الفكرة وتحوّلها إلى خطوة عملية، مع زر نسخ للطباعة أو النشر."
+---
+<h2>أسئلة ما بعد الخطبة</h2>
+<p>الخطبة تنتهي على المنبر، لكن أثرها يبدأ بعده. ثلاثة أسئلة قصيرة تُطرح على الشباب أو الأهل بعد الجمعة تثبّت الفكرة أكثر من إعادة سماعها. اكتب موضوع خطبتك، واختر الجمهور، وستحصل على ثلاثة أسئلة جاهزة للنسخ أو الطباعة أو النشر على صفحة المسجد.</p>
+
+<style>
+.qb{border:1px solid #d9d2bd;border-radius:12px;background:#fff;padding:14px 16px;margin:12px 0}
+.qb label{display:block;margin:10px 0 4px;font-weight:bold}
+.qb input,.qb select{width:100%;padding:9px;border:1px solid #c9c2a8;border-radius:8px;font-size:1em;font-family:inherit;box-sizing:border-box}
+.qb button{border:1px solid #1b6b52;background:#1b6b52;color:#fff;border-radius:8px;padding:9px 18px;font-size:1em;cursor:pointer;font-family:inherit;margin-top:12px}
+.qb button.ghost{background:#fff;color:#1b6b52;margin-right:8px}
+.qb ol{line-height:2}
+</style>
+
+<div class="qb">
+<label for="qbTopic">موضوع الخطبة</label>
+<input id="qbTopic" type="text" placeholder="مثال: بر الوالدين، الصدق، صلاة الفجر">
+<label for="qbAud">الجمهور</label>
+<select id="qbAud">
+<option value="shabab">الشباب بعد الجمعة</option>
+<option value="usra">الأهل في البيت</option>
+<option value="atfal">الأطفال والناشئة</option>
+<option value="aam">المصلون عمومًا</option>
+</select>
+<button type="button" id="qbGo">ولّد الأسئلة</button>
+<button type="button" class="ghost" id="qbCopy">انسخ الأسئلة</button>
+<div id="qbOut"></div>
+</div>
+
+<script>
+var QB={
+shabab:["ما أكثر جملة علقت في ذهنك من خطبة اليوم عن {t}، ولماذا؟","ما العائق الحقيقي الذي يمنعك من تطبيق {t} في حياتك اليومية؟","ما خطوة واحدة صغيرة ستفعلها هذا الأسبوع في باب {t}، ومن سيتابعك فيها؟"],
+usra:["ماذا سمعنا اليوم عن {t} ويحتاجه بيتنا أكثر من غيره؟","ما عادة صغيرة نبدأها معًا هذا الأسبوع تطبيقًا لـ{t}؟","من من أقاربنا أو جيراننا يحتاج منا لفتة في باب {t} قبل الجمعة القادمة؟"],
+atfal:["ماذا تعلمنا اليوم عن {t}؟ احكِه بكلماتك.","متى تستطيع أن تطبق {t} في المدرسة أو مع أصحابك؟","ما الشيء الجميل الذي ستفعله هذا الأسبوع لأنك تعلمت {t}؟"],
+aam:["ما الفكرة الأساسية التي خرجت بها من خطبة اليوم عن {t}؟","أين ترى أثر غياب {t} في حياتنا اليومية؟","ما التطبيق العملي الواحد الذي ستبدأ به من اليوم في باب {t}؟"]
+};
+var lastText="";
+function qbGen(){
+  var t=document.getElementById('qbTopic').value.trim()||"موضوع الخطبة";
+  var a=document.getElementById('qbAud').value;
+  var qs=QB[a].map(function(q){return q.split("{t}").join(t)});
+  lastText="أسئلة ما بعد خطبة: "+t+"\n"+qs.map(function(q,i){return (i+1)+". "+q}).join("\n");
+  document.getElementById('qbOut').innerHTML="<h3>أسئلة نقاش بعد خطبة: "+t.replace(/</g,"&lt;")+"</h3><ol><li>"+qs.join("</li><li>")+"</li></ol><p>اطرح سؤالًا واحدًا في كل مرة، واستمع أكثر مما تتكلم، واختم باتفاق على خطوة عملية واحدة قبل الجمعة القادمة.</p>";
+}
+document.getElementById('qbGo').onclick=qbGen;
+document.getElementById('qbCopy').onclick=function(){
+  if(!lastText)qbGen();
+  if(navigator.clipboard)navigator.clipboard.writeText(lastText);
+  this.textContent="تم النسخ";
+  var b=this;setTimeout(function(){b.textContent="انسخ الأسئلة"},1500);
+};
+qbGen();
+</script>
+
+<h3>لماذا ثلاثة أسئلة فقط؟</h3>
+<p>سؤال يفتح الذاكرة، وسؤال يكشف العائق، وسؤال ينتهي بخطوة عملية. أكثر من ذلك يحوّل النقاش إلى محاضرة ثانية. وإن أردت أسئلة لتحضير الخطبة نفسها قبل كتابتها، فجرّب <a href="bank-as2ila.html">بنك أسئلة التحضير</a>، ولاختيار موضوع الأسبوع جرّب <a href="khutba-hasab-almawqif.html">خطبة حسب الموقف</a>.</p>
