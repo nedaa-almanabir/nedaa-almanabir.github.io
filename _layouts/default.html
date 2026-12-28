@@ -16,7 +16,7 @@
 {% assign mmeta = site.data.sermon_meta[page.slug] %}{% if mmeta %}{% if mmeta.title %}{% assign ttl = mmeta.title | append: brand %}{% endif %}{% if mmeta.description %}{% assign d = mmeta.description %}{% endif %}{% endif %}
 <title>{{ ttl }}</title>
 <meta name="description" content="{{ d | strip_html | normalize_whitespace | escape }}">
-{% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
+{% assign isNoIdx = page.noindex %}{% if page.slug contains "-ministry-text" %}{% assign isNoIdx = true %}{% endif %}{% assign _u = page.url %}{% if _u contains "-exam.html" or _u contains "-mudarrib.html" or _u contains "/news-" or _u contains "/bahth-" or _u contains "/book-" %}{% assign isNoIdx = true %}{% endif %}<meta name="robots" content="{% if isNoIdx %}noindex, follow{% else %}index, follow{% endif %}">
 <link rel="canonical" href="{% if page.canonical %}{{ page.canonical }}{% else %}{{ page.url | absolute_url | replace: 'index.html', '' }}{% endif %}">
 {% if page.translation_id %}<link rel="alternate" hreflang="ar" href="{{ page.translation_ar }}">
 <link rel="alternate" hreflang="id" href="{{ page.translation_id }}">
