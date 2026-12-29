@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /books/manahil-almanabir.pdf
 Disallow: /*.pdf$
 Disallow: /*.docx$
 Disallow: /*.apk$
