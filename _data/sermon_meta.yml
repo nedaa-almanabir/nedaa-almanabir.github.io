@@ -300,3 +300,33 @@ awqaf-2026-12-11-alihmal-wattahawwur:
       label: "رجب.. فضل الشهر وحسن الاستقبال (١١ ديسمبر ٢٠٢٦)"
     - href: "khutba-intabih-anta-fi-shahr-rajab.html"
       label: "انتبه أنت في شهر رجب"
+imtihan-amana:
+  title: "خطبة الجمعة: الامتحان أمانة.. نجاح بلا غش وبيت بلا توتر"
+  description: "خطبة للطلاب والأهل في موسم الامتحانات: نجاح بلا غش، وبيت هادئ بلا ضغط أو مقارنة بين الأبناء، وخطوات عملية لليلة الامتحان ويومه وقبول النتيجة برضا بعد أخذ الأسباب."
+  related:
+    - href: "khutba-alghish-walihtikar.html"
+      label: "خطبة الغش والاحتكار"
+    - href: "khutba-tarbiyat-alabna.html"
+      label: "خطبة تربية الأبناء"
+    - href: "khutba-talab-alilm.html"
+      label: "خطبة طلب العلم"
+radd-alhuquq-qabl-ramadan:
+  title: "خطبة الجمعة: قبل أن يطرق رمضان بابك.. رد الحقوق وصفِّ قلبك"
+  description: "قبل أن نستقبل رمضان بالطعام والزينة، نستقبله برد الحقوق وتصفية القلوب: خطبة عملية عن الديون والميراث والأجور والاعتذار وصلة الرحم وحقوق الجيران."
+  related:
+    - href: "khutba-alduyun-waqdauha.html"
+      label: "خطبة الديون وقضاؤها"
+    - href: "khutba-almirath-huquq-la-tasqut.html"
+      label: "خطبة الميراث: حقوق لا تسقط"
+    - href: "khutba-alsulh-bayn-annas.html"
+      label: "خطبة الصلح بين الناس"
+almaa-amana:
+  title: "خطبة الجمعة: الماء حياة.. أمانة الحنفية المفتوحة"
+  description: "خطبة جمعة عملية عن نعمة الماء وأمانة ترشيده في البيت والمسجد والمدرسة والشارع، بعيدًا عن الإسراف والبخل والوسوسة، مع خطوات بسيطة تحفظ حق الجار والفقير."
+  related:
+    - href: "khutba-israf-wattabthir.html"
+      label: "خطبة الإسراف والتبذير"
+    - href: "khutba-annadhafa-wattahara.html"
+      label: "خطبة النظافة والطهارة"
+    - href: "khutba-haqq-aljar.html"
+      label: "خطبة حق الجار"
