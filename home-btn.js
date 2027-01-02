@@ -9,7 +9,7 @@
   var hrefs = { en: '/en/', fr: '/fr/' };
   var label = labels[lang] || labels.ar;
   function add() {
-    if (!document.body || document.getElementById('nm-home-btn')) return;
+    if (!document.body || document.getElementById('nm-home-btn') || document.querySelector('.nm-home')) return;
     var style = document.createElement('style');
     style.textContent =
       '#nm-home-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10000;' +
