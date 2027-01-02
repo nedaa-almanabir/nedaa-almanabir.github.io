@@ -310,3 +310,52 @@ input,select,textarea{font:inherit}
 .nm-designer{margin:8px 0 0;font-family:"NM Kufi","NM Amiri",sans-serif;font-weight:700;font-size:1.05rem;color:var(--gold2);letter-spacing:.3px}
 .foot .nm-designer{color:var(--gold);font-size:1.1rem;margin-top:6px}
 @media print{.nm-designer{color:#000}}
+
+/* ===== جرافيك أرقى وتبويبات صغيرة (يناير 2027): فخامة هادئة بلا زحمة ===== */
+:root{--g:#0b4533;--g2:#156a4e;--gold:#b08a35;--gold2:#e6cd85;--cream:#fbf7ec;--ink:#22312a;--paper:#fffef9;--shadow:0 8px 26px rgba(11,69,51,.13)}
+body{background:linear-gradient(180deg,#f4ecd7 0,#fbf7ec 260px,#fffdf6 100%);font-size:18px;line-height:1.9}
+.card{max-width:780px;padding:14px 14px 30px}
+/* ترويسة فخمة مدمجة */
+.hero{padding:26px 18px 24px;border:1px solid var(--gold);border-radius:20px;background:url(star.svg),radial-gradient(ellipse at 50% -30%,rgba(230,205,133,.34) 0,rgba(230,205,133,0) 55%),linear-gradient(165deg,#176a4e 0,#0b4533 58%,#073326 100%);background-size:56px 56px,auto,auto;box-shadow:inset 0 0 0 4px rgba(11,69,51,.92),inset 0 0 0 5px rgba(230,205,133,.85),0 10px 28px rgba(11,69,51,.22)}
+.hero::after{display:none}
+.bism{font-size:1rem;margin:0 0 4px}
+.title{font-size:2.55rem;line-height:1.35}
+.sub{font-size:1rem;margin-top:5px}
+.orn{margin-top:9px;width:190px;height:11px}
+.nm-designer{margin-top:6px;font-size:.95rem;color:var(--gold2)}
+/* تبويبات صغيرة أنيقة: صف واحد يتمرر أفقيًا */
+.nav{position:sticky;top:6px;z-index:60;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;justify-content:flex-start;align-items:center;margin:10px -2px 10px;padding:4px;background:rgba(255,254,249,.96);border:1px solid rgba(176,138,53,.5);border-radius:13px;box-shadow:0 4px 16px rgba(11,69,51,.13);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.nav .more summary{flex:0 0 auto;flex-direction:row;gap:5px;min-height:38px;padding:4px 11px;font-size:.92rem;line-height:1.45;font-weight:700;white-space:nowrap;text-align:center;justify-content:center;border-radius:9px;background:transparent;color:var(--g);border:1px solid transparent}
+.nav a:hover,.nav .more summary:hover{background:#f1e8cf;border-color:rgba(176,138,53,.45);box-shadow:none}
+.nav a[aria-current=page],.nav .nm-home-tab{background:linear-gradient(180deg,var(--g2),var(--g));color:#f7e7ae;border-color:var(--gold)}
+.nav a .ic,.nav a .ic-tw{width:1.08em;height:1.08em;margin:0}
+.nav .more{flex:0 0 auto}
+/* عناوين وبطاقات شيك */
+main>h1{font-size:1.85rem;margin:20px 0 6px}
+h2{font-size:1.5rem;margin:22px 0 6px}
+h3{font-size:1.25rem}
+.featured,.tcard,.tile,.row,.glist a{background:linear-gradient(180deg,#fffef9,#fbf4df);border:1px solid rgba(176,138,53,.55);border-radius:14px;box-shadow:0 3px 12px rgba(11,69,51,.07)}
+.featured{border-top:3px solid var(--gold)}
+.tcard,.row,.glist a{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.tcard:hover,.row:hover,.glist a:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--gold)}
+.btn,.chip{min-height:40px;padding:5px 16px;font-size:.96rem;border-radius:999px}
+.nm-home{min-height:44px;padding:7px 15px;font-size:.96rem;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 6px 18px rgba(11,69,51,.3)}
+.nm-home svg{width:19px;height:19px}
+.foot{border-top:1px solid rgba(176,138,53,.55)}
+@media(max-width:600px){
+  body{font-size:17px;line-height:1.85}
+  .card{padding:10px 10px 26px}
+  .hero{padding:20px 12px 18px;border-radius:16px}
+  .title{font-size:2rem}
+  .bism{font-size:.92rem}
+  .sub{font-size:.92rem}
+  .orn{width:150px;margin-top:7px}
+  .nm-designer{font-size:.88rem}
+  .nav{top:4px;margin:8px -2px;padding:3px;border-radius:11px}
+  .nav a,.nav .more summary{min-height:38px;padding:4px 9px;font-size:.88rem}
+  main>h1{font-size:1.55rem}
+  h2{font-size:1.32rem}
+  .nm-home{min-height:42px;padding:6px 13px;font-size:.92rem}
+}
+@media print{.nav,.nm-home{display:none!important}body{background:#fff}.hero{background:none;box-shadow:none;border:none}}
