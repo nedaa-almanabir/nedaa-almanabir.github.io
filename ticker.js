@@ -1,6 +1,25 @@
 /* Announcement ticker: reads /announcements.json. No third-party code. */
 (function () {
   if (window.__ntk) return; window.__ntk = 1;
+
+  /* زرار الرئيسية: تبويب أول في القائمة + زرار عائم في كل صفحة */
+  try {
+    var house = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>';
+    var navEl = document.querySelector('.nav');
+    if (navEl && !navEl.querySelector('.nm-home-tab')) {
+      var tab = document.createElement('a');
+      tab.className = 'nm-home-tab'; tab.href = '/index.html';
+      tab.innerHTML = house + '<span>الرئيسية</span>';
+      navEl.insertBefore(tab, navEl.firstChild);
+    }
+    if (!document.querySelector('.nm-home')) {
+      var home = document.createElement('a');
+      home.className = 'nm-home'; home.href = '/index.html';
+      home.setAttribute('aria-label', 'العودة إلى الصفحة الرئيسية');
+      home.innerHTML = house + '<span>الرئيسية</span>';
+      document.body.appendChild(home);
+    }
+  } catch (e) {}
   var css = '.ntk{display:flex;align-items:stretch;background:#0f4d3a;color:#fff;font-size:16px;line-height:1.5;direction:rtl;border-bottom:2px solid #b8913a;font-family:inherit}' +
     '.ntk-l{flex:none;background:#b8913a;color:#20302a;font-weight:700;padding:6px 14px;display:flex;align-items:center}' +
     '.ntk-v{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;align-items:center}' +
@@ -212,6 +231,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();
-
-/* Floating home button on every page. */
-(function(){if(window.__nmHomeBtn||document.querySelector('script[src^="/home-btn.js"]'))return;var s=document.createElement('script');s.src='/home-btn.js?v=20270102';s.defer=true;document.head.appendChild(s);})();
