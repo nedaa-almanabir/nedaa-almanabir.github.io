@@ -39,6 +39,66 @@
       document.body.appendChild(home);
     }
   } catch (e) {}
+
+  /* تبويبات مهمة ظاهرة والباقي تحت «المزيد» */
+  try {
+    var navMain = document.querySelector('.nav');
+    var pageLang = (document.documentElement.lang || 'ar').slice(0, 2);
+    if (navMain && pageLang === 'ar' && !navMain.querySelector('.nm-more')) {
+      var wanted = [
+        ['/index.html', 'الرئيسية'],
+        ['tahmil-alkhutab.html', 'الخطب'],
+        ['maktaba.html', 'المكتبة'],
+        ['books.html', 'الكتب'],
+        ['khutbat-aljumua-alqadima.html', 'خطبة الجمعة']
+      ];
+      function baseName(h) { return (h || '').split('#')[0].split('/').pop(); }
+      var links = Array.prototype.slice.call(navMain.querySelectorAll(':scope > a'));
+      var used = [], mainTabs = [];
+      wanted.forEach(function (w) {
+        var found = null;
+        links.forEach(function (a) {
+          if (found || used.indexOf(a) >= 0) return;
+          var href = a.getAttribute('href') || '';
+          if (w[0] === '/index.html') {
+            if (href === '/index.html' || href === 'index.html' || href === '/') found = a;
+          } else if (baseName(href) === baseName(w[0])) found = a;
+        });
+        if (!found) { found = document.createElement('a'); found.href = w[0]; }
+        used.push(found);
+        found.innerHTML = '<span>' + w[1] + '</span>';
+        mainTabs.push(found);
+      });
+      var rest = links.filter(function (a) { return used.indexOf(a) < 0; });
+      rest.forEach(function (a) {
+        var s = a.querySelector('span');
+        if (s) a.innerHTML = '<span>' + s.textContent + '</span>';
+      });
+      navMain.innerHTML = '';
+      mainTabs.forEach(function (a) { navMain.appendChild(a); });
+      if (rest.length) {
+        var det = document.createElement('details');
+        det.className = 'more nm-more';
+        var sum = document.createElement('summary');
+        sum.innerHTML = '<span>المزيد</span>';
+        sum.setAttribute('aria-label', 'المزيد من أقسام الموقع');
+        var panel = document.createElement('div');
+        panel.className = 'nm-more-panel';
+        rest.forEach(function (a) { panel.appendChild(a); });
+        det.appendChild(sum);
+        det.appendChild(panel);
+        navMain.appendChild(det);
+        if (panel.querySelector('[aria-current="page"]')) det.classList.add('nm-more-current');
+        document.addEventListener('click', function (e) {
+          if (det.open && !det.contains(e.target)) det.open = false;
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') det.open = false;
+        });
+      }
+      navMain.classList.add('nm-nav-ready');
+    }
+  } catch (e) {}
   var css = '.ntk{display:flex;align-items:stretch;background:#0f4d3a;color:#fff;font-size:16px;line-height:1.5;direction:rtl;border-bottom:2px solid #b8913a;font-family:inherit}' +
     '.ntk-l{flex:none;background:#b8913a;color:#20302a;font-weight:700;padding:6px 14px;display:flex;align-items:center}' +
     '.ntk-v{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;align-items:center}' +
