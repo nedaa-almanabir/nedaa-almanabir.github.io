@@ -212,3 +212,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();
+
+/* Floating home button on every page. */
+(function(){if(window.__nmHomeBtn||document.querySelector('script[src^="/home-btn.js"]'))return;var s=document.createElement('script');s.src='/home-btn.js?v=20270102';s.defer=true;document.head.appendChild(s);})();
