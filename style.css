@@ -359,3 +359,82 @@ h3{font-size:1.25rem}
   .nm-home{min-height:42px;padding:6px 13px;font-size:.92rem}
 }
 @media print{.nav,.nm-home{display:none!important}body{background:#fff}.hero{background:none;box-shadow:none;border:none}}
+
+/* ===== تحديث جذري: هوية بصرية جديدة (يناير 2027) ===== */
+:root{--g:#083d2c;--g2:#126149;--gold:#a9832f;--gold2:#e8d18c;--cream:#f7f1de;--ink:#1e2b24;--paper:#fffef9}
+body{background:radial-gradient(ellipse at 50% -120px,rgba(232,209,140,.5),rgba(232,209,140,0) 420px),linear-gradient(180deg,#efe5c9 0,#f8f3e3 320px,#fdfaf0 100%);font-size:18px;line-height:1.9}
+.card{max-width:860px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,rgba(255,254,249,.92),rgba(255,253,246,.98));box-shadow:0 0 44px rgba(8,61,44,.14);padding:16px 20px 34px}
+/* ترويسة جديدة: قوس زمردي بإطار ذهبي مزدوج وزخرفة نجوم خفيفة */
+.hero{position:relative;padding:30px 20px 26px;border:1px solid var(--gold);border-radius:26px 26px 18px 18px;color:#f7f1de;background:url(star.svg),radial-gradient(ellipse at 50% -40%,rgba(232,209,140,.42) 0,rgba(232,209,140,0) 58%),linear-gradient(168deg,#17755a 0,#0a4a35 55%,#062e21 100%);background-size:52px 52px,auto,auto;box-shadow:inset 0 0 0 4px rgba(8,61,44,.94),inset 0 0 0 5px rgba(232,209,140,.9),0 14px 34px rgba(8,61,44,.26)}
+.hero::before,.hero::after{content:"\25C6";position:absolute;top:12px;color:var(--gold2);font-size:.8rem;opacity:.9}
+.hero::before{inset-inline-start:16px}.hero::after{inset-inline-end:16px;display:block;height:auto;background:none}
+.bism{color:var(--gold2);font-size:1.02rem;letter-spacing:.4px}
+.title{font-size:2.8rem;line-height:1.32}
+.sub{color:#e9e2c8;font-size:1.02rem}
+.orn{width:210px}
+.nm-designer{color:var(--gold2);font-size:.96rem}
+/* قائمة جديدة: شريط زمردي داكن بتبويبات صغيرة ذهبية، صف واحد */
+.nav{position:sticky;top:6px;z-index:60;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:3px;align-items:center;justify-content:flex-start;margin:12px 0 14px;padding:5px;background:linear-gradient(180deg,#0d513b,#083d2c);border:1px solid var(--gold);border-radius:14px;box-shadow:0 8px 22px rgba(8,61,44,.28);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a,.nav .more summary{flex:0 0 auto;flex-direction:row;gap:5px;min-height:37px;padding:4px 11px;font-size:.92rem;line-height:1.45;font-weight:700;white-space:nowrap;text-align:center;justify-content:center;border-radius:9px;background:transparent;color:#f1e6c2;border:1px solid transparent}
+.nav a:hover,.nav .more summary:hover{background:rgba(232,209,140,.16);border-color:rgba(232,209,140,.5);color:#fff;box-shadow:none}
+.nav a[aria-current=page],.nav .nm-home-tab{background:linear-gradient(180deg,#ecd894,#c9a44a);color:#083d2c;border-color:#f4e3ac}
+.nav a .ic,.nav a .ic-tw{width:1.05em;height:1.05em;margin:0}
+.nav .more{flex:0 0 auto}
+/* أقسام وعناوين */
+.starthere{margin:18px 0 8px}
+.starthere h1,.starthere h2{font-size:1.7rem;color:var(--g);margin:0}
+.grp{font-size:1.5rem;margin:34px 0 10px;padding-bottom:7px;border-bottom:1px solid rgba(169,131,47,.55);color:var(--g)}
+.grp::before{width:11px;height:11px;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+main>h1{font-size:1.9rem;color:var(--g)}
+h2{color:var(--g)}h3{color:var(--g2)}
+/* بلاطات الأقسام: أيقونة في هالة ذهبية */
+.tiles{gap:12px}
+.tile{min-height:122px;padding:15px 8px 13px;background:linear-gradient(180deg,#fffef9,#f8efD6);border:1px solid rgba(169,131,47,.6);border-radius:18px;box-shadow:0 4px 14px rgba(8,61,44,.09)}
+.tile .ic-tw{width:2.15em;height:2.15em;padding:8px;border-radius:50%;background:radial-gradient(circle,#f7ecc4,#ecd894);border:1px solid rgba(169,131,47,.55);box-sizing:content-box}
+.tile b{font-size:1.18rem;color:var(--g)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(8,61,44,.18);border-color:var(--gold)}
+/* بطاقات المحتوى */
+.cards{gap:12px}
+.tcard,.row,.glist a{background:#fffef9;border:1px solid rgba(169,131,47,.45);border-inline-start:4px solid var(--gold);border-radius:14px;box-shadow:0 3px 12px rgba(8,61,44,.07);padding:13px 15px}
+.tcard b{color:var(--g);font-size:1.14rem}
+.tcard:hover,.row:hover,.glist a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(8,61,44,.15);border-color:var(--gold)}
+.featured{background:linear-gradient(165deg,#0d513b,#083d2c);color:#f4ecd2;border:1px solid var(--gold);border-top:3px solid var(--gold2);border-radius:18px;box-shadow:0 12px 28px rgba(8,61,44,.24);padding:17px 18px}
+.featured h3,.featured h2{color:#f7e7ae}
+.featured p{color:#eee5c6}
+.featured .badge{background:linear-gradient(180deg,#ecd894,#c9a44a);color:#083d2c;border:none}
+.featured a{color:var(--gold2)}
+.callout{background:#f8efD6;border:1px solid rgba(169,131,47,.5);border-inline-start:4px solid var(--gold);border-radius:12px;padding:11px 14px}
+.stats{display:table;margin:10px auto;padding:5px 18px;background:#f1e8cf;border:1px solid rgba(169,131,47,.5);border-radius:999px;color:var(--g)}
+.btn,.chip{min-height:41px;padding:6px 17px;border-radius:999px;border:1px solid rgba(169,131,47,.65);background:#fffef9;color:var(--g);font-weight:700}
+.btn.dark,.chip.on{background:linear-gradient(180deg,var(--g2),var(--g));color:#f7e7ae;border-color:var(--gold)}
+.btn:hover,.chip:hover{background:#f4ecd2}
+input[type=search],input,select,textarea{border:1px solid rgba(169,131,47,.6);border-radius:12px;background:#fff;padding:10px 12px}
+.nm-home{min-height:44px;padding:7px 15px;background:linear-gradient(180deg,#ecd894,#c9a44a);color:#083d2c!important;border:1px solid #f4e3ac;box-shadow:0 8px 22px rgba(8,61,44,.32)}
+.nm-home:hover{background:#ecd894;color:#083d2c!important}
+/* تذييل زمردي فخم */
+.foot{margin-top:38px;padding:22px 16px 18px;background:linear-gradient(168deg,#0d513b,#062e21);color:#eee5c6;border:1px solid var(--gold);border-radius:18px;line-height:1.9}
+.foot a{color:var(--gold2)}
+.foot .nm-designer{color:var(--gold2)}
+.fmap h4{color:var(--gold2)}
+.fmap a{color:#eee5c6}
+@media(max-width:600px){
+  body{font-size:17px;line-height:1.85}
+  .card{padding:10px 10px 28px;box-shadow:none}
+  .hero{padding:22px 12px 19px;border-radius:20px 20px 14px 14px}
+  .title{font-size:2.05rem}
+  .bism{font-size:.94rem}.sub{font-size:.94rem}
+  .orn{width:155px}
+  .nav{top:4px;margin:9px 0 11px;padding:4px;border-radius:12px}
+  .nav a,.nav .more summary{min-height:37px;padding:4px 9px;font-size:.88rem}
+  .starthere h1,.starthere h2{font-size:1.45rem}
+  .grp{font-size:1.3rem;margin-top:26px}
+  .tiles{gap:9px}
+  .tile{min-height:108px;padding:12px 5px 10px;border-radius:15px}
+  .tile .ic-tw{width:1.8em;height:1.8em;padding:6px}
+  .tile b{font-size:1.05rem}
+  .tile span{font-size:.88rem}
+  main>h1{font-size:1.58rem}
+  .featured{padding:14px}
+}
+@media print{.nav,.nm-home{display:none!important}body{background:#fff}.card{box-shadow:none;background:#fff}.hero,.foot{background:none;color:#000;box-shadow:none;border:none}.featured{background:#fff;color:#000;box-shadow:none}}
