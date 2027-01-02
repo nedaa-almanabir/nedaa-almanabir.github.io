@@ -2,6 +2,25 @@
 (function () {
   if (window.__ntk) return; window.__ntk = 1;
 
+  /* توقيع المصمم تحت اسم الموقع في الترويسة والتذييل */
+  try {
+    var credit = 'الموقع من تصميم تامر نبوي الصادق';
+    var hero = document.querySelector('.hero');
+    if (hero && !hero.querySelector('.nm-designer')) {
+      var d1 = document.createElement('p');
+      d1.className = 'nm-designer'; d1.textContent = credit;
+      var sub = hero.querySelector('.sub') || hero.querySelector('.title');
+      if (sub && sub.parentNode) sub.parentNode.insertBefore(d1, sub.nextSibling);
+      else hero.appendChild(d1);
+    }
+    var foot = document.querySelector('.foot');
+    if (foot && !foot.querySelector('.nm-designer')) {
+      var d2 = document.createElement('p');
+      d2.className = 'nm-designer'; d2.textContent = credit;
+      foot.appendChild(d2);
+    }
+  } catch (e) {}
+
   /* زرار الرئيسية: تبويب أول في القائمة + زرار عائم في كل صفحة */
   try {
     var house = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>';

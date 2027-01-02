@@ -306,3 +306,7 @@ input,select,textarea{font:inherit}
   h2{font-size:1.45rem}
 }
 @media print{.nav,.nm-home{display:none!important}body{background:#fff}}
+/* توقيع المصمم تحت اسم الموقع */
+.nm-designer{margin:8px 0 0;font-family:"NM Kufi","NM Amiri",sans-serif;font-weight:700;font-size:1.05rem;color:var(--gold2);letter-spacing:.3px}
+.foot .nm-designer{color:var(--gold);font-size:1.1rem;margin-top:6px}
+@media print{.nm-designer{color:#000}}
